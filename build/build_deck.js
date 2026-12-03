@@ -76,7 +76,7 @@ pres.addSection({ title: "Introduction" });
     { text: "HackerRank’s response to AI-assisted misconduct in technical assessments, and a proposal for AI-permitted assessment", options: { breakLine: true, italic: true } },
     { text: " ", options: { breakLine: true } },
     { text: "HS251TA Principles of Management and Economics  |  EL Phase 2, Component I: Organizational Case Study", options: { breakLine: true, fontSize: 15 } },
-    { text: "Team: NAME1 (USN)  ·  NAME2 (USN)  ·  NAME3 (USN)  ·  NAME4 (USN)  |  Mentor: __________", options: { fontSize: 15 } },
+    { text: "Team: [Student Name 1] ([USN 1])  ·  [Student Name 2] ([USN 2])  ·  [Student Name 3] ([USN 3])  ·  [Student Name 4] ([USN 4])  |  Mentor: [Mentor Name]", options: { fontSize: 15 } },
   ], { placeholder: "body" });
   s.addNotes("Introduce the team and the case: how HackerRank has responded to AI-assisted misconduct since 2023, how we evaluated that response, and what we propose to add.");
 }
@@ -202,7 +202,7 @@ pres.addSection({ title: "Management response" });
 {
   const s = content("Management response", "HackerRank’s response: two parallel tracks");
   const tracks = [["Integrity track", C.accent1, [`2023: behavioural AI plagiarism detection; 85% precision reported ${c("blog2023", "kbplag")}`,
-      `2025: Proctor Mode with session replay; copy-paste blocking ${c("rn2504")}`,
+      `2025: Proctor Mode (limited availability) with integrity report and session replay; copy-paste blocking ${c("rn2504")}`,
       `2026: phone/tablet, conversation, screen-mirroring and gaze checks ${c("rn2604", "rn2607")}`]],
     ["AI-permitted track", C.accent2, [`Employer chooses No AI / guarded (default) / unguarded, per section ${c("kbaat")}`,
       `AI chat transcript in reports, on by default ${c("kbaat")}`,
@@ -274,8 +274,8 @@ pres.addSection({ title: "Evaluation" });
     ["Speed of response", `Detection ~3 months after GPT-4 ${c("gpt4", "blog2023")}`, "Strong", "High"],
     ["Relevance", `Unguarded AI, transcripts, AI Fluency offered ${c("kbaat", "kbflu")}`, "Improving", "High"],
     ["Validity", "No published predictive-validity data found", "Unknown", "Low"],
-    ["Integrity accuracy", `85% precision; recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Med"],
-    ["Fairness", `Human review advised; no public appeal route found ${c("kbplag", "plagblog")}`, "Partly addressed", "Medium"],
+    ["Detection performance", `85% precision; recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Med"],
+    ["Fairness", `Human review advised; no formal candidate appeal process identified in public documentation ${c("kbplag", "plagblog")}`, "Partly addressed", "Medium"],
     ["Efficiency", "Controls added each cycle; cost not public", "Uncertain", "Low"],
     ["Proportionality", `Webcam, object and gaze detection ${c("rn2604", "rn2607")}`, "Concern", "Medium"]];
   s.addTable(rows.map((r, i) => r.map((cell, j) => ({ text: cell, options: i === 0 ? { bold: true, color: HEX.white, fill: { color: HEX.navy } }
@@ -289,8 +289,8 @@ pres.addSection({ title: "Evaluation" });
   s.addImage({ path: FIG("fig7_arms_race.png"), x: 0.6, y: 1.4, w: 6.2, h: 3.95, objectName: "cycle" });
   const pts = [["A detection–evasion cycle", "Each control is followed by misconduct in channels it does not cover (our interpretation)"],
     ["What 85% precision means", `About 15 in 100 flagged sessions incorrect; recall and false-positive rate unpublished ${c("kbplag")}`],
-    ["AI-permitted track is optional", `Guarded is the default; paid add-on; AI Fluency needs Proctor Mode ${c("kbaat", "kbflu")}`],
-    ["Privacy obligations are phasing in", `DPDP Rules notified 14 Nov 2025; core duties after 18 months ${c("pib", "indiabriefing")}`]];
+    ["AI-permitted track is optional", `Guarded is the default; AI Add-on feature; AI Fluency needs Proctor Mode ${c("kbaat", "kbflu")}`],
+    ["Privacy obligations are phasing in", `DPDP Rules published 13 Nov 2025 (G.S.R. 846(E)); notice, security and retention rules apply from about May 2027 ${c("gazette")}`]];
   pts.forEach(([h, b], i) => {
     const y = 1.45 + i * 1.22;
     card(s, 7.1, y, 5.6, 1.08, i === 1 ? C.text2 : C.background2);
@@ -309,7 +309,7 @@ pres.addSection({ title: "Proposed solution" });
     ["Judging AI output", `AI Fluency ${c("kbflu")}`, "Projects only; needs Proctor Mode", "Seeded-defect review tasks"],
     ["Ownership of work", `AI interviewer ${c("tc2610")}`, "No screen-to-interview link", "Explain-and-extend follow-up"],
     ["Monitoring", `Object and gaze detection ${c("rn2604", "rn2607")}`, "Broad by default", "Risk-triggered integrity"],
-    ["Evidence and redress", "Human review advised", "No validity data; no appeals", "Validation and governance"]];
+    ["Evidence and redress", "Human review advised", "No validity data; no formal appeal process identified", "Validation and governance"]];
   tbl(s, rows, { headFill: [HEX.navy, HEX.navy, HEX.navy, HEX.teal], colFill: [null, null, null, "E6F4F2"], t: { x: 0.6, y: 1.45, w: 12.1, colW: [2.4, 3.3, 3.3, 3.1], rowH: 0.66, objectName: "gap" } });
   src(s, "Gaps are features not found in the public documentation reviewed (December 2026).");
   s.addNotes("We do not re-propose 'allow AI': HackerRank already offers it. APAM is about defaults, question validation, linking screen to interview, proportionate monitoring and published evidence.");
@@ -335,14 +335,14 @@ pres.addSection({ title: "Proposed solution" });
     T(s, m, { x: 6.1, y: y + 0.07, w: 0.95, h: 0.7, fontSize: 14, valign: "middle", color: C.accent4 });
     T(s, w, { x: 7.05, y: y + 0.07, w: 0.85, h: 0.7, fontSize: 16, bold: true, valign: "middle", color: C.text2 });
   });
-  T(s, "Next interview opens with the candidate’s own submission (explain and extend).", { x: 0.6, y: 5.6, w: 7.4, h: 0.6, fontSize: 14, italic: true, color: C.text2 });
+  T(s, "Rubric levels: Insufficient evidence · Developing · Competent · Strong. Next interview opens with the candidate’s own submission.", { x: 0.6, y: 5.6, w: 7.4, h: 0.6, fontSize: 14, italic: true, color: C.text2 });
   card(s, 8.3, 1.5, 4.4, 4.7, C.text2);
   T(s, [{ text: "Six-month pilot", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
     { text: "Volunteer employers; APAM vs current set-up; informed consent", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
     { text: "Indicators", options: { bold: true, breakLine: true } },
-    { text: "Predictive validity · rater agreement · AI-solvability rate · flag and overturn rates · adverse impact · completion and candidate rating · recruiter minutes · data footprint", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
+    { text: "Primary: predictive validity against early-job performance. Also: interview agreement · rater agreement · AI-solvability rate · flag and overturn rates · adverse impact · candidate experience · recruiter minutes · data footprint", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
     { text: "Decision rule", options: { bold: true, breakLine: true } },
-    { text: "Scale only if validity is at least equal, fairness does not worsen and candidate experience holds or improves", options: { fontSize: 13 } }],
+    { text: "Scale only if validity against early-job performance is at least equal, fairness does not worsen and candidate experience holds or improves", options: { fontSize: 13 } }],
     { x: 8.5, y: 1.65, w: 4.0, h: 4.45, fontSize: 15, color: C.background1 });
   src(s, "Team design, not an existing HackerRank product. Weights are starting assumptions; targets set from pilot baselines.");
   s.addNotes("Implementation follows POSDCORB (report Table 6.4). Costs to estimate: question redesign, AI inference, validation studies; savings must be measured, not assumed.");

@@ -1,127 +1,71 @@
-# Revision log: POME EL Phase 2, HackerRank case study
+# Final revision log: POME EL Phase 2, Component I (HackerRank)
 
-Revision date: 3 December 2026. Files: `POME_EL_HackerRank_Case_Study.docx` / `.pdf` (30 pages) and `POME_EL_HackerRank_Presentation.pptx` (22 slides).
+Revision date: 3 December 2026.
 
-## Length
-| Part | Pages |
+| File | Format | Size |
+|---|---|---|
+| `POME_EL_HackerRank_Case_Study.docx` | Editable report | 30 pages |
+| `POME_EL_HackerRank_Case_Study.pdf` | Report exported from the DOCX | 30 pages |
+| `POME_EL_HackerRank_Presentation.pptx` | Editable deck | 22 slides |
+| `POME_EL_HackerRank_Presentation.pdf` | Deck exported from the PPTX | 22 slides |
+
+## Page structure (final)
+| Part | Pages | Numbering |
+|---|---|---|
+| Cover | 1 | none |
+| Certificate, Abstract, Table of Contents | 3 | i–iii |
+| Chapters 1–8 | 22 | 1–22 |
+| References (35, IEEE) | 3 | 23–25 |
+| Appendix A: verbatim extracts | 1 | 26 |
+
+- **Removed:** the List of Tables/Figures page and its contents entry. Front-matter and body numbering were recomputed.
+- **Last page (Appendix A):** kept, because it is supporting evidence. It quotes the primary sources behind key claims, as the EL guidelines ask for supporting evidence. Appendix Table A.2 (figure source list) is removed because the figure captions already give the same sources.
+- **Final PDF:** checked page by page. It has no blank pages, every chapter starts on a new page, and all tables are editable Word tables.
+
+## Corrections made
+1. **85% figure:** verified against [21] (HackerRank KB, AI Plagiarism Detection). The source says *"an overall precision of 85%, meaning flagged sessions are correct 85% of the time"*. The report calls this **precision** throughout (about 15 in 100 flags would be incorrect). The 2023 "93% accuracy rate" [11] is shown as a different metric. Recall and false-positive rate are stated as not published. The criterion is renamed from "Integrity accuracy" to "Detection performance".
+2. **Appeals:** the report, Table 5.2, Table 6.1 and the deck now use the exact sentence "No formal candidate appeal process was identified in the public documentation reviewed." The report also notes that an internal process may exist.
+3. **Rubric:** Table 6.3 adds an **Insufficient evidence (IE)** level. A paragraph explains when IE applies. IE is not a zero: the dimension is excluded and its weight is redistributed, and if more than one dimension is IE, a person reviews the attempt. This mirrors HackerRank withholding an AI Fluency grade (NA) when the evidence is too thin.
+4. **Predictive validity:** early-job performance (for example, manager ratings at 3–6 months) is now the **primary** pilot measure. Interview agreement is secondary. The validity criterion, the KPIs, the decision rule and the deck were updated to match.
+5. **DPDP:** checked against the official Gazette notification (G.S.R. 846(E), 13 Nov 2025, Rule 1) and the PIB backgrounder (17 Nov 2025).
+   - Rules 1, 2 and 17–21 apply on publication.
+   - Rule 4 applies after one year.
+   - Rules 3, 5–16, 22 and 23 apply after eighteen months, which is about 13 May 2027 (our calculation).
+   - India Briefing (secondary) was replaced by the Gazette itself.
+6. **Cover and certificate:** rebuilt in the RVCE template order (college, department, semester, EL Phase 2, course, component, title, USN/Name table, mentor, year, double border). Every person-specific field is a grey placeholder. No names were invented.
+
+## Factual recheck
+- **Timeline:** the March–April 2025 items (Proctor Mode, AI Interviewer) are now described as *limited availability*, not general availability. Secure Mode copy-paste blocking is attributed to the April 2025 notes.
+- **Six question types:** the April 2026 "unguarded AI for six question types" is now listed by name, and the figure label matches.
+- **AI Add-on:** "paid" wording was removed, because the sources say "AI Add-on", not a price.
+- **Deloitte:** the in-person interview example is now attributed to Deloitte UK specifically.
+- **Source types:** company claims, company-run survey data, competitor data, external research and our interpretation are each labelled where they appear.
+
+## Writing
+- **Voice:** "the team's" was changed to "our" in prose. Figure and table captions keep "(team judgement)" labels.
+- **Edits for length and flow:** repetition was trimmed in §5.3–5.5 and §1.4. Bullets were merged where they said the same thing. No dramatic phrasing remains.
+
+## Organisational visit
+No visit content was written, because no genuine visit details, photographs or interactions were available, and the report must not invent them. The methodology still states a secondary-source study. If you do have genuine material, add it here and label it clearly as first-hand:
+- §1.7 Methodology: add one sentence stating the visit date and format.
+- §1.3 Background: add what you were told about the organisation.
+- Chapter 2: add observations about the problem, kept separate from documented evidence.
+- A new Appendix B: add photographs, with captions and permission noted.
+
+If you add a visit, also change "no primary data" in §1.7 and the abstract.
+
+## POME Component I checklist
+| Requirement (EL guidelines / template) | Status |
 |---|---|
-| Front matter (cover, certificate, abstract, contents, lists) | 5 |
-| Chapters 1–8 (body) | 21 |
-| References | 3 |
-| Appendix | 1 |
-
-The body is about one page over the 18–20 target. The extra length comes from the tables that the revision requires: evaluation criteria, the metric-by-metric detection table, the gap analysis, and the pilot KPIs. Each chapter starts on a new page, as in the template.
-
-## Audit fixes
-| Item | Change made |
-|---|---|
-| A. Abstract | "Generative AI broke that promise" removed. The abstract now frames the problem as pressure on validity, reliability and relevance, and makes no claim of business-model failure. |
-| B. §2.2 | States that new controls are *consistent with* an evolving threat but do not prove earlier controls were bypassed. Each type of evidence now carries its limitation. |
-| C. §2.4 | The table now separates *documented evidence* from *potential risk (team assessment)*, followed by a labelled interpretation. The report states that no source shows lost customers or revenue. |
-| D. §3.1 | The "Decision level" column and all claims about internal decision-makers are removed. Public actions (table) are now kept separate from the team's interpretation (paragraph). |
-| E. §5.2.2 → §5.3.2 | "85–93% precision" and "7–15 per 100" are removed. The report now uses the knowledge-base figure: 85% **precision**, meaning "flagged sessions are correct 85% of the time", so about 15 in 100 flags are incorrect. The 2023 "93% accuracy" is shown as a different metric and is not combined with it. Recall, false-positive rate, subgroup error rates and audit status are listed as not reported (Table 5.3). |
-| F. §5.4 → §5.1–5.2 | Evaluation criteria (validity, reliability, integrity accuracy, fairness, efficiency, proportionality, relevance) are now defined from testing standards and selection research. The scorecard adds an evidence-strength column and is labelled as team interpretation. |
-| G. Ch 8 | "Inefficient detection arms race" is replaced by measured wording. The conclusion states that APAM's benefits are untested. |
-
-## AI-assisted assessment facts corrected
-- **Removed** the claim that AI is restricted in screening tests and allowed only in interviews.
-- **Added**, as current offerings (AI Add-on):
-  - per-section *No AI / Guarded (default) / Unguarded* settings, configured by the employer
-  - Agent Mode and inline completions in unguarded mode only
-  - an AI transcript in reports, on by default
-  - the AI Fluency grade (A/B/C/NA) for Projects questions, which requires Advanced Evaluation and Proctor Mode, introduced January 2026 and moved to IDE activity in July 2026
-  - project and code-repository questions
-  - Chakra AI interviewer, generally available October 2026
-- **Added** Table 3.2, which shows the status of each capability (offered, limited availability, generally available).
-- **Added** July 2026 gaze detection (limited availability) to the integrity track.
-
-## APAM repositioned
-"Permit AI openly" is no longer proposed as new, because HackerRank already offers it. APAM now adds five components not found in the public documentation:
-1. role-based AI defaults
-2. pre-release AI-solvability testing
-3. seeded-defect review tasks
-4. an explain-and-extend link from the screening test to the interview
-5. validation and governance (published validity and error data, audit, appeals)
-
-These rest on a foundation of risk-triggered integrity. Table 6.1 maps each component to what exists today and to the gap it fills. The chapter also covers:
-- the candidate workflow
-- the blueprint and rubric (the rubric builds on AI Fluency's three dimensions)
-- the POSDCORB implementation plan
-- technical, operational, financial and privacy considerations
-- the pilot design, eight KPIs and a decision rule
-
-None of the claims about cost, false flags or cheating reduction is presented as certain; they are hypotheses for the pilot.
-
-## POME analysis (Chapter 4)
-- Each concept (contingency, systems, POSDCORB, planning and decision-making, strategic management process, industry analysis, competitive strategy) now follows the same pattern: principle → documented action → why it applies → evaluation → limitations.
-- SWOT and Five Forces are labelled as team judgements.
-- Removed:
-  - the Hawthorne link
-  - the Katz and Mintzberg claims about internal skills
-  - the inferred organisation-structure section
-
-## Methodology
-Stated once in §1.7: a qualitative, secondary-source study with no primary data. The scope section explains that internal decisions are not attributed to managers or levels.
-
-## DPDP
-Verified against the PIB backgrounder (17 Nov 2025) and India Briefing:
-- The Rules were notified on 14 November 2025, with an 18-month phased compliance period.
-- The Board provisions applied immediately.
-- The consent-manager rules apply after 12 months.
-- The core fiduciary duties (notice, consent, security safeguards, retention) apply after 18 months, which the report calculates as about May 2027.
-
-The discussion is kept to one paragraph and does not allege non-compliance.
-
-## References
-- Rebuilt as 35 IEEE-style entries, numbered in order of first citation (the numbering is generated automatically).
-- **Removed:** Wikipedia and Built In (both tertiary), and the old [21], a HackerRank marketing page. The old [21] is replaced by the AI Plagiarism Detection knowledge-base article.
-- **Company facts** now come from the HackerRank About page, the Y Combinator directory and TechCrunch (2018 funding, 2019 Mimir acquisition).
-- **Old [12] and [13]:**
-  - Robbins & Coulter, *Management* (Pearson), is cited without an edition, because the course notes do not state one.
-  - Robbins & Judge OB is dropped (no longer used).
-  - The course notes have their own entry.
-- **Added:**
-  - academic sources: Messick (1995); Schmidt & Hunter (1998); AERA/APA/NCME *Standards* (2014)
-  - knowledge-base articles: AI-Assisted Tests, AI Fluency
-  - January and July 2026 release notes
-  - the July 2026 HackerRank blog
-  - TechCrunch (Oct 2026)
-  - PIB and India Briefing
-- **Labelled:** survey findings (company-run, n = 13,732, 102 countries, not random) and CodeSignal data (competitor-reported, one platform).
-
-## Tables, figures and layout
-- **Table helper:**
-  - thin grey borders, a navy header with a heavier bottom rule
-  - a shaded total row
-  - wider cell padding, 10-pt text, fixed column widths
-  - per-column alignment
-  - real bullet lists in SWOT cells
-  - repeating header rows; rows never split across pages
-- **Tables removed:** the hypothetical-illustration box and the old comparison table containing the 7–15 figure.
-- **Figures:**
-  - the timeline is redrawn as a three-lane chart (environment / integrity track / AI-permitted track)
-  - the "arms race" is renamed the "detection–evasion cycle (team interpretation)"
-  - the APAM figure is redrawn around the five additions and the existing foundation
-  - citation numbers are removed from inside images
-  - the CodeSignal chart and the three-stage figure are dropped as redundant
-- **Appendix:** now contains verbatim extracts from primary sources (Table A.1) and a source list for each figure (Table A.2).
-- **Layout fix:** chapter headings use page-break-before, which removed a blank page.
-- **Checks:** a page-by-page visual check of the PDF and the docx validator both passed.
-
-## Presentation
-The deck was rebuilt to match the report, and its citation numbers are taken from the report's reference list:
-- two-track response
-- correct AI-assisted test facts
-- measured problem statement
-- evaluation criteria
-- the precision explanation
-- APAM gap table
-- pilot and decision rule
-
-## Information you need to supply
-1. **Team details:** student names and USNs (cover table and certificate, `NAME1 (USN)`…), mentor names, and the department name (cover: `DEPARTMENT OF ____`).
-2. **Signatures** of the mentor(s) and Head of Department on the certificate.
-3. **Academic year:** confirm "2026–27" on the cover. The template shows 2025–26 on the cover but 2026–2027 in the certificate.
-4. **Course textbook edition:** the edition and year of the Robbins & Coulter *Management* text your course uses, if your faculty wants them in reference [26].
-5. **Any primary evidence** you genuinely hold (e.g. a real conversation with a HackerRank employee or user). If none, leave the methodology as written.
-6. **Your faculty's length rule:** whether the 18–20 pages covers the body only or the whole document. If it is the whole document, tell me which sections to shorten.
+| Real organisation, real problem | Met (HackerRank, AI-assisted misconduct) |
+| Problem identification, context, causes, impact | Met (Ch 1–2, fishbone, impact table) |
+| Organisation's response and decisions | Met (Ch 3, two-track analysis) |
+| Application of POME concepts (Units I–II) | Met (Ch 4: contingency, systems, POSDCORB, planning, strategy, Five Forces, SWOT) |
+| Critical evaluation against criteria | Met (Ch 5, scorecard with evidence strength) |
+| Innovative, feasible improvement | Met (Ch 6, APAM: five components, rubric, plan, pilot) |
+| Learnings and conclusion | Met (Ch 7–8) |
+| Supporting evidence, tables, figures, references | Met (6 figures, editable tables, 35 IEEE refs, Appendix A) |
+| RVCE format: cover, certificate, abstract, TOC, numbering | Met (placeholders where details are needed) |
+| PPT consistent with the report | Met (same citation numbers and facts) |
+| Body length of 18–20 pages | Body is 22 pages; confirm whether the limit counts the body only |
+| **Needed from you** | Department name; student names and USNs (×4); mentor name and designation; HoD name; signatures; confirm academic year 2026–27; genuine visit material, if any |

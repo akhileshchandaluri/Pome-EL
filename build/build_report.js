@@ -134,47 +134,57 @@ const TITLE = "Beyond Detection: HackerRank’s Response to AI-Assisted Miscondu
 const logo = () => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 200 },
   children: [new ImageRun({ type: "png", data: FIG("rvce_logo.png"), transformation: { width: 150, height: 150 } })] });
 
+const PH = (t, o = {}) => new TextRun({ text: t, color: "7F7F7F", italics: true, ...o }); // placeholder text
+const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+const coverBorder = { style: BorderStyle.SINGLE, size: 4, color: "000000" };
 const studentTable = new Table({
   width: { size: 7000, type: WidthType.DXA }, columnWidths: [2600, 4400], alignment: AlignmentType.CENTER,
-  rows: [["USN", "Name"], ["", ""], ["", ""], ["", ""], ["", ""]].map((r, i) => new TableRow({
-    height: { value: 420, rule: "atLeast" },
-    children: r.map((c, j) => new TableCell({ borders, width: { size: [2600, 4400][j], type: WidthType.DXA },
-      verticalAlign: VerticalAlign.CENTER,
-      children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: c, bold: i === 0 })] })] })),
+  rows: [["USN", "Name"], ...[1, 2, 3, 4].map((k) => [`[USN ${k}]`, `[Student Name ${k}]`])].map((r, i) => new TableRow({
+    height: { value: 440, rule: "atLeast" },
+    children: r.map((c, j) => new TableCell({ borders: { top: coverBorder, bottom: coverBorder, left: coverBorder, right: coverBorder },
+      width: { size: [2600, 4400][j], type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER,
+      children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [i === 0 ? new TextRun({ text: c, bold: true }) : PH(c, { size: 22 })] })] })),
   })),
 });
 
 const cover = [
-  C("RV COLLEGE OF ENGINEERING®", 36, true, 60),
-  C("(Autonomous Institution affiliated to VTU, Belagavi)", 22, false, 60),
-  C("DEPARTMENT OF ____________________________", 24, true, 0),
+  C("RV COLLEGE OF ENGINEERING®", 36, true, 160),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [PH("(NAME OF THE DEPARTMENT)", { bold: true, size: 28 })] }),
   logo(),
-  C("V Semester", 26, true, 60),
-  C("Experiential Learning – Phase 2 | Component I: Organizational Case Study", 24, false, 60),
-  C("HS251TA – PRINCIPLES OF MANAGEMENT AND ECONOMICS", 26, true, 300),
-  C(TITLE, 30, true, 300),
-  new Paragraph({ children: [] }),
+  C("V Semester", 26, true, 80),
+  C("Experiential Learning – Phase 2", 26, true, 80),
+  C("HS251TA – PRINCIPLES OF MANAGEMENT AND ECONOMICS", 26, true, 80),
+  C("Component I: Organizational Case Study", 24, false, 360),
+  C(TITLE, 30, true, 400),
   studentTable,
-  new Paragraph({ spacing: { before: 300 }, children: [] }),
-  C("Mentor/s: ______________________________", 24, false, 60),
-  C("Academic Year 2026–27", 24, true, 60),
+  new Paragraph({ spacing: { before: 400, after: 60 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Mentor/s", bold: true, size: 26 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [PH("[Mentor Name, Designation, Department]", { size: 24 })] }),
+  C("2026–27", 26, true, 0),
 ];
 
+const sigCell = (lines) => new TableCell({ borders: noBorders, width: { size: CONTENT_W / 2, type: WidthType.DXA },
+  children: lines.map((l, k) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 },
+    children: [k === 0 ? new TextRun({ text: l, bold: true }) : PH(l, { size: 22 })] })) });
 const certificate = [
   logo(),
   C("CERTIFICATE", 32, true, 300),
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 200 }, children: [
     new TextRun("This is to certify that the work titled "), new TextRun({ text: `“${TITLE}”`, bold: true }),
-    new TextRun(" carried out by "), new TextRun({ text: "NAME1 (USN), NAME2 (USN), NAME3 (USN), NAME4 (USN)", bold: true }),
+    new TextRun(" carried out by "),
+    ...[1, 2, 3, 4].flatMap((k) => [PH(`[Student Name ${k}] ([USN ${k}])`, { bold: true }), new TextRun(k < 3 ? ", " : k === 3 ? " and " : "")]),
     new TextRun(" in partial fulfilment of the requirements of the "), new TextRun({ text: "Experiential Learning", bold: true }),
     new TextRun(" course ("), new TextRun({ text: "HS251TA", bold: true }),
     new TextRun(") introduced in the curriculum during the "), new TextRun({ text: "2026–2027", bold: true }),
     new TextRun(" has been completed successfully. It is further certified that all necessary corrections and suggestions indicated during internal assessments have been duly incorporated into the final report. The project work has been evaluated and approved as it meets the academic standards and experiential learning objectives of "),
     new TextRun({ text: "Principles of Management and Economics", bold: true }), new TextRun(" as prescribed by the institution."),
   ] }),
-  new Paragraph({ spacing: { before: 1200 }, tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W }], children: [
-    new TextRun({ text: "Signature of Mentor/s", bold: true }), new TextRun("\t"),
-    new TextRun({ text: "Signature of Head of Department", bold: true }) ] }),
+  new Paragraph({ spacing: { before: 1300 }, children: [] }),
+  new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: [CONTENT_W / 2, CONTENT_W / 2], borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideHorizontal: noBorder, insideVertical: noBorder },
+    rows: [new TableRow({ children: [
+      sigCell(["Signature of Mentor/s", "[Signature]", "[Mentor Name]", "[Designation, Department]"]),
+      sigCell(["Signature of Head of Department", "[Signature]", "[HoD Name]", "[Department]"]),
+    ] })] }),
 ];
 
 const toc = [
@@ -210,7 +220,7 @@ const references = [
 const appendix = [
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Appendix: Supporting Evidence")] }),
-  P("Table A.1 reproduces short verbatim extracts from the primary documents behind the key findings, so that the wording can be checked against each source. Table A.2 lists the figures and the sources each draws on."),
+  P("The guidelines ask for relevant supporting evidence. Because the findings rest on published documents, Table A.1 reproduces short verbatim extracts from the primary sources behind the key findings, so that the wording can be checked against each source. The data source of every figure is given in its caption."),
   ...TABLE("Key verbatim extracts from primary sources", "A", [2300, 4839, 1300, 1200], [
     ["Topic", "Extract (verbatim)", "Source", "Used in"],
     ["Similarity checks", "“GPT-4 can not only pass AP exams and simpler coding challenges; it can also bypass MOSS code similarity”", cite("blog2023"), "§1.4"],
@@ -221,13 +231,10 @@ const appendix = [
     ["AI Fluency scope", "“AI Fluency is available only when Advanced Evaluation and Proctor Mode are enabled for the test.”", cite("kbflu"), "§3.3, §5.3.3"],
     ["AI Fluency data", "“AI Fluency evaluation now uses IDE activity instead of only AI chat interactions.”", cite("rn2607"), "§3.3"],
     ["Device detection", "Object detection “identifies and flags mobile phones and tablets in the candidate’s webcam feed”", cite("rn2604"), "§2.2, §3.2"],
+    ["Survey scope", "“We also surveyed 13,732 developers, engineering managers, recruiters, executives, and students across 102 countries.”", cite("dsr"), "§2.1"],
     ["Strategic direction", "“stop measuring whether a candidate can work without AI, and start measuring whether they can work well with it”", cite("blog2607"), "§3.3"],
-    ["DPDP phasing", "“The Rules introduce an eighteen-month period for phased compliance.”", cite("pib"), "§5.3.4"],
+    ["DPDP commencement", "“Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette.”", cite("gazette"), "§5.3.4"],
   ], { align: ["left", "left", "center", "center"], boldFirstCol: true }),
-  ...TABLE("Figures prepared for the report and their data sources", "A", [1500, 5139, 3000], [
-    ["Item", "Description", "Data source"],
-    ...figures.map((f) => [`Figure ${f.n}`, stripCites(f.caption), citesOf(f.caption)]),
-  ], { boldFirstCol: true }),
 ];
 
 // Lists of figures and tables (built after body is assembled)
@@ -263,9 +270,11 @@ const doc = new Document({
     { reference: "cellbullets", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 220, hanging: 200 } } } }] }] },
   sections: [
-    { properties: { page }, children: cover },
+    { properties: { page: { ...page, borders: { pageBorders: { display: "allPages", offsetFrom: "page" },
+      pageBorderTop: { style: BorderStyle.DOUBLE, size: 12, color: "000000", space: 24 }, pageBorderBottom: { style: BorderStyle.DOUBLE, size: 12, color: "000000", space: 24 },
+      pageBorderLeft: { style: BorderStyle.DOUBLE, size: 12, color: "000000", space: 24 }, pageBorderRight: { style: BorderStyle.DOUBLE, size: 12, color: "000000", space: 24 } } } }, children: cover },
     { properties: { page: { ...page, pageNumbers: { start: 1, formatType: NumberFormat.LOWER_ROMAN } } },
-      footers: { default: footer() }, children: [...certificate, ...abstract, ...toc, ...buildToc(), ...listPage] },
+      footers: { default: footer() }, children: [...certificate, ...abstract, ...toc, ...buildToc()] },
     { properties: { page: { ...page, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } },
       footers: { default: footer() }, children: [...body, ...references, ...appendix] },
   ],
