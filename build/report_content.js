@@ -1,438 +1,450 @@
 // Report text: abstract, chapters and references. Loaded by build_report.js.
+// Citations use keys; numbers are assigned in order of first appearance (IEEE style).
 module.exports = function content(h) {
-  const { P, B, H1, H2, H3, TABLE, FIGURE, BOX, add, TITLE, PageBreak, Paragraph, TextRun, HeadingLevel, AlignmentType, runs } = h;
+  const { P, B, H1, H2, H3, TABLE, FIGURE, BOX, add, TITLE, PageBreak, Paragraph, TextRun, HeadingLevel, AlignmentType } = h;
 
+  // ---------------- reference list (IEEE) ----------------
+  const R = {
+    about: "HackerRank, “About us.” [Online]. Available: https://www.hackerrank.com/about-us (accessed Dec. 3, 2026).",
+    yc: "Y Combinator, “HackerRank: Change the world to value skills over pedigree,” YC company directory. [Online]. Available: https://www.ycombinator.com/companies/hackerrank (accessed Dec. 3, 2026).",
+    pr2023: "HackerRank, “HackerRank launches groundbreaking AI-powered plagiarism detection system, setting a new standard for fairness in developer hiring,” press release, PR Newswire, Mountain View, CA, Jun. 7, 2023. [Online]. Available: https://www.prnewswire.com/news-releases/hackerrank-launches-groundbreaking-ai-powered-plagiarism-detection-system-setting-a-new-standard-for-fairness-in-developer-hiring-301845182.html",
+    tc2018: "TechCrunch, “HackerRank raises $30M to match developers with jobs,” Feb. 13, 2018. [Online]. Available: https://techcrunch.com/2018/02/13/hackerrank-raises-30m-to-match-developers-with-jobs/",
+    tc2019: "TechCrunch, “HackerRank acquires Mimir, an online platform for computer science courses,” Dec. 17, 2019. [Online]. Available: https://techcrunch.com/2019/12/17/hackerrank-acquires-mimir-an-online-platform-for-computer-science-courses/",
+    aiday: "M. McDougall, “HackerRank’s AI Day 2025 product launch recap,” HackerRank Blog, Mar. 13, 2025. [Online]. Available: https://www.hackerrank.com/blog/hackerranks-ai-day-2025-product-launch-recap/",
+    tc2610: "J. Singh, “HackerRank’s AI interviewer offers a glimpse into what job interviews could become,” TechCrunch, Oct. 5, 2026. [Online]. Available: https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/",
+    chatgpt: "OpenAI, “Introducing ChatGPT,” Nov. 30, 2022. [Online]. Available: https://openai.com/index/chatgpt/",
+    gpt4: "OpenAI, “GPT-4,” Mar. 14, 2023. [Online]. Available: https://openai.com/index/gpt-4-research/",
+    blog2023: "M. McDougall, “HackerRank launches AI-powered plagiarism detection,” HackerRank Blog, Jun. 7, 2023. [Online]. Available: https://www.hackerrank.com/blog/hackerrank-launches-ai-powered-plagiarism-detection/",
+    cnbc: "J. Elias, “Meet the 21-year-old helping coders use AI to cheat in Google and other tech job interviews,” CNBC (republished by NBC New York), Mar. 9, 2025. [Online]. Available: https://www.nbcnewyork.com/news/business/money-report/meet-the-21-year-old-helping-coders-use-ai-to-cheat-in-google-and-other-tech-job-interviews/6178911/",
+    eweek: "L. Ticong, “Cheating-as-a-Service: How one student is hacking tech hiring with AI,” eWeek, Mar. 12, 2025. [Online]. Available: https://www.eweek.com/news/tech-hiring-interviews-ai-hacks/",
+    codesignal: "CodeSignal, “CodeSignal detection systems identify and stop record-high cheating attempts as assessment fraud more than doubled in 2025,” press release, San Francisco, CA, Feb. 25, 2026. [Online]. Available: https://codesignal.com/newsroom/press-releases/codesignal-detection-systems-identify-and-stop-record-high-cheating-attempts-as-assessment-fraud-more-than-doubled-in-2025/",
+    dsr: "HackerRank, “2025 Developer Skills Report,” 2025. [Online]. Available: https://www.hackerrank.com/reports/developer-skills-report-2025",
+    standards: "American Educational Research Association, American Psychological Association and National Council on Measurement in Education, _Standards for Educational and Psychological Testing_. Washington, DC: AERA, 2014.",
+    rn2504: "HackerRank Knowledge Base, “April 2025 release notes.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/5686123513-april-2025-release-notes (accessed Dec. 3, 2026).",
+    rn2601: "HackerRank Knowledge Base, “January 2026 release notes.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/2321596225-january-2026-release-notes (accessed Dec. 3, 2026).",
+    rn2604: "HackerRank Knowledge Base, “April 2026 release notes.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/4368819843-april-2026-release-notes (accessed Dec. 3, 2026).",
+    rn2607: "HackerRank Knowledge Base, “July 2026 release notes.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/8142080826-july-2026-release-notes (accessed Dec. 3, 2026).",
+    kbplag: "HackerRank Knowledge Base, “AI plagiarism detection.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/7287334157-ai-plagiarism-detection (accessed Dec. 3, 2026).",
+    plagblog: "HackerRank, “How plagiarism detection works at HackerRank,” HackerRank Blog, Mar. 16, 2023. [Online]. Available: https://www.hackerrank.com/blog/how-plagiarism-detection-works-at-hackerrank/",
+    addon: "HackerRank, “AI Add-on.” [Online]. Available: https://www.hackerrank.com/features/hiring/ai-add-on (accessed Dec. 3, 2026).",
+    kbaat: "HackerRank Knowledge Base, “AI-Assisted Tests.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/1152916770-ai-assisted-tests (accessed Dec. 3, 2026).",
+    kbflu: "HackerRank Knowledge Base, “AI Fluency Evaluation.” [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/1773201418 (accessed Dec. 3, 2026).",
+    blog2607: "D. Bechtel, “How HackerRank is rebuilding developer hiring for the agentic era,” HackerRank Blog, Jul. 29, 2026. [Online]. Available: https://www.hackerrank.com/blog/how-hackerrank-is-rebuilding-developer-hiring-for-the-agentic-era/",
+    dpdpact: "Government of India, _The Digital Personal Data Protection Act, 2023_ (Act No. 22 of 2023), Ministry of Law and Justice, Aug. 11, 2023.",
+    pib: "Press Information Bureau, Government of India, “DPDP Rules, 2025 notified: A citizen-centric framework for privacy protection and responsible data use,” backgrounder, Nov. 17, 2025. [Online]. Available: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+    indiabriefing: "M. Cyrill, “DPDP Rules 2025: India notifies digital privacy law,” India Briefing, Nov. 17, 2025. [Online]. Available: https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html",
+    robbins: "S. P. Robbins and M. Coulter, _Management_. Pearson Education. (Concepts as adapted in the HS251TA Unit I course notes.)",
+    notes: "RV College of Engineering, “HS251TA Principles of Management and Economics: Unit I and Unit II course notes,” Bengaluru, n.d.",
+    chandler: "A. D. Chandler, _Strategy and Structure: Chapters in the History of the American Industrial Enterprise_. Cambridge, MA: MIT Press, 1962.",
+    porter: "M. E. Porter, _Competitive Strategy: Techniques for Analyzing Industries and Competitors_. New York: Free Press, 1980.",
+    g2: "G2, “HackerRank – competitors and alternatives.” [Online]. Available: https://www.g2.com/products/hackerrank-developer-skills-platform/competitors/alternatives (accessed Dec. 3, 2026).",
+    messick: "S. Messick, “Validity of psychological assessment: Validation of inferences from persons’ responses and performances as scientific inquiry into score meaning,” _American Psychologist_, vol. 50, no. 9, pp. 741–749, 1995.",
+    schmidt: "F. L. Schmidt and J. E. Hunter, “The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings,” _Psychological Bulletin_, vol. 124, no. 2, pp. 262–274, 1998.",
+  };
+  const order = [];
+  const c = (...keys) => keys.map((k) => {
+    if (!R[k]) throw new Error("unknown reference key " + k);
+    if (!order.includes(k)) order.push(k);
+    return `[${order.indexOf(k) + 1}]`;
+  }).join("");
+
+  // ---------------- abstract ----------------
   const abstract = [
     new Paragraph({ children: [new PageBreak()] }),
     new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Abstract")] }),
-    P("HackerRank helps employers hire software developers by testing their coding skills online. Its value to customers rests on one promise: that a candidate’s score reflects the candidate’s own ability. Generative AI broke that promise. Since the release of ChatGPT (November 2022) and GPT-4 (March 2023), candidates have been able to produce working code in seconds, and, by HackerRank’s own admission, AI-written code bypasses the similarity checks the industry relied on for years."),
-    P("This case study examines how HackerRank’s management has tried to solve this problem between 2023 and 2026, and why the problem is still not solved. The company responded first with AI-powered plagiarism detection (June 2023), then with AI-based proctoring (2025), and then with phone, tablet and screen-mirroring detection (April 2026). Each new control was followed by a new way of cheating, such as stealth AI “interview copilots” reported in 2025, while the cost of monitoring, the risk of wrongly flagging honest candidates and privacy concerns kept rising. The analysis, based on documentary evidence and Unit I and II concepts (the contingency and systems approaches, POSDCORB, planning, the strategic management process, SWOT, Porter’s Five Forces, competitive strategy and organizational structure), concludes that the current approach treats the symptom, which is AI use, rather than the root cause, which is test design."),
-    P("The study therefore proposes an **AI-Permitted Assessment Model (APAM)**. AI is allowed openly in every assessment, but the tasks are designed so that AI alone is not enough. The model rests on five pillars: open and logged AI, AI-resistant tasks, debug-the-AI questions, scoring of the AI-collaboration process, and a short explain-and-extend viva. These sit on a light-touch integrity base. The report sets out a sample assessment blueprint, a scoring rubric, an implementation plan structured by POSDCORB, a phased roadmap with performance indicators, and a risk and contingency plan."),
-    P("**Keywords:** HackerRank, generative AI, assessment integrity, AI-permitted assessment, contingency approach, strategic management, technical hiring"),
+    P("HackerRank sells online coding assessments to employers who use the scores to screen and interview software developers. The usefulness of those scores depends on three properties: validity (whether they reflect the skills the job requires), reliability (whether they are consistent) and relevance (whether they measure the way developers now work). The public release of capable generative AI tools in 2022–23 put pressure on all three. A candidate could obtain working code from an AI tool during an unsupervised test, and the code-similarity checks the industry had relied on were not designed to catch it."),
+    P("This study, based entirely on published secondary sources, traces HackerRank’s response from 2023 to 2026. Two tracks run in parallel. The first strengthens integrity controls: behavioural AI plagiarism detection (2023), AI-based proctoring (2025), and webcam object detection, screen-mirroring checks and gaze detection (2026). The second accepts AI as part of the job: employer-configurable AI assistants in tests and interviews, AI interaction transcripts, an AI Fluency grade, and an AI interviewer released generally in October 2026. Using Unit I and Unit II concepts of the HS251TA course, including the contingency and systems approaches, POSDCORB, planning, the strategic management process, industry analysis and competitive strategy, the study finds that the response has been timely and increasingly aligned with real work. It also finds that the integrity model still leans on widening monitoring and that little independent evidence on score validity or detection error rates is public."),
+    P("The report proposes an **AI-Permitted Assessment Model (APAM)**. APAM does not re-propose features HackerRank already offers. It combines them with five additions: role-based AI-permitted defaults, pre-release testing of questions against current AI models, seeded-defect review tasks, an explain-and-extend link between the screening test and the interview, and a governance layer of published validity data and candidate appeals. A risk-triggered approach to monitoring underpins the model. Its benefits are treated as hypotheses, and a pilot design with measurable indicators is set out to test them."),
+    P("**Keywords:** HackerRank, generative AI, assessment integrity, AI-assisted assessment, test validity, contingency approach, strategic management"),
   ];
 
   // ================= Chapter 1 =================
   add(H1(1, "Introduction"));
   add(H2("1.1 Title of the Case"));
   add(P(`**“${TITLE}.”**`));
-  add(P("The case falls under the problem categories _“Adapting to a changing business environment: how did management modify its approach?”_ and _“Increasing competition: how did the organization respond to competitive pressure?”_ listed in the Experiential Learning guidelines."));
+  add(P("The case falls under the problem categories _“Adapting to a changing business environment: how did management modify its approach?”_ and _“Increasing competition: how did the organization respond to competitive pressure?”_ in the Experiential Learning guidelines."));
 
   add(H2("1.2 Organization Profile"));
-  add(TABLE("Organization profile of HackerRank", 1, [2900, 6739], [
+  add(TABLE("Organization profile of HackerRank", 1, [2600, 7039], [
     ["Attribute", "Details"],
-    ["Legal / former name", "HackerRank (formerly Interview Street, Inc.) [1]"],
-    ["Founded", "Incorporated as HackerRank on 1 July 2012; roots in Interview Street, started by the same founders [1]"],
-    ["Founders", "Vivek Ravisankar (CEO) and Harishankaran Karunanidhi, both alumni of NIT Tiruchirappalli [1]"],
-    ["Headquarters", "Mountain View, California, USA [1]"],
-    ["India presence", "Bengaluru, Karnataka: engineering, product, design, data-science and research roles [2]"],
-    ["Industry", "HR technology: technical recruitment and developer-skills assessment (B2B Software-as-a-Service)"],
-    ["Core offerings", "Screen (online coding tests), Interview (live coding interviews), Engage, SkillUp (upskilling) and a free Developer Community [6][8]"],
-    ["Scale (company-reported)", "“Over 3,000 customers” and “over 21 million” developers (June 2023) [3]; “over 2,500 companies” and 40% of developers worldwide (March 2025) [6]; over 3 million assessments per year [5]"],
-    ["Funding (selected)", "Y Combinator (first Indian company accepted); US$7.5 million (2015, Recruit Holdings); US$30 million Series C (February 2018, led by JMI Equity) [1]"],
-    ["Acquisition", "Mimir (December 2019), its first acquisition [1]"],
-    ["Employees", "About 1,050 (third-party estimate, Built In) [2]"],
-  ]));
-  add(P("_Note:_ the customer counts in HackerRank’s 2023 press release and its 2025 blog differ. Both are company-reported and are reproduced as published."));
-
+    ["Origin", `Began in July 2009 as InterviewStreet, founded by two computer-science graduates working in Bangalore; the HackerRank product was introduced in September 2012 ${c("about")}`],
+    ["Founders", `Vivek Ravisankar (CEO) and Harishankaran ${c("yc", "about")}`],
+    ["Accelerator", `Y Combinator, Summer 2011 batch ${c("yc")}`],
+    ["Headquarters", `United States. Its 2023 press release is datelined Mountain View, California ${c("pr2023")}; the YC directory lists San Francisco ${c("yc")}`],
+    ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}`],
+    ["Industry", "HR technology: developer-skills assessment and technical hiring, sold as business-to-business software (SaaS)"],
+    ["Main offerings", `Screen (online tests), Interview (live coding interviews), SkillUp, a free developer community and, since 2026, the Chakra AI interviewer ${c("aiday", "tc2610")}`],
+    ["Mission (stated)", `“To change the world to value skills over pedigree” ${c("about")}`],
+    ["Scale (company-reported)", `2,500 customers and 26M+ developers ${c("about")}; “over 3,000 customers” and “over 21 million” developers in June 2023 ${c("pr2023")}. Figures are reproduced as published`],
+    ["Funding and acquisition", `US$30M Series C led by JMI Equity, February 2018 ${c("tc2018")}; acquired Mimir, December 2019 ${c("tc2019")}`],
+  ], { boldFirstCol: true }));
+  
   add(H2("1.3 Background of the Organization"));
-  add(P("HackerRank began as **Interview Street**, founded by two NIT Trichy graduates who first offered mock-interview practice to students. When students proved unwilling to pay, the founders pivoted to selling coding challenges to companies. Interview Street became the first Indian start-up admitted to the Y Combinator accelerator and was renamed HackerRank in 2012 [1]. The company is headquartered in Mountain View, California, and has a large team in Bengaluru [1][2]."));
-  add(P("The business model is **two-sided**. Developers practise for free on the HackerRank community site, which builds a large pool of candidates who already know the platform. Employers pay subscription fees to use the same platform for screening and interviewing. HackerRank therefore sells **trust in a signal**: an employer pays because a score of, say, 85% is believed to show what the candidate can do personally. Anything that weakens that belief threatens the core of the business."));
-  add(P("Over the past decade the company has grown through **product development** rather than diversification, adding live interviews, a large question library, upskilling products and, since 2023, a series of AI-based features [6][7][8][20]."));
+  add(P(`HackerRank grew out of InterviewStreet, the first product of a company its founders started in Bangalore in 2009. The company joined Y Combinator in 2011 and introduced the HackerRank product in September 2012 ${c("about", "yc")}. The company describes its purpose as helping employers judge developers on demonstrated skill rather than on credentials ${c("about")}.`));
+  add(P("The business is two-sided. Developers use the community site free of charge to practise and build profiles, and employers pay to use the same platform for screening and interviews. What employers are buying, in practical terms, is confidence that an assessment result says something useful about a candidate. That makes assessment integrity a commercial issue as well as a technical one."));
+  add(P(`Growth has come mainly through product development within this core market, including the 2019 acquisition of the education platform Mimir ${c("tc2019")} and, since 2023, the AI-related features described in Chapter 3.`));
 
   add(H2("1.4 Background of the Problem"));
-  add(P("On 30 November 2022 OpenAI released ChatGPT to the public [10], and on 14 March 2023 it released GPT-4 [11]. These tools can read a programming question in plain English and produce working code within seconds. Online coding assessments are mostly taken unsupervised from home, so the risk was immediate: a candidate could copy a question into an AI tool and paste the answer back."));
-  add(P("The industry’s standard defence had been **code-similarity checking** with tools such as MOSS (Measure of Software Similarity), which flag submissions that closely match one another. AI-generated code is new each time, so similarity checks largely miss it. HackerRank acknowledged this publicly: _“GPT-4 can not only pass AP exams and simpler coding challenges; it can also bypass MOSS code similarity”_ and _“If you’re relying on MOSS code similarity, you can’t. Not anymore.”_ [4]"));
-  add(P("The problem has **not gone away**. In March 2025, CNBC reported on _Interview Coder_, a tool built by a 21-year-old student to give candidates hidden, real-time AI help during remote coding interviews. Its creator said he had used it to obtain internship offers from large technology firms, which were later revoked [18][19]. The same report quotes Google’s CEO suggesting that “some fraction of the interviews” may need to be in person again, and notes that Deloitte reinstated in-person interviews for its UK graduate programme [18]. Industry data points the same way: a competing platform, CodeSignal, reported that cheating and fraud attempts on its proctored assessments rose from **16% in 2024 to 35% in 2025** [9]. In HackerRank’s own 2025 survey, **76%** of respondents said AI makes it easier to “game” technical assessments [5]."));
+  add(P(`OpenAI released ChatGPT on 30 November 2022 and GPT-4 on 14 March 2023 ${c("chatgpt", "gpt4")}. Both could turn a plain-English programming question into working code in seconds. Screening tests on platforms such as HackerRank are usually taken unsupervised, so the opportunity for misuse was obvious: paste the question into an AI tool, then paste the answer back.`));
+  add(P(`The established safeguard had been code-similarity checking with tools such as MOSS (Measure of Software Similarity), which compares submissions with one another. Because AI produces a fresh solution each time, similarity checks are poorly suited to detecting it. HackerRank said as much in June 2023: _“GPT-4 can not only pass AP exams and simpler coding challenges; it can also bypass MOSS code similarity”_ ${c("blog2023")}.`));
+  add(P(`The issue has continued to evolve since then. In March 2025, CNBC reported on _Interview Coder_, a tool marketed to give candidates hidden, real-time AI help during remote technical interviews, and noted that some employers were reconsidering in-person interviews ${c("cnbc", "eweek")}. CodeSignal, a competing platform, reported that fraud attempts on its own proctored assessments rose from 16% in 2024 to 35% in 2025 ${c("codesignal")}. HackerRank’s 2025 survey found that 76% of its respondents believed AI makes it easier to “game” technical assessments ${c("dsr")}. The sources measure different things, but together they indicate that the problem remained active in 2025–26.`));
 
   add(H2("1.5 Problem Statement"));
   add(BOX("Problem Statement", [
-    "Despite three successive rounds of integrity controls since 2023 (AI plagiarism detection, AI proctoring, and phone and screen-mirroring detection), AI-assisted cheating in online technical assessments continues to grow and change form. HackerRank’s current approach treats AI use as something to be caught. This has locked the company into a costly detection arms race that raises surveillance, risks wrongly flagging honest candidates, and still does not restore employers’ full trust in assessment scores. The management problem is to find a more efficient and lasting way to produce credible skill signals in a world where developers use AI every day at work.",
+    "Since 2023, HackerRank has responded to AI-assisted misconduct in online technical assessments by adding successive integrity controls and, in parallel, by offering employers ways to permit and evaluate AI use. Public evidence suggests that misconduct methods continue to change, that monitoring has widened with each release cycle, and that little independent evidence exists on how valid AI-era assessment scores are or how often integrity flags are wrong. The management problem is how HackerRank can provide employers with valid, reliable and fair skill signals, while AI is a normal part of software work, without depending on an ever-expanding set of monitoring controls.",
   ], "EAF1F8", "1F3A5F"));
 
   add(H2("1.6 Objectives of the Case Study"));
   add(B([
-    "To understand HackerRank’s business and why assessment integrity is central to its value proposition.",
-    "To identify the causes of AI-assisted cheating and explain why the problem persists.",
-    "To document the management approach HackerRank has adopted from 2023 to 2026.",
-    "To analyse that approach using relevant Unit I and Unit II management concepts.",
-    "To evaluate the efficiency and effectiveness of the current approach.",
-    "To propose and plan an improved solution: the AI-Permitted Assessment Model.",
+    "To describe HackerRank’s business and explain why assessment integrity matters to its value proposition.",
+    "To analyse the causes of AI-assisted misconduct in online assessments and why the problem has persisted.",
+    "To document, from public sources, the management response HackerRank adopted between 2023 and 2026.",
+    "To interpret that response using relevant Unit I and Unit II management concepts.",
+    "To evaluate the response against explicit criteria.",
+    "To propose and plan an improvement, the AI-Permitted Assessment Model, that builds on existing capabilities.",
   ]));
 
   add(H2("1.7 Method of Data Collection / Investigation"));
-  add(P("The study follows a **qualitative, documentary case-study design**. Evidence was gathered from publicly available organizational documents (press releases, official blogs, product release notes and feature documentation), from HackerRank’s own survey research, and from independent news reporting and industry data. Every factual statement in this report can be traced to a numbered source in the References. Interpretations, evaluations and recommendations are the team’s own and are presented as such. One hypothetical scenario is used to illustrate the problem, and it is clearly labelled."));
-  add(TABLE("Sources of evidence used in the study", 1, [3000, 4139, 2500], [
-    ["Source type", "Examples", "Used for"],
-    ["Company press releases and blogs", "PR Newswire release (7 June 2023); HackerRank blog posts (2023, 2025) [3][4][6]", "Dates, features, management statements"],
-    ["Product documentation", "Release notes (April 2025, April 2026); AI Add-on page; Proctor Mode article [7][8][20][21]", "Details of the management response"],
-    ["Company research report", "2025 Developer Skills Report: n = 13,732, 102 countries [5]", "Survey evidence on AI use and cheating"],
-    ["Independent news reporting", "CNBC (March 2025); eWeek (March 2025) [18][19]", "Evidence that the problem persists"],
-    ["Industry data", "CodeSignal press release (February 2026) [9]; G2 competitor listing [16]", "Industry trend and competitive context"],
-    ["Reference sources", "Wikipedia; Built In company profile [1][2]", "Company history and profile"],
-    ["Course material and textbooks", "HS251TA Unit I and II notes; Robbins & Coulter; Chandler; Porter [12]–[15]", "Analytical frameworks"],
+  add(P("This is a qualitative case study based on **secondary sources**. No primary data, such as interviews, surveys or site observations, were collected. The evidence base consists of HackerRank’s own publications (press releases, blog posts, knowledge-base articles and release notes), its 2025 Developer Skills Report, independent news reporting, a competitor’s published data, Indian legislation and government material, and academic and textbook sources for the analytical frameworks (Table 1.2). Company publications are treated as statements of what HackerRank says it offers or claims, not as independent proof of effectiveness. Where this report interprets or evaluates, the text says so. The analytical tools used are a fishbone analysis, stakeholder impact analysis, an open-systems model, POSDCORB, SWOT, Porter’s Five Forces and a criteria-based scorecard."));
+  add(TABLE("Evidence base and how each source type is used", 1, [2500, 3839, 3300], [
+    ["Source type", "Examples", "Used for (and caution)"],
+    ["Company publications", `Release notes and help articles ${c("rn2504", "rn2601", "rn2604", "rn2607", "kbaat", "kbflu", "kbplag")}; press release and blogs ${c("pr2023", "blog2023", "aiday", "blog2607")}`, "Features, dates and stated strategy; company claims, not measured outcomes"],
+    ["Company survey", `2025 Developer Skills Report ${c("dsr")}`, "Respondent views; company-run, not a random sample"],
+    ["Independent reporting", `CNBC, eWeek, TechCrunch ${c("cnbc", "eweek", "tc2610")}`, "External view of the problem and of new products"],
+    ["Competitor data", `CodeSignal press release ${c("codesignal")}`, "Industry indicator; covers that company’s platform only"],
+    ["Law and government", `DPDP Act 2023; PIB note on DPDP Rules 2025 ${c("dpdpact", "pib")}`, "Privacy obligations relevant to monitoring"],
+    ["Academic and course sources", `Testing standards; selection research; management texts ${c("standards", "robbins", "notes", "chandler", "porter")}`, "Evaluation criteria and analytical frameworks"],
   ]));
-  add(P("**Analytical tools:** cause-and-effect (fishbone) analysis, stakeholder impact analysis, SWOT, Porter’s Five Forces, the open-systems model, a POSDCORB mapping, an evaluation scorecard and an arms-race cycle model."));
-  add(P("**Treatment of evidence:** figures such as detection accuracy are reported by HackerRank itself. They are labelled **company-reported**, and the report notes where no independent verification was found. Where sources disagree, both figures are shown."));
-
+  
   add(H2("1.8 Scope and Limitations"));
   add(B([
-    "**Scope:** HackerRank’s response to AI-assisted cheating in technical assessments from November 2022 to December 2026, and the design of an improved solution.",
-    "**Internal data:** budgets, internal metrics and the internal organization chart are not in the public domain. Observations about internal structure are therefore inferences from public information and are labelled as such.",
-    "**Company-reported data:** effectiveness figures for HackerRank’s integrity tools are self-reported and have not been independently audited.",
-    "**Fast-changing field:** product features change frequently, so the information is accurate as of the access dates given in the References.",
+    "**Scope:** HackerRank’s response to AI-assisted misconduct, November 2022 to December 2026, and an improvement.",
+    "**No internal data:** budgets, internal metrics, decision processes and the organization chart are not public. The report therefore describes public actions and does not attribute them to particular managers or levels.",
+    "**Self-reported data and fast-changing products:** detection figures come from the company and are unaudited; feature descriptions are accurate as of December 2026.",
   ]));
 
   // ================= Chapter 2 =================
   add(H1(2, "Analysis of the Problem"));
   add(H2("2.1 Nature of the Problem"));
-  add(P("The problem is **strategic**, not merely technical, because it attacks the source of HackerRank’s competitive advantage: credible skill signals. It is also a **two-sided trust problem**:"));
+  add(P("The problem is strategic as well as technical, because it concerns the credibility of the product HackerRank sells. It also affects two groups whose interests partly conflict:"));
   add(B([
-    "**Employers (paying customers)** need valid scores. If AI can produce a high score, employers risk hiring unqualified candidates, blame the platform and question the subscription.",
-    "**Honest candidates (users)** need a fair contest. In the 2025 survey, 73% of developers said it is unfair to lose out to candidates who use AI to game assessments [5].",
+    "**Employers (paying customers)** want scores they can rely on when deciding whom to interview or hire.",
+    `**Candidates (users)** want a fair contest. In the 2025 survey, 73% of respondents said it is unfair to lose out to candidates who use AI to game assessments ${c("dsr")}.`,
   ]));
-  add(P("A **dilemma** makes the problem harder. Developers use AI at work every day: 97% of the 2025 survey respondents use at least one AI assistant [5]. A test that forbids AI therefore measures a way of working that no longer exists, while a test that allows AI without redesign measures nothing. The core question is not “how do we stop AI?” but “**what should a coding assessment measure when AI is everywhere?**”"));
-  add(FIGURE("fig2_dsr_stats.png", 560, 261, "Selected findings of the HackerRank 2025 Developer Skills Report [5]", 2));
+  add(P(`A further tension complicates the picture. The same survey reports that 97% of respondents use at least one AI assistant ${c("dsr")}. A test that bans AI therefore measures something different from everyday work, while a test that allows AI without changing its tasks may measure very little. Seen this way, the question is less about how to stop AI use and more about what a coding assessment ought to measure now that AI is widely used.`));
+  add(P(`These survey figures describe the 13,732 respondents to a HackerRank-run survey across 102 countries, which included developers, hiring managers, recruiters and students ${c("dsr")}. The respondents were not randomly selected, so the percentages indicate attitudes among the platform’s audience rather than among all developers.`));
+  add(FIGURE("fig2_dsr_stats.png", 520, 243, `Selected findings of the HackerRank 2025 Developer Skills Report (company survey, n = 13,732) ${c("dsr")}`, 2));
 
   add(H2("2.2 Why the Problem Persists"));
-  add(P("Three observations from the evidence show that the problem is ongoing rather than solved:"));
+  add(P("Three kinds of evidence suggest that the problem was still active in 2025–26. Each has limits, which are noted alongside it."));
   add(B([
-    "**HackerRank keeps adding new controls.** After plagiarism detection (2023) and Proctor Mode (2025), the April 2026 release added object detection that _“identifies and flags mobile phones and tablets in the candidate’s webcam feed”_, detection of typed-and-deleted messages that _“may indicate communication with others”_, and a screen-mirroring check [20]. Each addition implies that the previous controls were being bypassed.",
-    "**Cheating tools have become products.** Stealth AI assistants built for interviews, such as Interview Coder, were openly marketed in 2025 as undetectable [18][19].",
-    "**The industry trend is rising, not falling.** Fraud attempts on a competitor’s proctored assessments more than doubled between 2024 and 2025, and for entry-level assessments rose from 15% to 40% [9].",
+    `**Misconduct tools have been commercialised.** Independent reporting in 2025 described stealth AI assistants marketed specifically for remote interviews ${c("cnbc", "eweek")}. This shows that such tools exist and are promoted. It does not show how widely they are used.`,
+    `**A competitor reports rising fraud attempts.** CodeSignal reports attempts on its proctored assessments rising from 16% to 35% between 2024 and 2025, and from 15% to 40% for entry-level assessments ${c("codesignal")}. The data cover one platform, use that company’s definitions, and come from a firm that sells detection.`,
+    `**HackerRank keeps extending its controls.** The 2026 releases added webcam detection of phones and tablets, detection of typed-and-deleted messages that _“may indicate communication with others”_, a screen-mirroring check and, in limited availability, gaze detection ${c("rn2604", "rn2607")}. New controls are consistent with an evolving threat, but they do not by themselves prove that earlier controls were being bypassed. Vendors also add features in response to customer demand and competition.`,
   ]));
-  add(FIGURE("fig3_industry_cheating.png", 420, 228, "Industry indicator: cheating and fraud attempt rates on CodeSignal’s proctored assessments [9]", 2));
 
   add(H2("2.3 Causes of the Problem"));
-  add(P("Figure 2.3 groups the causes into six categories. The causes in the top half are **technological and design-related**; those in the bottom half are **human and market-related**. Items without a citation are the team’s analytical inferences."));
-  add(FIGURE("fig4_fishbone.png", 600, 258, "Cause-and-effect (fishbone) analysis of declining trust in online assessments (team analysis)", 2));
+  add(P("Figure 2.2 groups the likely causes into six categories. Items supported by a source are cited in the text below; the remaining items are the team’s analytical inferences."));
+  add(FIGURE("fig4_fishbone.png", 590, 254, "Cause-and-effect analysis of pressure on the credibility of online assessment scores (team analysis)", 2));
   add(B([
-    "**Technology:** free, capable AI tools [10][11]; AI output evades similarity-based detection [4].",
-    "**Assessment design (root cause):** classic algorithm-puzzle questions are exactly the well-defined problems AI solves best. HackerRank’s own report recommends moving away from algorithm-heavy tests towards real-world projects [5].",
-    "**Remote delivery:** screening tests are taken at home without a supervisor, so a second device is hard to see.",
-    "**Candidate behaviour:** 74% of developers report difficulty landing jobs [5], which raises the pressure to gain an edge.",
-    "**Customer side:** employers are still “determining when to allow the use of AI in their hiring process” [5].",
-    "**Industry and market:** competitors market integrity features, which raises customer expectations [9][16].",
+    `**Technology:** capable AI tools are freely available ${c("chatgpt", "gpt4")}, and their output is not caught reliably by similarity checks ${c("blog2023")}.`,
+    `**Assessment design:** short, well-specified algorithm problems are the kind of task AI handles well. HackerRank’s own report recommends moving towards real-world, project-style assessment ${c("dsr")}.`,
+    "**Remote delivery:** screening tests are usually taken at home, where a second device or screen is difficult to observe.",
+    `**Candidate pressure:** 74% of survey respondents reported difficulty finding a job ${c("dsr")}, which may raise the temptation to seek an advantage.`,
+    `**Employer policy:** employers are still “determining when to allow the use of AI in their hiring process” ${c("dsr")}, so the rules candidates face vary between tests.`,
+    `**Market:** rivals compete on integrity and AI features ${c("codesignal", "g2")}, which shapes customer expectations.`,
   ]));
 
-  add(H2("2.4 Impact on the Organization"));
-  add(TABLE("Stakeholder impact analysis", 2, [2100, 4639, 2900], [
-    ["Stakeholder", "Impact", "Basis"],
-    ["Employer customers", "Risk of hiring candidates whose skills were overstated; extra cost of re-testing and in-person rounds; doubts about the value of the subscription", "Shift to in-person interviews reported [18]"],
-    ["Honest candidates", "Unfair competition; growing surveillance and risk of being wrongly flagged", "73% call AI gaming unfair [5]; detector limits [21]"],
-    ["HackerRank (revenue and brand)", "Core product credibility at risk; buyers can switch to rivals or to in-person interviews", "Competitors market integrity [9][16]"],
-    ["HackerRank (operations)", "Continuous R&D spending on detection and monitoring; question libraries lose value", "New integrity features every release cycle [3][7][20]"],
-    ["HackerRank (people)", "Shift in skills needed towards machine-learning and AI research", "Deep-learning roles advertised in Bengaluru [2]"],
+  add(H2("2.4 Impact on the Organization and its Stakeholders"));
+  add(P("Table 2.1 separates three things that are easily blurred: impacts documented in a source, risks that could follow but are not documented for HackerRank, and the team’s interpretation."));
+  add(TABLE("Stakeholder impacts: documented evidence and potential risks", 2, [2000, 3900, 3739], [
+    ["Stakeholder", "Documented evidence", "Potential risk (team assessment)"],
+    ["Employers", `Some employers reported reconsidering in-person interviews ${c("cnbc")}`, "Extra hiring rounds and cost if online scores are trusted less"],
+    ["Candidates", `73% see AI-based gaming as unfair ${c("dsr")}; flags require human review ${c("kbplag")}`, "Wider monitoring, more personal data collected, possible incorrect flags"],
+    ["HackerRank: product and revenue", `Rivals market integrity and AI features ${c("codesignal", "g2")}`, "Weaker differentiation if integrity features become standard"],
+    ["HackerRank: operations", `New integrity features in successive release cycles ${c("rn2504", "rn2604", "rn2607")}`, "Ongoing development, review and support effort; cost not public"],
   ]));
-
-  add(H2("2.5 A Hypothetical Illustration"));
-  add(BOX("HYPOTHETICAL ILLUSTRATION (not an observed event)", [
-    "A mid-sized Bengaluru IT services firm screens 2,000 graduates for 100 roles with a 90-minute online coding test. In 2021, about 15% of candidates score above 80%. In 2025 the same test is used and 40% score above 80%, yet more new hires struggle in their first month. The firm adds webcam proctoring; some honest candidates are flagged for looking away from the screen, and the share of high scorers falls only slightly.",
-    "The test still produces numbers, but they no longer separate strong candidates from weak ones, and more monitoring has not fixed this. The firm’s options are to add costly in-person rounds, demand a better assessment design, or switch vendors. Each is a threat to HackerRank. All figures in this box are invented for illustration only.",
-  ]));
-
-  add(H2("2.6 SWOT Analysis of HackerRank (with respect to the problem)"));
-  add(TABLE("SWOT analysis", 2, [4819, 4820], [
-    ["Strengths (internal)", "Weaknesses (internal)"],
-    ["• Large data set (3M+ assessments per year) [5]\n• Large developer community and brand [3][6]\n• Strong engineering base in Bengaluru [2]\n• Existing AI building blocks: AI-assisted IDE, AI Interviewer [6][8]",
-     "• Question library built around algorithm puzzles that AI solves easily [5]\n• Integrity model is reactive and detection-based\n• Effectiveness claims are self-reported\n• Proctoring adds friction for candidates"],
-    ["Opportunities (external)", "Threats (external)"],
-    ["• Become the standard for assessing AI-collaboration skills\n• Employers need guidance on AI policies [5]\n• Research and data leadership (Developer Skills Report)",
-     "• Ever-improving AI and stealth cheating tools [18][19]\n• Competitors (CodeSignal, HackerEarth, Codility, Mercer Mettl) [16]\n• Employers returning to in-person interviews [18]\n• Privacy regulation, e.g. India’s DPDP Act, 2023 [17]"],
-  ], "2A9D8F"));
-
-  add(H2("2.7 Industry Analysis: Porter’s Five Forces"));
-  add(TABLE("Porter’s Five Forces applied to the developer-assessment industry after generative AI", 2, [2300, 1300, 6039], [
-    ["Force", "Strength", "Explanation"],
-    ["Threat of new entrants", "Medium–High", "AI makes it cheaper to build basic assessment and AI-interview tools, so new start-ups can enter."],
-    ["Bargaining power of buyers", "High", "Enterprise customers can switch platforms, assess in-house, or return to in-person interviews if trust falls [18]."],
-    ["Bargaining power of suppliers", "Medium", "Platforms increasingly depend on a few providers of large AI models for AI features."],
-    ["Threat of substitutes", "High", "In-person interviews, take-home projects, referrals and portfolio-based hiring can all replace online tests."],
-    ["Industry rivalry", "High", "Rivals such as CodeSignal, HackerEarth and Codility compete on integrity and AI features [9][16]."],
-  ]));
-  add(P("Generative AI has **raised** the power of buyers and the threat of substitutes. If online assessment scores lose credibility, employers simply stop buying them, which is why the problem is strategic."));
+  add(P("**Interpretation.** No source reports a loss of customers or revenue at HackerRank as a result of AI-assisted misconduct, and the report does not claim one. The impact is better described as sustained pressure on the credibility of assessment results, to which the company has had to keep responding."));
 
   // ================= Chapter 3 =================
   add(H1(3, "Management Approach Adopted by the Organization"));
-  add(H2("3.1 Overview: A Chronology of Management Decisions"));
-  add(P("HackerRank’s management did not respond with a single fix. It made a sequence of decisions, each triggered by a change in the environment and each adding a new layer of control. Table 3.1 reconstructs this chronology from the company’s own announcements and release notes. The final column records what happened next, which explains why each decision led to the one after it."));
-  add(TABLE("Chronology of HackerRank’s key management decisions, 2023–2026", 3, [1250, 2000, 2700, 1500, 2189], [
-    ["Date", "Trigger", "Management decision", "Decision level", "What followed"],
-    ["Jun 2023", "GPT-4 bypasses similarity checks [4][11]", "Replace similarity checking with AI-based behavioural plagiarism detection [3][4]", "Top management (CEO-announced) [3]", "Cheating moves to channels outside the test window, such as second devices (inferred from the later controls [20])"],
-    ["Q4 2024 – early 2025", "Uncertainty over how AI is changing hiring", "Commission a global survey (13,732 respondents) [5]", "Top management / research", "Data confirms both the gaming risk (76%) and near-universal AI use (97%) [5]"],
-    ["Mar–Apr 2025", "Gaming risk persists while AI use becomes near-universal [5]", "Launch Proctor Mode and copy-paste blocking; introduce AI Interviewer and a guarded AI assistant [6][7][8]", "Top and middle management (product)", "Stealth AI interview tools reported as “undetectable” [18][19]"],
-    ["Apr 2026", "Evasion through phones, tablets and screen sharing (implied by the controls added) [20]", "Add object detection, conversation detection and screen-mirroring checks [20]", "Middle management (product / integrity)", "Industry fraud attempts still rising [9]; surveillance footprint grows"],
-  ]));
-  add(P("Taken together, the decisions fall into three overlapping stages, shown in Figures 3.1 and 3.2: **Detect, Deter and Partial Opening**. The stage labels are our analytical framing; every element under them is drawn from HackerRank’s own announcements and documentation."));
-  add(FIGURE("fig1_timeline.png", 620, 230, "Timeline of the external disruption and HackerRank’s responses [3]–[8], [10], [11], [18]–[20]", 3));
-  add(FIGURE("fig6_three_layers.png", 560, 202, "HackerRank’s three-stage response (team framework based on [4]–[8], [20])", 3));
+  add(H2("3.1 Chronology of Public Actions"));
+  add(P("Table 3.1 lists HackerRank’s publicly documented actions alongside developments in its environment. It records what the company announced or released. It does not claim knowledge of how or by whom the underlying decisions were made."));
+  add(TABLE("Environmental developments and HackerRank’s documented actions, 2022–2026", 3, [1350, 3400, 3789, 1100], [
+    ["Date", "Development in the environment", "HackerRank’s documented action", "Source"],
+    ["Nov 2022 – Mar 2023", "ChatGPT and GPT-4 released", "—", c("chatgpt", "gpt4")],
+    ["Jun 2023", "AI-generated code evades similarity checks", "Launches AI-powered plagiarism detection based on behavioural signals", c("pr2023", "blog2023")],
+    ["Mar–Apr 2025", "Survey shows wide AI use and concern about gaming", "Releases Proctor Mode, external copy-paste blocking, AI Interviewer and an AI-assisted IDE", c("dsr", "aiday", "rn2504")],
+    ["Mar 2025", "Stealth interview assistants reported", "—", c("cnbc", "eweek")],
+    ["Jan 2026", "—", "Adds an AI Fluency grade to test reports", c("rn2601")],
+    ["Apr 2026", "—", "Adds phone and tablet detection, conversation detection and a screen-mirroring check; extends unguarded AI to more question types", c("rn2604")],
+    ["Jul 2026", "—", "AI Fluency uses IDE activity; adds Plan Mode and gaze detection (limited availability)", c("rn2607", "blog2607")],
+    ["Oct 2026", "—", "Chakra AI interviewer made generally available", c("tc2610")],
+  ], { align: ["left", "left", "left", "center"] }));
+  add(P("**Interpretation.** The actions fall into two tracks that run in parallel rather than in sequence (Figure 3.1): an **integrity track** that detects and deters misconduct, and an **AI-permitted track** that lets employers allow AI and assess how it is used. The labels are the team’s framing. The items under them come from the cited documents."));
+  add(FIGURE("fig1_timeline.png", 620, 236, `Two-track timeline of HackerRank’s documented actions, 2022–2026 ${c("chatgpt", "gpt4", "pr2023", "cnbc", "rn2504", "rn2601", "rn2604", "rn2607", "tc2610")}`, 3));
 
-  add(H2("3.2 Stage 1, Detect: AI-Powered Plagiarism Detection (June 2023)"));
-  add(P("On **7 June 2023**, about three months after GPT-4 was released, HackerRank announced an **AI-powered plagiarism detection system** [3][4]:"));
-  add(B([
-    "It tracks **“dozens of signals across three categories”**: coding behaviour, attempt submission and question features [4]. In other words, it looks at _how_ an answer was produced, such as typing patterns and copy-paste events, not only _what_ was submitted [3].",
-    "HackerRank claimed it **“achieves an incredible 93% accuracy rate”** [4]; a later company article gives **85–93% precision** [21].",
-    "The model judges only coding behaviour and ignores characteristics such as gender, race, age or school [3]. CEO Vivek Ravisankar said the launch **“marks a significant milestone”** [3].",
-  ]));
+  add(H2("3.2 The Integrity Track"));
+  add(P(`**Behavioural plagiarism detection (June 2023).** HackerRank replaced reliance on similarity checking with a model that tracks _“dozens of signals across three categories”_: coding behaviour, attempt submission and question features ${c("blog2023")}. At launch the company described a _“93% accuracy rate”_ ${c("blog2023")} and said the model ignores characteristics such as gender, race and age ${c("pr2023")}. Its current documentation gives a different measure: _“an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_. It applies to coding questions only, candidates must consent, and _“human oversight remains crucial”_ ${c("kbplag")}. HackerRank also advises employers not to auto-reject candidates on the basis of a flag ${c("plagblog")}.`));
+  add(P(`**Proctoring (2025).** The April 2025 release introduced Proctor Mode, described as _“AI-powered integrity monitoring”_ with session replay and flagged-session reports, alongside blocking of external copy-paste in Secure Mode ${c("rn2504")}.`));
+  add(P(`**Device and behaviour monitoring (2026).** The April 2026 release added webcam object detection that _“identifies and flags mobile phones and tablets”_, conversation detection, a screen-mirroring check and webcam pre-checks ${c("rn2604")}. In July 2026, gaze detection was released in limited availability as a medium-severity signal ${c("rn2607")}.`));
 
-  add(H2("3.3 Stage 2, Deter: Proctoring and Device Detection (2025–26)"));
-  add(P("At its “AI Day” on **13 March 2025**, HackerRank announced features to be rolled out from April 2025 [6]. The April 2025 release notes include [7]:"));
+  add(H2("3.3 The AI-Permitted Track"));
+  add(P("It is sometimes assumed that AI is restricted in screening tests and allowed only in live interviews. HackerRank’s current documentation shows a broader picture. The capabilities below are offered today, mostly through a paid AI Add-on, and each employer decides how to configure them."));
   add(B([
-    "**Proctor Mode** (limited availability): _“AI-powered integrity monitoring”_ with real-time detection, **session replay** and **flagged-session reports** for recruiters [6][7].",
-    "**External copy-paste prevention in Secure Mode** [7].",
+    `**AI-Assisted Tests.** An employer enables AI assistance at company level and then chooses, for each test section, _No AI assistant_, _Guarded AI assistant_ (the default, which helps with syntax, navigation and concepts but _“does not generate complete solutions”_) or _Unguarded AI assistant_, which _“allows candidates to interact freely with the AI”_. Agent Mode, inline completions and model switching are available only in unguarded mode ${c("kbaat")}. In April 2026, unguarded AI was extended to more question types ${c("rn2604")}.`,
+    `**AI interaction transcript.** The candidate’s conversation with the assistant appears in the Detailed Report and is _“enabled by default for all AI-Assisted Tests”_ ${c("kbaat")}.`,
+    `**AI Fluency Evaluation.** Introduced in January 2026 ${c("rn2601")}, it grades how candidates work with AI (A, B, C or NA) on three dimensions: context quality, critical thinking and collaboration. It applies only to Projects questions and requires Advanced Evaluation and Proctor Mode to be enabled ${c("kbflu")}. Since July 2026 it uses IDE activity as well as chat, and candidates with too little data receive no grade ${c("rn2607")}.`,
+    `**Project-based and repository questions.** Supported types include front-end, back-end, full-stack and code-repository tasks ${c("kbaat")}, and HackerRank describes “Plan-Build-Review” repository assessments ${c("blog2607")}.`,
+    `**AI interviewer.** The AI Interviewer was released in limited availability in April 2025 ${c("rn2504")}. Its successor, Chakra, became generally available in October 2026 after a beta of more than 500,000 interviews. Hiring decisions remain with humans ${c("tc2610")}.`,
   ]));
-  add(P("In **April 2026**, monitoring was extended again [20]:"));
-  add(B([
-    "**Object detection** that flags mobile phones and tablets in the candidate’s webcam feed.",
-    "**Conversation detection**, which flags typed-and-deleted messages that may indicate communication with others.",
-    "A **screen-mirroring detection** check in the desktop app, real-time interview integrity signals, and webcam pre-checks for lighting and face presence.",
-  ]));
+  add(P(`HackerRank’s stated direction has shifted accordingly. A July 2026 company post argues that employers should _“stop measuring whether a candidate can work without AI, and start measuring whether they can work well with it”_ ${c("blog2607")}. Table 3.2 summarises the status of each capability, because the difference between what is offered, what is in limited release and what is only proposed matters for the evaluation in Chapter 5.`));
+  add(TABLE("Status of HackerRank’s AI-related assessment capabilities (December 2026)", 3, [3100, 3339, 2000, 1200], [
+    ["Capability", "Main feature", "Status", "Source"],
+    ["AI-Assisted Tests", "No AI / guarded / unguarded, per section", "Offered (AI Add-on)", c("kbaat")],
+    ["AI Assistant Transcript", "Full chat log in Detailed Report", "Offered, on by default", c("kbaat")],
+    ["AI Fluency Evaluation", "A/B/C/NA grade for Projects questions", "Offered (needs Proctor Mode)", c("kbflu")],
+    ["AI plagiarism detection", "Behavioural flags, coding questions", "Offered", c("kbplag")],
+    ["Gaze detection", "Medium-severity integrity signal", "Limited availability", c("rn2607")],
+    ["Chakra AI interviewer", "AI-led technical interview", "Generally available (Oct 2026)", c("tc2610")],
+  ], { align: ["left", "left", "left", "center"] }));
 
-  add(H2("3.4 Stage 3, Partial Opening: Allowing AI in Limited Form (2025–26)"));
-  add(P("HackerRank has also started to accept AI as part of real work, but only in part:"));
-  add(B([
-    "**AI Interviewer** (April 2025, limited availability) simulates a first-round technical interview and captures more than code correctness [6][7].",
-    "**AI Add-on / AI-assisted IDE:** in screening tests, the AI works only _“as a guarded assistant, providing syntax and debugging support while maintaining assessment integrity”_; in live interviews _“the IDE offers an unguarded AI environment that mirrors the real world”_ [8].",
-    "**New question types** such as RAG (retrieval-augmented generation) questions, and **code-quality grading** [7].",
-    "HackerRank now describes the developer of the future as an **“orchestrator of AI agents”** [6], and its 2025 report recommends real-world projects over algorithm-heavy tests [5].",
-  ]));
-  add(P("In the **screening stage**, which handles the largest volume of candidates and is where most cheating occurs, AI therefore remains restricted and policed. Full AI use is permitted only in live interviews."));
-
-  add(H2("3.5 Supporting Actions: Research and Communication"));
-  add(P("HackerRank also uses **research and communication** as management tools. Its 2025 Developer Skills Report surveyed 13,732 developers, managers, recruiters, executives and students across 102 countries [5]. Publishing findings, such as the fact that 76% believe AI makes gaming assessments easier, positions the company as an authority on the problem and helps justify its new products."));
+  add(H2("3.4 Research and Communication"));
+  add(P(`HackerRank also uses research and public communication. The 2025 Developer Skills Report ${c("dsr")} and the 2026 blog posts ${c("blog2607")} present the company’s reading of the problem to customers and candidates, and they frame the products it releases. This is normal practice for a technology vendor. It also means that much of the publicly available evidence on the problem comes from the company itself, which is a limitation this report takes into account.`));
 
   // ================= Chapter 4 =================
   add(H1(4, "Application of Relevant Management Concepts"));
-  add(P("In line with the guideline that theory should not be forced into a case, this chapter applies only the Unit I and Unit II concepts that clearly explain HackerRank’s behaviour."));
+  add(P(`This chapter applies only those Unit I and Unit II concepts that help explain the case ${c("robbins", "notes")}. For each concept it gives the principle, the documented HackerRank action it relates to, why it applies, a critical evaluation, and its limitations. Because HackerRank’s internal decision-making is not public, the analysis interprets observable actions. It does not describe internal intentions.`));
 
   add(H2("4.1 Contingency Approach (Unit I)"));
-  add(P("The contingency approach holds that there is **no single best way to manage**; the right action depends on situational variables such as environmental uncertainty and task routineness [12]. HackerRank applies this partly: AI is _guarded_ in unsupervised screening tests and _unguarded_ in live interviews [8]. The analysis in Chapter 5 shows, however, that the contingency variable HackerRank has chosen, **supervision**, is less important than a variable it has not yet fully used: **test design**. A well-designed task makes AI use safe in either setting."));
+  add(P(`**Principle.** There is no single best way to manage; the appropriate action depends on situational variables ${c("robbins")}. **Documented action.** HackerRank lets each employer decide, section by section, whether AI is absent, guarded or unguarded ${c("kbaat")}, and integrity features are toggled per test ${c("kbplag")}.`));
+  add(P("**Why it applies and evaluation.** This is close to a textbook contingency design: the right level of AI access depends on the role, the stage of hiring and the employer’s policy. The weakness is that the choice is pushed to employers who, according to the company’s own survey, are still working out their AI policies. **Limitations.** Configurability can produce inconsistent candidate experiences across employers. An alternative is to offer evidence-based default settings by role, which APAM proposes."));
 
   add(H2("4.2 Systems Approach (Unit I)"));
-  add(P("The systems approach views an organization as an **open system** that takes inputs from its environment, transforms them, produces outputs and receives feedback [12] (Figure 4.1)."));
-  add(B([
-    "**Environmental dependence:** a change outside HackerRank’s control (generative AI) disrupted its main output, credible scores.",
-    "**Interdependence of sub-systems:** tighter monitoring in the integrity sub-system lowers candidate experience, which affects the developer community that feeds the brand. Fixing one part in isolation creates problems in another. This is a systems explanation of why detection alone is inefficient.",
-  ]));
-  add(FIGURE("fig5_systems.png", 590, 247, "HackerRank as an open system in the context of AI-assisted cheating (team analysis)", 4));
+  add(P(`**Principle.** An organization is an open system that takes inputs from its environment, transforms them into outputs and adjusts through feedback ${c("robbins")}. **Documented action.** An external change, generative AI, affected HackerRank’s main output (credible results), and the company responded by changing several sub-systems: detection models, proctoring, question types and reports ${c("rn2504", "rn2604", "kbflu")}.`));
+  add(FIGURE("fig5_systems.png", 500, 209, "HackerRank viewed as an open system in the context of AI-assisted misconduct (team analysis)", 4));
+  add(P("**Why it applies and evaluation.** The systems view highlights interdependence. Stronger monitoring in the integrity sub-system increases the data collected from candidates and the review work for recruiters, which may affect candidate experience and the developer community the business relies on. **Limitations.** Without internal data, the model cannot show how strong these interactions are."));
 
   add(H2("4.3 Management Functions: POSDCORB (Unit I)"));
-  add(TABLE("POSDCORB functions as seen in HackerRank’s response", 4, [1800, 5339, 2500], [
-    ["Function", "Evidence from the case", "Source"],
-    ["Planning", "Phased roadmap: detection (2023) → proctoring (2025) → device detection (2026); rollouts announced in advance", "[3][6][7][20]"],
-    ["Organizing", "Capabilities organized around product lines (Screen, Interview, Engage, SkillUp); integrity features shared across products", "[6][8]"],
-    ["Staffing", "Recruitment of machine-learning, deep-learning research and data roles, including in Bengaluru", "[2]"],
-    ["Directing", "CEO publicly frames the change around fairness", "[3]"],
-    ["Coordinating", "Multi-product integrity releases in one cycle (April 2025, April 2026)", "[7][20]"],
-    ["Reporting", "Externally: Developer Skills Report; to customers: flagged-session and integrity reports", "[5][6][7]"],
-    ["Budgeting", "Not publicly disclosed; the steady stream of new integrity features indicates continuing investment", "[7][20]"],
-  ]));
+  add(P(`**Principle.** Gulick’s POSDCORB lists seven management functions ${c("notes")}. Table 4.1 maps each to documented evidence, with the team’s assessment.`));
+  add(TABLE("POSDCORB functions observed in HackerRank’s public actions", 4, [1600, 4339, 3700], [
+    ["Function", "Documented evidence", "Team assessment"],
+    ["Planning", `Features announced in advance and rolled out in stages ${c("aiday", "rn2504")}`, "Visible forward planning; long-term goals not published"],
+    ["Organizing", `Capabilities grouped into product lines and a paid AI Add-on ${c("addon", "kbaat")}`, "Clear packaging; internal structure unknown"],
+    ["Directing", `CEO and company blogs frame the change publicly ${c("pr2023", "tc2610", "blog2607")}`, "Consistent external message"],
+    ["Coordinating", `Same AI modes offered in Screen and Interview ${c("rn2607")}`, "Growing consistency across products"],
+    ["Reporting", `Integrity flags, AI transcript and AI Fluency in reports ${c("kbaat", "kbflu")}`, "Strong reporting to customers; little external audit data"],
+    ["Staffing; Budgeting", "Not publicly documented", "Cannot be assessed from public sources"],
+  ], { boldFirstCol: true }));
+  add(P("**Evaluation and limitations.** As a checklist, POSDCORB shows how much of the response cannot be seen from outside. It also ignores the environment, which is why the systems and contingency views are used alongside it."));
 
-  add(H2("4.4 Planning and Goal Setting (Unit II)"));
-  add(TABLE("Types of plans identified in the case", 4, [2000, 4639, 3000], [
-    ["Plan type", "Application at HackerRank", "Level"],
-    ["Strategic", "Remain the trusted standard for developer hiring in an AI world [5][6]", "Top management"],
-    ["Tactical", "Launch detection (2023), Proctor Mode and AI Interviewer (2025), device detection (2026)", "Middle management / product heads"],
-    ["Operational", "Release schedules (e.g. live by 23 April 2025), limited-availability pilots [7]", "First-line / team leads"],
-    ["Contingency", "Limited-availability launches allow adjustment before full rollout [7]", "All levels"],
-  ]));
-  add(P("These plans form a **means–ends chain**, in which each lower-level plan is the means to the goal above it. The weakness is at the tactical level. Every tactical plan so far has been a new _control_, so the chain keeps producing more monitoring rather than a different way of reaching the strategic goal."));
+  add(H2("4.4 Planning and Decision-Making (Unit II)"));
+  add(P(`**Principle.** Plans range from strategic to operational and form a means–ends chain, and decisions can be programmed (routine) or non-programmed (novel) ${c("notes")}. **Documented action.** Limited-availability releases (Proctor Mode in 2025, gaze detection in 2026) precede wider rollout ${c("rn2504", "rn2607")}, and the AI Fluency method was revised six months after launch ${c("rn2607")}.`));
+  add(P("**Why it applies and evaluation.** Generative AI posed a non-programmed decision under high uncertainty. Staged releases act as contingency planning, allowing adjustment before full commitment. **Limitations.** Public material shows the plans carried out, not the alternatives considered, so the decision process itself cannot be judged."));
 
   add(H2("4.5 Strategic Management Process (Unit II)"));
-  add(P("Chandler (1962) defines strategy as determining long-term goals, adopting courses of action and allocating resources to achieve them [14]. HackerRank completed the first steps well: it identified the threat early and formulated a response quickly. The **evaluation** step shows that results have not matched the goal, since cheating continues [9][18][20]. The strategic management process therefore calls for **reformulating the strategy**, which is what Chapter 6 proposes."));
+  add(P(`**Principle.** Chandler defines strategy as setting long-term goals, adopting courses of action and allocating resources to achieve them ${c("chandler")}. The strategic management process runs from environmental analysis to formulation, implementation and evaluation ${c("notes")}. **Documented action.** HackerRank identified the threat early (June 2023), formulated a response and has since repositioned its strategy around measuring work with AI ${c("blog2023", "blog2607")}.`));
+  add(P("**Why it applies and evaluation.** The record shows a full cycle and arguably a second: a detection-led strategy was later complemented by an AI-permitted one, as the process predicts when results fall short of goals. The weakest stage is evaluation that outsiders can see. HackerRank has not published independent evidence on whether its AI-era scores predict job performance. **Limitations.** The process model assumes deliberate strategy. Some of what is observed may be emergent."));
 
-  add(H2("4.6 Corporate and Competitive Strategy (Unit II)"));
-  add(P("**Corporate strategy:** HackerRank pursues **growth through concentration and product development**. It has stayed in its core industry and added AI features rather than diversifying or retrenching."));
-  add(P("**Competitive strategy:** in Porter’s terms, HackerRank competes on **differentiation** [15]. Detection and proctoring are now offered by rivals too [9][16], so they provide only **competitive parity**. A differentiated position would come from being the first to measure AI-collaboration skill credibly."));
+  add(H2("4.6 Industry Analysis and Competitive Strategy (Unit II)"));
+  add(P(`**Principle.** SWOT relates internal strengths and weaknesses to external opportunities and threats. Porter’s Five Forces explains industry attractiveness through rivalry, entry, substitutes and buyer and supplier power ${c("porter")}. Both tables below are **the team’s analytical judgements**, supported by evidence where it is cited.`));
+  add(TABLE("SWOT analysis of HackerRank with respect to the problem (team judgement)", 4, [4819, 4820], [
+    ["Strengths (internal)", "Weaknesses (internal)"],
+    [`AI-permitted tooling already built: modes, transcripts, AI Fluency ${c("kbaat", "kbflu")}\nLarge developer community ${c("about")}\nAI interviewer at general availability ${c("tc2610")}`,
+     `Effectiveness claims mainly self-reported ${c("kbplag")}\nAI Fluency limited to Projects and tied to Proctor Mode ${c("kbflu")}\nMonitoring footprint widening ${c("rn2604", "rn2607")}`],
+    ["Opportunities (external)", "Threats (external)"],
+    [`Employers still forming AI policies ${c("dsr")}\nDemand for credible evidence of AI-collaboration skill\nPrivacy-respecting design as a differentiator`,
+     `Commercial stealth-assistance tools ${c("cnbc", "eweek")}\nRivals with similar features ${c("codesignal", "g2")}\nIn-person interviews as a substitute ${c("cnbc")}\nPrivacy regulation, e.g. DPDP ${c("dpdpact")}`],
+  ], { subheaderRows: [2], bullets: true }));
+  add(TABLE("Porter’s Five Forces in developer assessment after generative AI (team judgement)", 4, [2400, 1300, 5939], [
+    ["Force", "Rating", "Reasoning"],
+    ["Rivalry among competitors", "High", `Several platforms compete on integrity and AI features ${c("codesignal", "g2")}`],
+    ["Threat of substitutes", "High", `In-person interviews, take-home work and referrals can replace online tests ${c("cnbc")}`],
+    ["Bargaining power of buyers", "Medium–High", "Enterprise buyers can switch vendors or assess in-house"],
+    ["Threat of new entrants", "Medium", "AI lowers the cost of building basic tools; a brand and question library still take time"],
+    ["Supplier power", "Medium", `AI features rely on external model providers; HackerRank offers several models ${c("kbaat")}`],
+  ], { align: ["left", "center", "left"], boldFirstCol: true }));
+  add(P("**Evaluation and limitations.** Both frameworks suggest that the credibility of results is what protects HackerRank against substitutes and buyer power. The ratings are qualitative and should be read as structured reasoning, not measurement."));
 
-  add(H2("4.7 Organizational Structure and Design (Unit II)"));
-  add(P("HackerRank’s internal organization chart is not public, so the following are **inferences from public information**:"));
-  add(B([
-    "**Departmentalization:** the offerings are presented as distinct product lines (Screen, Interview, Engage, SkillUp) [6][8], which suggests **product departmentalization**.",
-    "**Centralization:** integrity features appear as a **shared, central capability** used by several products, such as Secure Mode and Proctor Mode [7][20].",
-    "**Organic structure:** the quick response to GPT-4 and the use of limited-availability pilots are typical of an **organic** structure suited to a dynamic environment [13].",
-    "**Geographic spread:** the Mountain View headquarters and the Bengaluru team [1][2] require coordination across time zones.",
-  ]));
-
-  add(H2("4.8 Managerial Skills, Roles and the Behavioral Approach (Unit I)"));
-  add(P("**Katz’s skills** [12]: top management showed **conceptual skill** in recognising an industry-level threat early. Middle managers needed **human skill** to align product, sales and customer-success teams, and engineers needed **technical skill** to build the detection models. **Mintzberg’s roles** [12]: the CEO acted as **spokesperson** [3], **entrepreneur** (new AI products) and **disturbance handler**."));
-  add(P("**Behavioral approach:** people’s perceptions decide whether a system is accepted. Proctoring relies on the behavioral effect that people act differently when observed, a theme related to the Hawthorne Studies [12]. Heavy surveillance can also make honest candidates feel distrusted. HackerRank’s own material admits that detection _“may flag legitimate fast coders”_ [21]."));
+      add(P(`**Competitive strategy.** Porter distinguishes cost leadership, differentiation and focus ${c("porter")}. HackerRank competes through product features and a paid AI Add-on rather than on price ${c("addon")}, which points to differentiation. Proctoring-type features are common across rivals and probably offer parity rather than lasting advantage; AI Fluency and Chakra are a more distinctive basis, provided employers trust their validity. Generic strategies simplify reality, and HackerRank’s pricing is not public.`));
 
   // ================= Chapter 5 =================
-  add(H1(5, "Evaluation of the Solution"));
-  add(H2("5.1 Evaluation Scorecard"));
-  add(P("HackerRank does not publish independently audited results, so the evaluation uses explicit criteria and states the evidence behind each rating. The ratings are the team’s judgement."));
-  add(TABLE("Evaluation of HackerRank’s current approach", 5, [2200, 4539, 1400, 1500], [
-    ["Criterion", "Evidence", "Rating", "Confidence"],
-    ["Speed of initial response", "Detection launched about 3 months after GPT-4 [4][11]", "Strong", "High"],
-    ["Problem actually solved?", "Cheating continues and new forms keep appearing [9][18][20]", "Weak", "High"],
-    ["Detection accuracy", "85–93% precision, company-reported [4][21]; no independent audit found", "Uncertain", "Low"],
-    ["Fairness to honest candidates", "Company admits possible false flags of “legitimate fast coders” [21]; no public appeal process found", "Weak", "Medium"],
-    ["Efficiency (cost per credible signal)", "Each cycle adds monitoring layers: detection, proctoring, phone and screen-mirroring checks [3][7][20]", "Weak", "Medium"],
-    ["Candidate experience and privacy", "Webcam monitoring and object detection collect personal data [20]; DPDP Act obligations [17]", "Concern", "Medium"],
-    ["Strategic fit with AI-era work", "AI allowed fully only in live interviews; still restricted in screening [8]", "Partial", "High"],
-    ["Competitive position", "Rivals offer similar integrity features [9][16]", "Parity", "Medium"],
-  ]));
+  add(H1(5, "Evaluation of the Existing Solution"));
+  add(H2("5.1 Evaluation Criteria"));
+  add(P(`The criteria are drawn from testing standards and personnel-selection research ${c("standards", "messick", "schmidt")} and from the Unit I distinction between efficiency (doing things right) and effectiveness (doing the right things) ${c("robbins")}. Table 5.1 defines each one and the evidence needed to judge it.`));
+  add(TABLE("Evaluation criteria and the evidence each requires", 5, [2300, 4239, 3100], [
+    ["Criterion", "Definition", "Ideal evidence"],
+    ["Validity", "Scores support the intended hiring decision, e.g. predict job performance", "Predictive-validity studies"],
+    ["Reliability", "Results are consistent across occasions, raters and forms", "Consistency and rater-agreement data"],
+    ["Integrity accuracy", "Flags identify misconduct correctly and miss little", "Precision, recall and false-positive rate"],
+    ["Fairness", "No group is disadvantaged; candidates can contest flags", "Subgroup error rates; appeal process"],
+    ["Efficiency", "Resources used per credible result", "Cost and recruiter review time"],
+    ["Proportionality and privacy", "Data collected is necessary for the purpose", "Data inventory; legal compliance"],
+    ["Relevance", "Tasks reflect how the job is done today", "Task design; AI policy"],
+  ], { boldFirstCol: true }));
 
-  add(H2("5.2 Why the Current Approach Remains Inefficient"));
-  add(H3("5.2.1 It is a detection arms race"));
-  add(P("Every control so far has been answered by a new way of cheating (Figure 5.1). Similarity checks were beaten by AI-generated code, AI detection pushed cheating onto second screens and phones, and webcam proctoring is now being extended to look for those devices [20], while stealth AI tools are marketed as undetectable [18][19]. In an arms race, the defender must pay continuously just to stand still."));
-  add(FIGURE("fig7_arms_race.png", 470, 300, "The detection arms race in online technical assessment (team analysis based on [3], [7], [10], [11], [18]–[21])", 5));
-  add(H3("5.2.2 Rising cost and false flags"));
-  add(P("By HackerRank’s own figure of **85–93% precision** [21], roughly **7 to 15 of every 100 flagged attempts may be wrong**. As monitoring widens to phones, conversations and screen mirroring, there are more signals that can be misread, and each flag needs human review, which adds cost for recruiters. This is a loss of **efficiency** in the Unit I sense: more input (monitoring, review time) for the same or less output (credible signals)."));
-  add(H3("5.2.3 It treats the symptom, not the root cause"));
-  add(P("The root cause identified in Chapter 2 is **test design**: questions that AI can solve on its own. Detection and proctoring do not change the questions; they only try to stop candidates using the tool that solves them. Even HackerRank’s own report recommends moving away from algorithm-heavy tests [5], yet in screening tests AI remains restricted rather than designed for [8]."));
-  add(H3("5.2.4 It conflicts with how developers now work"));
-  add(P("Since 97% of developers use AI assistants [5], banning or limiting AI in screening measures a way of working that employers no longer need. This lowers **effectiveness**: the test is not measuring the right thing, however well it is policed."));
-  add(H3("5.2.5 It damages candidate trust and raises privacy risk"));
-  add(P("Webcam monitoring and object detection [20] require the collection of personal data. Under India’s Digital Personal Data Protection Act, 2023 [17], such processing needs a clear purpose and consent. Heavy surveillance also tells honest candidates that they are presumed guilty, which harms the free developer community on which HackerRank’s model depends."));
+  add(H2("5.2 Evaluation Scorecard"));
+  add(P("Table 5.2 applies the criteria. The assessments are the team’s interpretation; the last column states the strength of the evidence, so that missing data is not mistaken for poor performance."));
+  add(TABLE("Evaluation of HackerRank’s current approach (team interpretation)", 5, [1800, 4339, 1900, 1600], [
+    ["Criterion", "Available evidence", "Assessment", "Evidence strength"],
+    ["Speed of response", `Detection launched about three months after GPT-4 ${c("gpt4", "blog2023")}`, "Strong", "High"],
+    ["Relevance", `Unguarded AI, transcripts and AI Fluency now offered ${c("kbaat", "kbflu")}`, "Improving", "High"],
+    ["Validity", "No published predictive-validity data found", "Unknown", "Low"],
+    ["Integrity accuracy", `85% precision reported; recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Medium"],
+    ["Fairness", `Human review advised ${c("kbplag", "plagblog")}; no public appeal process found`, "Partly addressed", "Medium"],
+    ["Efficiency", `Monitoring layers added each cycle ${c("rn2604", "rn2607")}; cost not public`, "Uncertain", "Low"],
+    ["Proportionality", `Webcam, object and gaze detection collect more data ${c("rn2604", "rn2607")}`, "Concern", "Medium"],
+  ], { align: ["left", "left", "center", "center"], boldFirstCol: true }));
 
-  add(H2("5.3 What the Current Approach Got Right"));
+  add(H2("5.3 Key Findings"));
+  add(H3("5.3.1 A detection–evasion cycle"));
+  add(P(`The public record is consistent with a cycle in which each new control prompts misconduct to move to channels the control does not cover (Figure 5.1). Similarity checks gave way to behavioural detection. Reports then focused on second devices and stealth assistants ${c("cnbc")}, followed by device, screen-mirroring and gaze detection ${c("rn2604", "rn2607")}. This is the team’s interpretation: the sources do not link any specific control to any specific workaround, and the cycle does not imply the controls are ineffective. It does suggest that monitoring needs continuing investment to stay useful.`));
+  add(FIGURE("fig7_arms_race.png", 390, 248, "The detection–evasion cycle in online technical assessment (team interpretation)", 5));
+
+  add(H3("5.3.2 What the reported detection figures show"));
+  add(P(`HackerRank’s documentation reports an overall **precision** of 85% for AI plagiarism detection, defined as the share of flagged sessions that are correct ${c("kbplag")}. On that definition, about 15 in every 100 flagged sessions would be incorrect flags. Precision does not show how much misconduct the model misses (**recall**) or what share of honest sessions get flagged (the **false-positive rate**), and neither figure appears in the sources reviewed. The 93% figure from 2023 is described as **accuracy** ${c("blog2023")}, a different measure whose test conditions are not stated, so the two numbers should not be combined. Table 5.3 summarises what is and is not known.`));
+  add(TABLE("Reported and unreported detection metrics", 5, [2600, 3539, 3500], [
+    ["Metric", "What it answers", "Status in public sources"],
+    ["Precision", "Of flagged sessions, how many are correct?", `85%, company-reported ${c("kbplag")}`],
+    ["Accuracy", "Share of all classifications that are correct", `93% claimed at launch, 2023 ${c("blog2023")}`],
+    ["Recall", "Of actual misconduct, how much is flagged?", "Not reported"],
+    ["False-positive rate", "Of honest sessions, how many are flagged?", "Not reported"],
+    ["Subgroup error rates", "Do errors differ across groups?", "Not reported"],
+    ["Independent audit", "Has a third party verified the figures?", "None found"],
+  ], { boldFirstCol: true }));
+  add(P("A flag is therefore a prompt for human judgement, not a verdict, as HackerRank’s own guidance also says. As new signal types are added, recruiters may have more flags to review, although no public data show by how much."));
+
+  add(H3("5.3.3 The AI-permitted track is real but optional"));
+  add(P(`The most significant development in the case is that HackerRank already lets employers permit AI openly, records how candidates use it and grades AI fluency ${c("kbaat", "kbflu")}. The limits lie in how these features are deployed. Guarded mode is the default ${c("kbaat")}. The features sit in a paid add-on ${c("kbaat")}. AI Fluency covers Projects questions only and requires Proctor Mode ${c("kbflu")}. The AI-permitted track therefore complements the integrity track rather than replacing it, and the share of employers choosing unguarded mode is not published.`));
+
+  add(H3("5.3.4 Privacy and proportionality"));
+  add(P(`Webcam-based object and gaze detection involve processing personal data. India’s Digital Personal Data Protection Act, 2023 ${c("dpdpact")} requires a lawful purpose, notice and consent for such processing. The DPDP Rules, 2025 were notified on 14 November 2025 with an eighteen-month period for phased compliance ${c("pib")}. Provisions establishing the Data Protection Board took effect immediately, rules on consent managers follow after twelve months, and the core obligations on organisations, including consent notices, security safeguards and retention limits, apply after eighteen months ${c("indiabriefing")}. By the team’s calculation, that is around May 2027. For candidates assessed in India, data minimisation is therefore a growing compliance consideration. The report does not suggest any current non-compliance.`));
+
+  add(H2("5.4 What the Current Approach Does Well"));
   add(B([
-    "**Speed:** the early response shows strong conceptual skill at the top.",
-    "**Fairness intent:** excluding demographics from detection models [3] and offering human review of replays [6].",
-    "**Building blocks:** the AI-assisted IDE and AI Interviewer [6][8] already contain much of what an improved solution needs, so a better model does not have to start from scratch.",
+    "**Timeliness and transparency:** the first response came within months of GPT-4, and transcripts and session replay give recruiters material to review.",
+    `**Human oversight:** documentation positions flags as inputs to human decisions ${c("kbplag", "plagblog")}.`,
+    `**Strategic direction:** a public shift towards measuring work with AI ${c("blog2607")}.`,
   ]));
 
-  add(H2("5.4 Overall Assessment"));
-  add(P("In the Unit I terms of **efficiency** (doing things right) and **effectiveness** (doing the right things), HackerRank’s current approach is becoming **less efficient**, because each cycle costs more, and is only **partly effective**, because it still measures coding without AI in screening. The response was fast and well-intentioned, but it is a short-term fix to a long-term structural change. A different strategy is needed."));
+  add(H2("5.5 Overall Assessment"));
+  add(P("On the evidence available, HackerRank’s approach is **responsive and increasingly relevant**. Its effectiveness cannot be confirmed, because validity and error-rate data are not public, and its efficiency is uncertain, because the cost of the growing set of controls is not disclosed. The main gap is not a missing feature. It is the absence of a published, evidence-based model that tells employers when AI should be permitted, how AI-permitted results are validated, and how much monitoring is proportionate. Chapter 6 addresses that gap."));
 
   // ================= Chapter 6 =================
   add(H1(6, "Alternative / Improved Solutions Suggested by Students"));
-  add(H2("6.1 The Core Idea: Permit AI, Redesign the Test"));
-  add(P("The team proposes the **AI-Permitted Assessment Model (APAM)**. Instead of trying to catch candidates using AI, HackerRank should **allow AI openly in every assessment, including screening tests and interviews**, and **design the tasks so that AI alone cannot complete them well**. When AI use is permitted, using AI is no longer cheating, so most of the detection arms race disappears. What remains to verify is only that the right person took the test, which is a much simpler problem."));
-  add(BOX("Why APAM is practical, not complex", [
-    "APAM does not require new technology. HackerRank already has an AI-assisted IDE that runs in an “unguarded” mode in interviews, an AI Interviewer, question types such as RAG problems, and code-quality grading [6][7][8]. APAM extends what already works in live interviews to the screening stage, and changes **what is scored** rather than **what is watched**.",
-  ], "EAF7F5", "2A9D8F"));
+  add(H2("6.1 Starting Point and Gap"));
+  add(P("Recommending that AI be allowed in assessments would add little, because HackerRank already offers it. The **AI-Permitted Assessment Model (APAM)** instead combines existing capabilities into a default approach and adds components not found in the public documentation reviewed (Table 6.1)."));
+  add(TABLE("Existing capabilities, remaining gaps and the APAM response", 6, [2100, 2600, 2539, 2400], [
+    ["Area", "Exists today", "Gap identified", "APAM component"],
+    ["AI access", `No AI / guarded / unguarded per section ${c("kbaat")}`, "Guarded is the default; no role-based guidance found", "Role-based AI-permitted defaults"],
+    ["Question quality", "Large library; project and repository tasks", "No public process for testing questions against current AI models", "Pre-release AI-solvability testing"],
+    ["Judging AI output", `AI Fluency: context, critical thinking, collaboration ${c("kbflu")}`, "Not available outside Projects; tied to Proctor Mode", "Seeded-defect review tasks"],
+    ["Ownership of work", `AI interviewer; live interviews ${c("tc2610")}`, "No documented link between a screening submission and the interview", "Explain-and-extend follow-up"],
+    ["Monitoring", `Proctoring, object and gaze detection ${c("rn2604", "rn2607")}`, "Monitoring is broad by default", "Risk-triggered integrity"],
+    ["Evidence and redress", `Human review advised ${c("kbplag")}`, "No published validity or error data; no appeal route found", "Validation and governance layer"],
+  ], { boldFirstCol: true }));
 
-  add(H2("6.2 The Five Pillars of APAM"));
-  add(FIGURE("fig8_apam_model.png", 610, 234, "The proposed AI-Permitted Assessment Model (team proposal)", 6));
+  add(H2("6.2 Components of APAM"));
+  add(FIGURE("fig8_apam_model.png", 560, 233, "Components of the proposed AI-Permitted Assessment Model (team proposal)", 6));
   add(B([
-    "**1. Open, logged AI:** every candidate gets the same built-in AI assistant. Because using it is allowed and recorded, there is little incentive to use a hidden second device.",
-    "**2. AI-resistant tasks:** questions set inside a larger existing codebase, with ambiguous requirements or business constraints, so that judgement, not just code generation, is required.",
-    "**3. Debug-the-AI:** candidates receive AI-generated code containing subtle errors and must find, explain and fix them, which tests the most important skill in AI-assisted work.",
-    "**4. Process scoring:** the AI interaction log is scored. Did the candidate break the problem down, prompt clearly, test the output, and reject wrong suggestions?",
-    "**5. Explain and extend:** a short viva, live or through the AI Interviewer, in which the candidate explains their own solution and then handles a change request. A candidate who did not understand their code cannot do this.",
+    "**1. Role-based AI-permitted defaults.** For roles where AI use is part of the job, the default test configuration is unguarded AI, with the transcript on. Employers can still choose otherwise, but they start from guidance rather than a blank choice.",
+    "**2. Pre-release AI-solvability testing.** Before release, and again when major models change, every question is attempted by current AI models acting alone. Questions that AI solves fully without human judgement are revised or moved to no-AI sections.",
+    "**3. Seeded-defect review tasks.** Candidates receive AI-generated code with planted, realistic defects and must find, explain and fix them. This extends the evaluation of critical judgement beyond Projects questions.",
+    "**4. Explain-and-extend follow-up.** The next interview, human or AI-led, opens with the candidate’s own screening submission. The candidate explains key choices and handles a small change request.",
+    "**5. Validation and governance.** Publish validity and error-rate data at regular intervals, commission an independent audit, and provide a simple route for candidates to contest flags.",
   ]));
-  add(P("**Light-touch integrity base:** identity verification and a single-device check replace continuous webcam surveillance. Monitoring is reduced to answering one question: is this the right person?"));
+  add(P("**Foundation: risk-triggered integrity.** Identity verification and a single-device check remain the baseline. More intrusive signals, such as continuous gaze analysis, are used only when a defined risk indicator appears, and they are always reviewed by a person. Whether this reduces data collection without weakening integrity is one of the questions the pilot would test."));
 
-  add(H2("6.3 Current Approach versus APAM"));
-  add(TABLE("Comparison of the current approach and the proposed model", 6, [2300, 3670, 3669], [
-    ["Dimension", "Current approach (2023–26)", "Proposed APAM"],
-    ["View of AI", "A threat to be detected and restricted", "A tool to be used openly and assessed"],
-    ["What is measured", "Can the candidate code without AI?", "Can the candidate deliver correct, well-reasoned work with AI?"],
-    ["Main integrity tool", "Behavioural detection, webcam proctoring, device detection", "Task design, process logs, explain-and-extend viva"],
-    ["Cost trend", "Rising: new controls every cycle", "Falling: fewer controls, more reuse of questions"],
-    ["False-flag risk", "7–15 per 100 flags (from 85–93% precision) [21]", "Low: AI use is not an offence"],
-    ["Candidate experience", "Surveillance, suspicion", "Realistic, respectful"],
-    ["Fit with real work", "Partial (AI only in live interviews) [8]", "Full: matches how 97% of developers work [5]"],
-    ["Competitive position", "Parity with rivals [9][16]", "Differentiation: first credible AI-skills signal"],
-  ]));
+  add(H2("6.3 Candidate Workflow"));
+  add(P("**(1) Notice and consent:** the candidate is told which AI tools are allowed, what is recorded and why. **(2) Identity and device check** at the start. **(3) AI-permitted tasks:** project or repository work with the built-in assistant, with the transcript recorded. **(4) Seeded-defect review** of flawed AI-generated code. **(5) Scoring:** outcome scores, AI Fluency evidence and rubric scores are combined, and any integrity flag goes to a person for review. **(6) Explain-and-extend:** the next interview begins with the candidate’s own submission."));
 
-  add(H2("6.4 Sample Assessment Blueprint"));
-  add(P("Table 6.2 shows how a 90-minute screening test could be structured under APAM. It is an illustrative design by the team, not an existing HackerRank product."));
-  add(TABLE("Illustrative 90-minute APAM screening test (team design)", 6, [1100, 3200, 3039, 1100, 1200], [
-    ["Part", "Task", "What it tests", "Time", "Weight"],
-    ["A", "Extend a feature in a provided 1,500-line codebase, with AI allowed", "Reading unfamiliar code, judgement, integration", "35 min", "35%"],
-    ["B", "Review and fix an AI-generated module with planted bugs", "Critical evaluation of AI output, testing", "20 min", "25%"],
-    ["C", "Write tests and handle an edge-case requirement change", "Verification discipline, adaptability", "15 min", "15%"],
-    ["D", "AI-led viva: explain the Part A design, then handle a change request", "Understanding and ownership of the work", "15 min", "20%"],
-    ["—", "Process score from the AI interaction log", "Prompting, verifying, rejecting wrong output", "—", "5%"],
-  ]));
+  add(H2("6.4 Illustrative Assessment Blueprint and Rubric"));
+  add(P("Table 6.2 shows how a 90-minute screening test could be structured under APAM. It is a design for discussion, not an existing HackerRank product. The weights are starting assumptions, to be calibrated in the pilot."));
+  add(TABLE("Illustrative 90-minute APAM screening test (team design)", 6, [800, 3600, 3039, 1000, 1200], [
+    ["Part", "Task", "What it assesses", "Time", "Weight"],
+    ["A", "Extend a feature in a provided codebase, with AI allowed", "Reading unfamiliar code; integration; judgement", "40 min", "40%"],
+    ["B", "Find and fix defects in an AI-generated module", "Critical evaluation of AI output; testing", "25 min", "30%"],
+    ["C", "Write tests for a changed requirement", "Verification; adaptability", "20 min", "20%"],
+    ["—", "Review of the AI transcript against the rubric", "How AI was used", "—", "10%"],
+    ["Total", "Plus a 5-minute identity check", "", "85 min", "100%"],
+  ], { align: ["center", "left", "left", "center", "center"], totalRow: true }));
+  add(P(`The rubric in Table 6.3 builds on the three dimensions HackerRank already uses for AI Fluency ${c("kbflu")} and adds verification and ownership.`));
+  add(TABLE("Proposed rubric for AI collaboration (team design)", 6, [2200, 2480, 2480, 2479], [
+    ["Dimension", "Developing (1)", "Competent (2)", "Strong (3)"],
+    ["Context and decomposition", "Pastes the whole task into the AI", "Splits the task into steps", "Plans first; gives the AI precise context"],
+    ["Critical judgement", "Keeps incorrect AI code", "Fixes obvious errors", "Rejects or improves flawed output with reasons"],
+    ["Verification", "Submits untested code", "Runs the provided tests", "Writes own tests, including edge cases"],
+    ["Ownership (follow-up)", "Cannot explain the code", "Explains the main logic", "Explains trade-offs; adapts to change"],
+  ], { boldFirstCol: true }));
 
-  add(H2("6.5 AI-Collaboration Scoring Rubric"));
-  add(TABLE("Proposed rubric for scoring AI collaboration (team design)", 6, [2400, 2400, 2400, 2439], [
-    ["Criterion", "Weak (1)", "Competent (2)", "Strong (3)"],
-    ["Problem decomposition", "Pastes the whole question into the AI", "Splits the task into a few steps", "Plans the steps first, then uses AI for specific parts"],
-    ["Prompt quality", "Vague, repeated prompts", "Clear prompts with context", "Precise prompts with constraints and examples"],
-    ["Verification", "Accepts output untested", "Runs the provided tests", "Writes own tests, checks edge cases"],
-    ["Critical judgement", "Keeps incorrect AI code", "Fixes obvious errors", "Rejects or improves flawed suggestions with reasons"],
-    ["Ownership (viva)", "Cannot explain the code", "Explains the main logic", "Explains trade-offs and adapts to a change quickly"],
-  ]));
-
-  add(H2("6.6 Implementation Plan using POSDCORB"));
-  add(TABLE("Implementing APAM through the management functions", 6, [1700, 5239, 2700], [
-    ["Function", "Action", "Responsible level"],
-    ["Planning", "Set the strategic goal (“credible AI-era skill signals”); approve a three-phase roadmap (Table 6.5)", "Top management"],
-    ["Organizing", "Create a cross-functional **APAM programme team** (assessment science, ML, product, customer success, legal) in a matrix structure", "Top and middle management"],
-    ["Staffing", "Train content teams in AI-resistant question design; add assessment-science specialists", "Middle management / HR"],
-    ["Directing", "CEO communicates the shift from policing to designing, internally and to customers", "Top management"],
-    ["Coordinating", "Align Screen, Interview and SkillUp so candidates meet the same AI rules throughout", "Middle management"],
-    ["Reporting", "Publish an annual integrity and validity report with independently audited metrics", "Top management"],
-    ["Budgeting", "Re-allocate part of the detection and monitoring spend to question design and validation studies", "Top management / Finance"],
+  add(H2("6.5 Implementation Plan using POSDCORB"));
+  add(TABLE("Implementing APAM through the management functions", 6, [1600, 5439, 2600], [
+    ["Function", "Proposed action", "Output"],
+    ["Planning", "Define pilot scope, roles covered and decision criteria (Table 6.5)", "Approved pilot plan"],
+    ["Organizing", "Form a cross-functional team: assessment science, content, ML, product, legal, customer success", "Named team with clear ownership"],
+    ["Staffing", "Train content writers in AI-solvability testing and seeded-defect design", "Trained authors; review checklist"],
+    ["Directing", "Explain to customers and candidates what is allowed, recorded and why", "Candidate notice; customer guide"],
+    ["Coordinating", "Link Screen results to Interview and Chakra follow-ups", "Explain-and-extend workflow"],
+    ["Reporting", "Publish pilot results, including error rates and validity estimates", "Validity and integrity report"],
+    ["Budgeting", "Estimate content, inference and review costs before scaling", "Cost model for decision"],
+  ], { boldFirstCol: true }));
+  add(H3("Technical, operational, financial and privacy considerations"));
+  add(B([
+    "**Technical:** solvability testing must be repeated as models improve; seeded defects must be realistic; screening data must pass to the interview product.",
+    "**Operational:** follow-ups add interviewer time, and rubric scoring needs rater calibration.",
+    "**Financial:** costs include question redesign, AI inference for unguarded sessions and validation studies. Any savings in monitoring or review time are possible but unproven, and should be measured rather than assumed.",
+    `**Privacy:** collect only what each step needs, explain it in a clear notice, and set retention limits. This is consistent with the direction of the DPDP framework ${c("dpdpact", "pib")}.`,
   ]));
 
-  add(H2("6.7 Phased Roadmap and Performance Indicators"));
-  add(TABLE("Three-phase roadmap for APAM", 6, [1500, 1500, 3639, 3000], [
-    ["Phase", "Time frame", "Key actions", "Success indicators (proposed KPIs)"],
-    ["1. Pilot", "0–6 months", "Run APAM tests alongside current tests with 10–20 volunteer customers; build the rubric and viva flow", "Correlation of APAM scores with interview outcomes; candidate satisfaction; recruiter review time"],
-    ["2. Scale", "6–18 months", "Make APAM the default for new tests; offer AI-policy templates to employers; launch an appeal process for remaining flags", "Share of tests on APAM; flagged-session rate; customer renewal rate"],
-    ["3. Lead", "18–36 months", "Publish an audited validity report; position “AI-collaboration score” as an industry benchmark", "Independent validity results; new-customer wins; brand perception"],
-  ]));
-  add(P("The indicators follow the Unit II distinction between **outcome goals**, such as renewal and validity, and **process goals**, such as the share of tests converted. No values are given because none are publicly available; they would be set during the pilot."));
+  add(H2("6.6 Pilot Design and Performance Indicators"));
+  add(P("APAM should be tested before it is scaled. A suitable design is a six-month pilot with a few volunteer employers, in which comparable roles are assessed with APAM and with the current configuration and later interview and early-job outcomes are compared, with candidates’ informed consent. Table 6.5 lists the indicators. Targets are not stated because no baseline data are public; they would be set from the pilot’s first months."));
+  add(TABLE("Proposed pilot indicators (KPIs)", 6, [2200, 3739, 2200, 1500], [
+    ["Indicator", "Definition", "Data source", "Goal type"],
+    ["Predictive validity", "Correlation of test score with structured-interview or early job ratings", "Employer outcome data", "Outcome"],
+    ["Rater agreement", "Agreement between two raters on rubric scores", "Double-scored sample", "Process"],
+    ["AI-solvability rate", "Share of questions fully solved by AI alone before release", "Pre-release testing", "Process"],
+    ["Flag rate and overturn rate", "Share of sessions flagged; share of flags overturned on review", "Integrity logs", "Outcome"],
+    ["Adverse impact", "Pass-rate ratios across candidate groups", "Anonymised pass data", "Outcome"],
+    ["Candidate experience", "Completion rate and post-test rating", "Platform and survey data", "Outcome"],
+    ["Recruiter effort", "Review minutes per candidate", "Time logs", "Process"],
+    ["Data footprint", "Categories of personal data collected per session", "Data inventory", "Process"],
+  ], { boldFirstCol: true, align: ["left", "left", "left", "center"] }));
+  add(P(`The indicators follow the Unit II distinction between **outcome goals** and **process goals** ${c("notes")}. The decision rule is straightforward: scale APAM only if validity is at least equal to the current configuration, fairness indicators do not worsen, and candidate experience improves or holds.`));
 
-  add(H2("6.8 Risks and Contingency Plan"));
-  add(TABLE("Risks of APAM and contingency responses", 6, [3000, 3319, 3320], [
+  add(H2("6.7 Risks and Contingency Plan"));
+  add(TABLE("Risks of APAM and contingency responses", 6, [3000, 1600, 5039], [
     ["Risk", "Likelihood / impact", "Contingency response"],
-    ["Proxy test-taker (someone else sits the test)", "Medium / High", "Identity verification at start and before the viva; the viva itself exposes proxies"],
-    ["Customers insist on “no-AI” tests", "Medium / Medium", "Keep a restricted mode as an option, but make APAM the default and share pilot evidence"],
-    ["New AI models solve AI-resistant tasks", "High / Medium", "Test every question against current AI models before release; rotate questions quickly"],
-    ["Longer test duration reduces completion", "Medium / Medium", "Keep the total at 90 minutes or less; allow a short version for high-volume roles"],
-    ["Bias in scoring the AI logs", "Low / High", "Human calibration of the rubric; independent fairness audit"],
-  ]));
-
-  add(H2("6.9 Supporting Recommendations"));
-  add(B([
-    "**Independent audit** of any remaining detection models, with published false-positive rates (Reporting).",
-    "**Transparent appeal process** for flagged candidates (behavioral approach, fairness).",
-    "**AI-use policy templates** for employers, by role and seniority (planning, contingency approach).",
-    "**Privacy by design:** minimal data retention, clear consent, and compliance with the DPDP Act, 2023 [17].",
-  ]));
+    ["Someone other than the candidate takes the test", "Medium / High", "Identity check at the start and at the follow-up; explain-and-extend exposes mismatch"],
+    ["New AI models solve redesigned tasks", "High / Medium", "Repeat solvability testing on each major model release; rotate questions"],
+    ["Employers prefer no-AI tests", "Medium / Medium", "Keep no-AI sections available; share pilot evidence"],
+    ["Rubric scoring is inconsistent or biased", "Medium / High", "Rater calibration; adverse-impact monitoring; independent audit"],
+    ["Longer process lowers completion", "Medium / Medium", "Cap the screen at 90 minutes; shorter variant for high-volume roles"],
+  ], { align: ["left", "center", "left"] }));
 
   // ================= Chapter 7 =================
   add(H1(7, "Key Learnings and Discussion"));
   add(H2("7.1 Theory–Practice Connection"));
-  add(TABLE("Connecting classroom learning to the case", 7, [2400, 3700, 3539], [
-    ["What we learned in class", "Where we saw it in the case", "What it helped us understand"],
-    ["Contingency approach", "Guarded AI in tests vs. unguarded AI in interviews", "Choosing the right contingency variable matters; design beats supervision"],
-    ["Systems approach", "Generative AI disrupted HackerRank’s outputs; monitoring hurt candidate experience", "Fixing one sub-system in isolation creates problems elsewhere"],
-    ["Strategic management process", "Evaluation shows the goal is not being met", "Strategy must be reformulated when results fall short"],
-    ["Efficiency vs. effectiveness", "More monitoring at higher cost; tests still measure the wrong skill", "A fix can be busy without being efficient or effective"],
-    ["Competitive strategy", "Integrity features now offered by all rivals", "Parity is not differentiation; innovation must move to a new dimension"],
-    ["POSDCORB", "Used to build the APAM implementation plan", "Management functions are a practical planning checklist"],
-  ]));
+  add(TABLE("Connecting classroom concepts to the case", 7, [2300, 3839, 3500], [
+    ["Concept", "Where it appeared in the case", "What it showed us"],
+    ["Contingency approach", "Per-section AI settings chosen by employers", "Flexibility needs guidance to be useful"],
+    ["Systems approach", "Integrity changes affect candidates and recruiters", "Sub-systems cannot be changed in isolation"],
+    ["Strategic management", "A detection strategy later complemented by an AI-permitted one", "Evaluation should feed back into formulation"],
+    ["Efficiency vs effectiveness", "More controls, but little public evidence on validity", "Activity is not the same as results"],
+    ["Competitive strategy", "Integrity features common across rivals", "Differentiation moves to what rivals cannot easily copy"],
+  ], { boldFirstCol: true }));
   add(H2("7.2 Discussion"));
-  add(P("**Technology changes the meaning of skill.** The central lesson is that HackerRank must decide _what skill is worth measuring_, not just how to stop cheating. When calculators became common, mathematics exams changed rather than banning calculators. Generative AI calls for the same shift in programming assessment."));
-  add(P("**Policing has limits.** Each new control in the case was followed by a new workaround. Management problems caused by a structural change in the environment are rarely solved by adding more controls; they need a redesign of the system itself."));
-  add(P("**Evidence matters.** Many figures in this field are reported by the companies themselves. Separating verified facts from company claims made our evaluation more credible and helped us recognise where the current approach falls short."));
+  add(P("**Technology can change what a skill means.** The case shows a company moving from asking whether a candidate used AI to asking whether the candidate used it well. Professional examinations went through similar debates when calculators and open-book formats became common, and they generally responded by changing the tasks."));
+  add(P("**Controls and design are complements.** Integrity controls remain necessary, for example to confirm identity. The case suggests, though, that controls alone face a moving target, and that task design and validation determine whether a result is worth protecting in the first place."));
+  add(P("**Evidence quality shapes conclusions.** Much of what is known about this problem comes from companies with a commercial interest in it. Distinguishing documented facts, company claims and our own interpretation changed several of our conclusions during the study. The clearest example was discovering that open AI use in tests was already available."));
 
   // ================= Chapter 8 =================
   add(H1(8, "Conclusion"));
-  add(P("HackerRank faced an external, technology-driven threat to the core of its business when generative AI made it easy to submit AI-written answers in online coding tests. Management responded quickly, first with AI plagiarism detection (2023), then with AI proctoring (2025) and then with phone and screen-mirroring detection (2026). The evidence shows that the problem persists: cheating tools have become products, industry fraud rates are rising, and each new control is followed by a new workaround."));
-  add(P("Using POME concepts, the study finds that the current approach treats the symptom (AI use) rather than the root cause (test design). This has locked HackerRank into an inefficient detection arms race with rising cost, false-flag risk and privacy concerns, while providing only competitive parity. The team therefore proposes the **AI-Permitted Assessment Model**: allow AI openly, design tasks that AI alone cannot complete, score the AI-collaboration process, and confirm understanding through a short explain-and-extend viva, on a light-touch integrity base. APAM reuses tools HackerRank already has, is practical to implement through the phased, POSDCORB-based plan in Chapter 6, and offers a path from parity to genuine differentiation."));
-  add(P("**Future scope:** the next step would be to pilot APAM and measure whether its scores predict on-the-job performance better than the current tests. This could be tested through a study with recruiters and recent hires at Bengaluru technology firms."));
+  add(P("Generative AI challenged the validity, reliability and relevance of online coding assessments, the basis of HackerRank’s value to employers. HackerRank responded early and has continued to adapt along two tracks: integrity controls that have expanded from behavioural detection to proctoring, device detection and gaze detection, and AI-permitted capabilities that let employers allow AI, review transcripts and grade AI fluency. Public evidence indicates that misconduct methods continue to evolve, but it does not show that HackerRank’s business has been harmed, and this report makes no such claim."));
+  add(P("Applying Unit I and Unit II concepts, the study finds the response timely, consistent with a contingency approach and increasingly aligned with how developers work. Two areas remain open. The integrity track depends on widening monitoring, with costs and error rates that are largely undisclosed. And there is little public evidence on whether AI-era assessment results predict job performance. The proposed AI-Permitted Assessment Model addresses these areas by building on HackerRank’s existing features and adding role-based defaults, AI-solvability testing, seeded-defect review, an explain-and-extend link to interviews, risk-triggered monitoring and a governance layer of published evidence and appeals."));
+  add(P("Whether APAM would improve validity, reduce monitoring or lower costs is not known in advance. The report therefore presents it as a proposal to be tested through the pilot in Section 6.6, with clear indicators and a rule for deciding whether to scale."));
 
-  const refs = [
-    "Wikipedia, “HackerRank.” [Online]. Available: https://en.wikipedia.org/wiki/HackerRank (accessed Dec. 3, 2026).",
-    "Built In, “HackerRank – Jobs and company profile.” [Online]. Available: https://builtin.com/company/hackerrank/jobs (accessed Dec. 3, 2026).",
-    "HackerRank, “HackerRank launches groundbreaking AI-powered plagiarism detection system, setting a new standard for fairness in developer hiring,” PR Newswire, Mountain View, CA, Jun. 7, 2023. [Online]. Available: https://www.prnewswire.com/news-releases/hackerrank-launches-groundbreaking-ai-powered-plagiarism-detection-system-setting-a-new-standard-for-fairness-in-developer-hiring-301845182.html",
-    "M. McDougall, “HackerRank launches AI-powered plagiarism detection,” HackerRank Blog, Jun. 7, 2023. [Online]. Available: https://www.hackerrank.com/blog/hackerrank-launches-ai-powered-plagiarism-detection/",
-    "HackerRank, “2025 Developer Skills Report,” 2025. [Online]. Available: https://www.hackerrank.com/reports/developer-skills-report-2025",
-    "M. McDougall, “HackerRank’s AI Day 2025 product launch recap,” HackerRank Blog, Mar. 13, 2025. [Online]. Available: https://www.hackerrank.com/blog/hackerranks-ai-day-2025-product-launch-recap/",
-    "HackerRank Knowledge Base, “April 2025 release notes,” 2025. [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/5686123513-april-2025-release-notes",
-    "HackerRank, “AI Add-on.” [Online]. Available: https://www.hackerrank.com/features/hiring/ai-add-on (accessed Dec. 3, 2026).",
-    "CodeSignal, “CodeSignal detection systems identify and stop record-high cheating attempts as assessment fraud more than doubled in 2025,” press release, San Francisco, CA, Feb. 25, 2026. [Online]. Available: https://codesignal.com/newsroom/press-releases/codesignal-detection-systems-identify-and-stop-record-high-cheating-attempts-as-assessment-fraud-more-than-doubled-in-2025/",
-    "OpenAI, “Introducing ChatGPT,” Nov. 30, 2022. [Online]. Available: https://openai.com/index/chatgpt/",
-    "OpenAI, “GPT-4,” Mar. 14, 2023. [Online]. Available: https://openai.com/index/gpt-4-research/",
-    "S. P. Robbins and M. Coulter, _Management_. Pearson Education; and HS251TA Unit I course notes, RV College of Engineering, 2026.",
-    "S. P. Robbins and T. A. Judge, _Organizational Behavior_. Pearson Education (chapter “Foundations of Organization Structure”); and HS251TA Unit II course notes, RV College of Engineering, 2026.",
-    "A. D. Chandler, _Strategy and Structure: Chapters in the History of the American Industrial Enterprise_. Cambridge, MA: MIT Press, 1962.",
-    "M. E. Porter, _Competitive Strategy: Techniques for Analyzing Industries and Competitors_. New York: Free Press, 1980.",
-    "G2, “HackerRank Developer Skills Platform – competitors and alternatives.” [Online]. Available: https://www.g2.com/products/hackerrank-developer-skills-platform/competitors/alternatives (accessed Dec. 3, 2026).",
-    "Government of India, _The Digital Personal Data Protection Act, 2023_ (No. 22 of 2023), Ministry of Law and Justice, Aug. 11, 2023.",
-    "J. Elias, “Meet the 21-year-old helping coders use AI to cheat in Google and other tech job interviews,” CNBC (via NBC New York), Mar. 9, 2025. [Online]. Available: https://www.nbcnewyork.com/news/business/money-report/meet-the-21-year-old-helping-coders-use-ai-to-cheat-in-google-and-other-tech-job-interviews/6178911/",
-    "L. Ticong, “Cheating-as-a-Service: How one student is hacking tech hiring with AI,” eWeek, Mar. 12, 2025. [Online]. Available: https://www.eweek.com/news/tech-hiring-interviews-ai-hacks/",
-    "HackerRank Knowledge Base, “April 2026 release notes,” 2026. [Online]. Available: https://hackerrank-knowledge-base.help.usepylon.com/articles/4368819843-april-2026-release-notes",
-    "HackerRank, “Can Proctor Mode really detect ChatGPT? Inside HackerRank’s 2025 AI plagiarism engine.” [Online]. Available: https://www.hackerrank.com/writing/can-proctor-mode-detect-chatgpt-hackerrank-2025-ai-plagiarism-engine (accessed Dec. 3, 2026).",
-  ];
-  return { abstract, refs };
+  const refs = order.map((k) => R[k]);
+  const unused = Object.keys(R).filter((k) => !order.includes(k));
+  if (unused.length) console.warn("unused references:", unused.join(", "));
+  return { abstract, refs, cite: c };
 };
