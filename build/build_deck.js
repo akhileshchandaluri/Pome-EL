@@ -20,7 +20,7 @@ const HEX = { navy: "1F3A5F", teal: "2A9D8F", coral: "E76F51", grey: "6C757D", l
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "HackerRank and AI-assisted cheating – POME EL Case Study";
+pres.title = "Beyond Detection – HackerRank case study (POME EL)";
 const C = pres.SchemeColor;
 const W = 13.333;
 
@@ -60,14 +60,14 @@ function content(section, title) {
 pres.addSection({ title: "Introduction" });
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Introduction" });
-  s.addText("Keeping Hiring Honest in the Age of Generative AI", { placeholder: "title" });
+  s.addText("Beyond Detection", { placeholder: "title" });
   s.addText([
-    { text: "How HackerRank responded to AI-assisted cheating in online technical assessments", options: { breakLine: true, italic: true } },
+    { text: "HackerRank’s ongoing struggle with AI-assisted cheating in technical assessments, and the case for AI-permitted assessments", options: { breakLine: true, italic: true } },
     { text: " ", options: { breakLine: true } },
     { text: "HS251TA Principles of Management and Economics  |  EL Phase 2, Component I: Organizational Case Study", options: { breakLine: true, fontSize: 15 } },
     { text: "Team: NAME1 (USN)  ·  NAME2 (USN)  ·  NAME3 (USN)  ·  NAME4 (USN)  |  Mentor: __________", options: { fontSize: 15 } },
   ], { placeholder: "body" });
-  s.addNotes("Introduce the team and the case. HackerRank is a developer-assessment company; our case is how its management handled the threat that generative AI posed to the integrity of its core product.");
+  s.addNotes("Introduce the team and the case: how HackerRank’s management has tried to protect the integrity of its core product against generative AI, why the problem persists, and what we propose instead.");
 }
 {
   const s = content("Introduction", "HackerRank at a glance");
@@ -92,22 +92,21 @@ pres.addSection({ title: "Introduction" });
   s.addNotes("Founded by NIT Trichy alumni Vivek Ravisankar and Harishankaran Karunanidhi. Customer counts differ by source: over 3,000 in a 2023 press release and over 2,500 in a 2025 blog. Both are company-reported.");
 }
 {
-  const s = content("Introduction", "How we studied the case");
+  const s = content("Introduction", "Research approach");
   card(s, 0.6, 1.55, 6.9, 4.8);
-  T(s, [{ text: "Method: qualitative case study using secondary data", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-    ...bullets(["Company press releases, blogs and product documentation [3]–[8]",
+  T(s, [{ text: "Qualitative, documentary case-study design", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
+    ...bullets(["HackerRank press releases, blogs, release notes (2023–2026) and product documentation [3]–[8][20][21]",
       "HackerRank 2025 Developer Skills Report: 13,732 respondents, 102 countries [5]",
-      "Industry data from CodeSignal and G2 [9][16]",
+      "Independent news reporting and industry data [9][16][18][19]",
       "Unit I & II course notes and textbooks [12]–[15]"])], { x: 0.85, y: 1.75, w: 6.4, h: 4.4 });
   card(s, 7.8, 1.55, 4.9, 4.8, C.text2);
-  T(s, [{ text: "Transparency note", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
-    ...bullets(["No site visit or interviews were conducted, because of time constraints",
-      "Every factual claim is cited",
-      "Company-reported numbers are labelled as such",
-      "Any imagined scenario is marked “Hypothetical”"])], { x: 8.05, y: 1.75, w: 4.4, h: 4.4, color: C.background1 });
-  s.addNotes("Be upfront: this is a secondary-research case study. The guidelines say data must not be fabricated and hypotheticals must be labelled, and we followed that.");
+  T(s, [{ text: "Evidence standards", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
+    ...bullets(["Every factual claim carries a numbered citation",
+      "Company-reported figures are labelled as such",
+      "Team inferences and proposals are marked",
+      "The one illustrative scenario is marked “Hypothetical”"])], { x: 8.05, y: 1.75, w: 4.4, h: 4.4, color: C.background1 });
+  s.addNotes("Explain the evidence base: company announcements and release notes trace each management decision; the survey, news reporting and industry data show the scale of the problem.");
 }
-
 pres.addSection({ title: "The problem" });
 {
   const s = content("The problem", "The trigger: AI can now answer the test");
@@ -116,7 +115,7 @@ pres.addSection({ title: "The problem" });
     { text: "HackerRank blog, 7 June 2023 [4]", options: { fontSize: 14, color: "F4A261" } }],
     { x: 0.9, y: 1.75, w: 6.7, h: 2.8, color: C.background1, valign: "middle" });
   T(s, [{ text: "Problem statement", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-    { text: "Generative AI made it easy to submit work that is not one’s own in unsupervised online coding tests. Similarity-based checks could not catch it. This threatened HackerRank’s core product, its employer customers’ trust and fairness for honest candidates.", options: { fontSize: 15 } }],
+    { text: "Despite three rounds of integrity controls since 2023, AI-assisted cheating keeps growing and changing form. Policing AI has locked HackerRank into a costly detection arms race that still does not restore employers’ trust in scores.", options: { fontSize: 15 } }],
     { x: 8.2, y: 1.55, w: 4.5, h: 3.2 });
   const tl = [["Nov 2022", "ChatGPT released [10]"], ["Mar 2023", "GPT-4 released [11]"], ["Jun 2023", "HackerRank responds [3]"]];
   tl.forEach(([d, t], i) => {
@@ -139,19 +138,39 @@ pres.addSection({ title: "The problem" });
     showTitle: true, title: "HackerRank 2025 Developer Skills Report (n = 13,732)", titleFontSize: 14, titleFontFace: "+mn-lt", titleColor: HEX.navy,
     showLegend: false, objectName: "dsrChart",
   });
-  card(s, 8.6, 1.55, 4.1, 4.8, C.background2);
-  T(s, "Industry indicator", { x: 8.85, y: 1.7, w: 3.6, h: 0.45, bold: true, fontSize: 16, color: C.text2 });
-  T(s, "16% → 35%", { x: 8.85, y: 2.2, w: 3.6, h: 1.0, fontSize: 40, bold: true, color: C.accent3, fontFace: "Cambria" });
-  T(s, "Cheating and fraud attempt rate on CodeSignal’s proctored assessments, 2024 → 2025 [9]", { x: 8.85, y: 3.2, w: 3.6, h: 1.0, fontSize: 14 });
-  T(s, "15% → 40%", { x: 8.85, y: 4.3, w: 3.6, h: 0.8, fontSize: 32, bold: true, color: C.accent3, fontFace: "Cambria" });
-  T(s, "Entry-level assessments [9]", { x: 8.85, y: 5.1, w: 3.6, h: 0.5, fontSize: 14 });
-  src(s, "Sources: [5] HackerRank 2025 Developer Skills Report; [9] CodeSignal press release, 25 Feb 2026 (a competitor’s platform data)");
+  card(s, 8.6, 1.55, 4.1, 4.8, C.text2);
+  T(s, "The dilemma", { x: 8.85, y: 1.7, w: 3.6, h: 0.45, bold: true, fontSize: 17, color: "F4A261" });
+  T(s, "97%", { x: 8.85, y: 2.15, w: 3.6, h: 0.85, fontSize: 40, bold: true, color: C.background1, fontFace: "Cambria" });
+  T(s, "use AI assistants at work", { x: 8.85, y: 2.95, w: 3.6, h: 0.45, fontSize: 15, color: C.background1 });
+  T(s, "76%", { x: 8.85, y: 3.45, w: 3.6, h: 0.85, fontSize: 40, bold: true, color: C.background1, fontFace: "Cambria" });
+  T(s, "say AI makes gaming tests easier", { x: 8.85, y: 4.25, w: 3.6, h: 0.45, fontSize: 15, color: C.background1 });
+  T(s, "Ban AI, or measure how it is used?", { x: 8.85, y: 5.0, w: 3.6, h: 0.9, fontSize: 16, italic: true, bold: true, color: "F4A261" });
+  src(s, "Source: [5] HackerRank 2025 Developer Skills Report");
   s.addNotes("The dilemma: 97% of developers use AI at work, yet 76% say it makes gaming tests easier. HackerRank had to protect integrity without banning the way work is actually done today.");
+}
+{
+  const s = content("The problem", "Three rounds of controls later, the problem persists");
+  const items = [["Controls keep being added", "April 2026: phone and tablet object detection, conversation detection, screen-mirroring checks [20]. Each new control implies that the last one was being bypassed.", C.accent1],
+    ["Cheating has become a product", "March 2025: “Interview Coder”, a stealth AI interview tool, was marketed as undetectable; its creator used it to win internship offers, later revoked [18][19]", C.accent3],
+    ["Employers are reacting", "Google’s CEO suggested “some fraction of the interviews” be in person; Deloitte reinstated in-person interviews for its UK graduate programme [18]", C.accent2]];
+  items.forEach(([h, b, c], i) => {
+    const y = 1.5 + i * 1.65;
+    card(s, 0.6, y, 8.0, 1.5, C.background2);
+    s.addShape(pres.shapes.OVAL, { x: 0.8, y: y + 0.4, w: 0.7, h: 0.7, fill: { color: c }, line: { color: c }, objectName: `pp${i}` });
+    T(s, String(i + 1), { x: 0.8, y: y + 0.4, w: 0.7, h: 0.7, fontSize: 20, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0 });
+    T(s, [{ text: h, options: { bold: true, breakLine: true, fontSize: 17, color: C.text2 } }, { text: b, options: { fontSize: 14 } }], { x: 1.7, y: y + 0.08, w: 6.8, h: 1.35, valign: "middle" });
+  });
+  card(s, 8.9, 1.5, 3.8, 4.8, C.text2);
+  T(s, "16% → 35%", { x: 9.1, y: 2.0, w: 3.4, h: 1.0, fontSize: 40, bold: true, color: "F4A261", fontFace: "Cambria" });
+  T(s, "Cheating and fraud attempts on a competitor’s proctored assessments, 2024 → 2025 [9]", { x: 9.1, y: 3.0, w: 3.4, h: 1.1, fontSize: 15, color: C.background1 });
+  T(s, "The industry trend is rising, not falling.", { x: 9.1, y: 4.5, w: 3.4, h: 1.2, fontSize: 16, italic: true, color: C.background1 });
+  src(s, "Sources: [9] CodeSignal, Feb 2026; [18] CNBC, Mar 2025; [19] eWeek, Mar 2025; [20] HackerRank April 2026 release notes");
+  s.addNotes("This slide establishes that the challenge is ongoing in 2026, which is the basis for our evaluation and proposal.");
 }
 {
   const s = content("The problem", "Why it happened: root causes");
   s.addImage({ path: FIG("fig4_fishbone.png"), x: 0.9, y: 1.4, w: 11.5, h: 4.95, objectName: "fishbone" });
-  src(s, "Student analysis. Items without a citation are the team’s inferences. [4][5][9][10][11]");
+  src(s, "Team analysis. Items without a citation are the team’s inferences. [4][5][9][10][11]");
   s.addNotes("Top half: technology and design causes. Bottom half: human and market causes. Note that HackerRank’s own report recommends moving away from algorithm-heavy questions.");
 }
 {
@@ -193,10 +212,10 @@ pres.addSection({ title: "The problem" });
 
 pres.addSection({ title: "Management response" });
 {
-  const s = content("Management response", "HackerRank’s response: detect, deter, redesign");
-  const st = [["1  DETECT", "June 2023", "AI-powered plagiarism detection: dozens of behavioural signals in 3 categories; 93% accuracy claimed (company figure) [3][4]", C.accent4],
-    ["2  DETER", "Mar–Apr 2025", "Proctor Mode: real-time AI monitoring, session replay and flagged-session reports; copy-paste blocked in Secure Mode [6][7]", C.accent2],
-    ["3  REDESIGN", "2025–26", "Allow AI, but measure how it is used: AI Interviewer; guarded AI in tests and unguarded AI in interviews; new question types [6]–[8]", C.accent1]];
+  const s = content("Management response", "HackerRank’s response: detect, deter, partially open");
+  const st = [["1  DETECT", "June 2023", "AI-powered plagiarism detection: dozens of behavioural signals; 93% accuracy claimed (company figure) [3][4]", C.accent4],
+    ["2  DETER", "2025–26", "Proctor Mode with session replay (2025); phone and tablet detection, conversation and screen-mirroring checks (2026) [7][20]", C.accent2],
+    ["3  PARTIAL OPENING", "2025–26", "AI Interviewer; AI allowed only as a ‘guarded’ assistant in screening tests, fully only in live interviews [6]–[8]", C.accent1]];
   st.forEach(([h, d, b, c], i) => {
     const x = 0.6 + i * 4.1;
     card(s, x, 1.55, 3.8, 4.25, c);
@@ -204,13 +223,13 @@ pres.addSection({ title: "Management response" });
     T(s, d, { x: x + 0.25, y: 2.3, w: 3.3, h: 0.45, fontSize: 15, bold: true, color: "F4A261" });
     T(s, b, { x: x + 0.25, y: 2.85, w: 3.3, h: 2.8, fontSize: 15, color: C.background1 });
   });
-  T(s, "Shift in thinking: from “ban and catch AI” to “allow AI and assess how well candidates use it”. HackerRank now describes the developer as an “orchestrator of AI agents” [6].", { x: 0.6, y: 5.95, w: 12.1, h: 0.6, fontSize: 15, italic: true, color: C.text2 });
+  T(s, "Every tactical decision so far has added a new control. The screening stage, where volume and cheating are highest, still treats AI as something to catch.", { x: 0.6, y: 5.95, w: 12.1, h: 0.6, fontSize: 15, italic: true, color: C.text2 });
   s.addNotes("The labels Detect/Deter/Redesign are our own framing; every element under them is documented. CEO Vivek Ravisankar called the 2023 launch one that 'marks a significant milestone'.");
 }
 {
   const s = content("Management response", "Timeline of disruption and response");
   s.addImage({ path: FIG("fig1_timeline.png"), x: 0.7, y: 1.6, w: 11.9, h: 4.6, objectName: "timeline" });
-  src(s, "Orange: external environment change; navy: HackerRank management response. Sources [3]–[8], [10], [11]");
+  src(s, "Orange: external environment change; navy: HackerRank management response. Sources [3]–[8], [10], [11], [18]–[20]");
   s.addNotes("Response time: about three months from the GPT-4 release to the launch of the detection system. Rollouts in 2025 used limited availability first, a form of contingency planning.");
 }
 
@@ -236,13 +255,13 @@ pres.addSection({ title: "Concepts applied" });
 {
   const s = content("Concepts applied", "Management functions: POSDCORB in action");
   const rows = [["Function", "Evidence from the case"],
-    ["Planning", "Phased roadmap 2023 → 2025; gradual, pre-announced rollout [3][6][7]"],
+    ["Planning", "Phased roadmap: detection (2023) → proctoring (2025) → device detection (2026) [3][7][20]"],
     ["Organizing", "Product lines (Screen, Interview, Engage, SkillUp); shared integrity features [6][8]"],
     ["Staffing", "Hiring of ML, deep-learning and data roles, incl. Bengaluru [2]"],
     ["Directing", "CEO publicly frames the change around fairness [3]"],
-    ["Coordinating", "Multi-product release in one cycle (April 2025) [7]"],
+    ["Coordinating", "Multi-product integrity releases (April 2025, April 2026) [7][20]"],
     ["Reporting", "Developer Skills Report; integrity reports for recruiters [5][6]"],
-    ["Budgeting", "Not publicly disclosed"]];
+    ["Budgeting", "Not disclosed; steady new integrity features indicate continuing spend [7][20]"]];
   s.addTable(rows.map((r, i) => r.map((c, j) => ({ text: c, options: i === 0 ? { bold: true, color: HEX.white, fill: { color: HEX.navy } } : { bold: j === 0, color: j === 0 ? HEX.navy : HEX.ink, fill: { color: i % 2 ? HEX.white : HEX.light } } }))),
     { x: 0.6, y: 1.5, w: 12.1, colW: [2.4, 9.7], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: "BFC7D1", pt: 0.75 }, rowH: 0.6, valign: "middle", objectName: "posdcorb" });
   s.addNotes("We only mark a function where there is public evidence. For budgeting there is none, and we say so rather than guess.");
@@ -250,8 +269,8 @@ pres.addSection({ title: "Concepts applied" });
 {
   const s = content("Concepts applied", "Planning, strategy and structure (Unit II)");
   const blocks = [
-    ["Planning types and means–ends chain", ["Strategic: remain the trusted hiring standard in an AI world", "Tactical: launch detection (2023) and proctoring (2025)", "Operational: release dates, e.g. live by 23 Apr 2025 [7]", "Contingency: limited-availability pilots first"]],
-    ["Corporate and competitive strategy", ["Growth through concentration and product development, not diversification", "Porter: differentiation, with credibility and AI-readiness as the edge [15]", "Strategic management process: SWOT → formulate → implement → evaluate [14]"]],
+    ["Planning types and means–ends chain", ["Strategic: remain the trusted hiring standard in an AI world", "Tactical: detection (2023), proctoring (2025), device detection (2026)", "Operational: release dates, e.g. live by 23 Apr 2025 [7]", "Contingency: limited-availability pilots first"]],
+    ["Corporate and competitive strategy", ["Growth through concentration and product development, not diversification", "Porter: detection and proctoring now give only parity with rivals [15][16]", "Strategic management process: SWOT → formulate → implement → evaluate [14]"]],
     ["Structure, levels and skills", ["Product departmentalization; integrity as a shared central capability (inferred)", "Organic structure: fast response suits a dynamic environment", "Katz: conceptual skills at the top; Mintzberg: CEO as spokesperson and entrepreneur"]],
   ];
   blocks.forEach(([h, items], i) => {
@@ -263,47 +282,93 @@ pres.addSection({ title: "Concepts applied" });
   s.addNotes("Structure points are inferences: HackerRank's internal org chart is not public. We used its product lines and job postings as evidence.");
 }
 
-pres.addSection({ title: "Evaluation and recommendations" });
+pres.addSection({ title: "Evaluation" });
 {
-  const s = content("Evaluation and recommendations", "Evaluation: effective in direction, partly proven in outcome");
-  const R = { Strong: HEX.teal, Promising: "F4A261", Partial: "F4A261", Concern: HEX.coral, Parity: HEX.grey, Mixed: HEX.grey };
+  const s = content("Evaluation", "Evaluation: fast response, but the problem is not solved");
+  const R = { Strong: HEX.teal, Weak: HEX.coral, Uncertain: "F4A261", Concern: HEX.coral, Partial: "F4A261", Parity: HEX.grey };
   const rows = [["Criterion", "Evidence", "Rating"],
-    ["Speed of response", "Detection launched ~3 months after GPT-4 [4][11]", "Strong"],
-    ["Detection effectiveness", "93% claimed by the company; no independent audit found [4]", "Promising"],
-    ["Fairness to candidates", "Demographics excluded; human review of replays; no public appeal process", "Partial"],
-    ["Privacy and candidate experience", "Webcam monitoring collects personal data and adds friction", "Concern"],
-    ["Strategic fit", "Redesign matches real AI-assisted work [5][8]", "Strong"],
-    ["Competitive position", "Rivals offer similar features [9][16]", "Parity"],
-    ["Long-term sustainability", "Detection is an arms race; redesign is durable", "Mixed"]];
+    ["Speed of initial response", "Detection launched ~3 months after GPT-4 [4][11]", "Strong"],
+    ["Problem actually solved?", "Cheating continues; new forms keep appearing [9][18][20]", "Weak"],
+    ["Detection accuracy", "85–93% precision, company-reported; no independent audit [21]", "Uncertain"],
+    ["Fairness to honest candidates", "Company admits it “may flag legitimate fast coders” [21]", "Weak"],
+    ["Efficiency (cost per credible signal)", "New monitoring layers every cycle [3][7][20]", "Weak"],
+    ["Privacy and candidate experience", "Webcam and object detection; DPDP Act duties [17][20]", "Concern"],
+    ["Fit with AI-era work", "AI fully allowed only in live interviews [8]", "Partial"],
+    ["Competitive position", "Rivals offer similar features [9][16]", "Parity"]];
   s.addTable(rows.map((r, i) => r.map((c, j) => ({ text: c, options: i === 0 ? { bold: true, color: HEX.white, fill: { color: HEX.navy } }
     : j === 2 ? { bold: true, color: HEX.white, fill: { color: R[c] }, align: "center" } : { fill: { color: i % 2 ? HEX.white : HEX.light } } }))),
-    { x: 0.6, y: 1.5, w: 12.1, colW: [3.2, 7.1, 1.8], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: "BFC7D1", pt: 0.75 }, rowH: 0.56, valign: "middle", objectName: "scorecard" });
-  T(s, "Detection and deterrence improve efficiency (doing things right). Redesign improves effectiveness (doing the right things).", { x: 0.6, y: 6.15, w: 12.1, h: 0.45, fontSize: 15, italic: true, color: C.text2 });
-  s.addNotes("Ratings are our judgement. The key limitation is that effectiveness is self-reported.");
+    { x: 0.6, y: 1.45, w: 12.1, colW: [3.4, 6.9, 1.8], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: "BFC7D1", pt: 0.75 }, rowH: 0.53, valign: "middle", objectName: "scorecard" });
+  s.addNotes("Ratings are our judgement from the cited evidence. The key point: the response was fast, but it has not solved the problem.");
 }
 {
-  const s = content("Evaluation and recommendations", "Our recommendations");
-  const recs = [["Independent audit", "Publish false-positive rates for the integrity models"], ["Candidate appeals", "A transparent process for reviewing flagged sessions"],
-    ["AI-policy templates", "Help employers decide when AI is allowed, by role"], ["Score AI skills", "Rubric for prompting, verifying and debugging AI output"],
-    ["AI-test new questions", "Check every question against current AI before release"], ["Privacy by design", "Minimal data retention; compliance with India’s DPDP Act, 2023 [17]"],
-    ["Integrity council", "Cross-functional team: product, ML, legal and customer success"], ["Contingency plan", "Prepare for AI agents and smart glasses"]];
-  recs.forEach(([h, b], i) => {
-    const x = 0.6 + (i % 4) * 3.05, y = 1.55 + Math.floor(i / 4) * 2.45;
-    card(s, x, y, 2.85, 2.25, i < 2 ? C.text2 : C.background2);
-    const fg = i < 2 ? C.background1 : C.text1;
-    T(s, [{ text: `${i + 1}. ${h}`, options: { bold: true, breakLine: true, fontSize: 17, color: i < 2 ? "F4A261" : C.text2 } }, { text: b, options: { fontSize: 14 } }],
-      { x: x + 0.15, y: y + 0.15, w: 2.55, h: 1.95, color: fg });
+  const s = content("Evaluation", "Why the current approach is inefficient");
+  s.addImage({ path: FIG("fig7_arms_race.png"), x: 0.6, y: 1.4, w: 6.6, h: 4.2, objectName: "armsRace" });
+  const pts = [["An arms race", "Every control is answered by a new workaround; the defender pays just to stand still"],
+    ["7–15 wrong flags per 100", "From the company’s own 85–93% precision figure [21]; each flag needs human review"],
+    ["Treats the symptom", "Root cause is test design: questions AI can solve alone [5]"],
+    ["Measures the wrong skill", "97% of developers use AI at work [5], yet screening still limits it [8]"]];
+  pts.forEach(([h, b], i) => {
+    const y = 1.45 + i * 1.22;
+    card(s, 7.5, y, 5.2, 1.08, i === 1 ? C.text2 : C.background2);
+    T(s, [{ text: h, options: { bold: true, breakLine: true, fontSize: 16, color: i === 1 ? "F4A261" : C.text2 } }, { text: b, options: { fontSize: 13 } }],
+      { x: 7.65, y: y + 0.04, w: 4.95, h: 1.0, color: i === 1 ? C.background1 : C.text1, valign: "middle" });
   });
-  T(s, "Recommendations 1 and 2 (dark cards) target the weakest points found in the evaluation: unverified effectiveness and fairness.", { x: 0.6, y: 6.5, w: 12.1, h: 0.4, fontSize: 13, italic: true, color: C.accent4 });
-  s.addNotes("Concept links: audit = reporting; appeals = behavioral approach; policy templates = planning and contingency; integrity council = coordinating and matrix structure; contingency plan = contingency planning.");
+  src(s, "Efficiency = more monitoring and review input for the same or fewer credible signals (Unit I). Sources [3][5][7][8][20][21]");
+  s.addNotes("Explain precision: of every 100 attempts flagged, 85 to 93 are genuine by the company's own figure, so 7 to 15 may be honest candidates.");
 }
-
+pres.addSection({ title: "Proposed solution" });
+{
+  const s = content("Proposed solution", "Our proposal: the AI-Permitted Assessment Model");
+  s.addImage({ path: FIG("fig8_apam_model.png"), x: 0.9, y: 1.4, w: 11.5, h: 4.41, objectName: "apam" });
+  T(s, "Permit AI openly in every assessment, and design the test so that AI alone is not enough. Once AI is allowed, using it is no longer cheating, so most of the arms race disappears.", { x: 0.9, y: 5.95, w: 11.5, h: 0.7, fontSize: 16, italic: true, color: C.text2 });
+  s.addNotes("This is the central idea of the report. It is practical: HackerRank already has an unguarded AI IDE in interviews and an AI Interviewer; APAM extends these to screening and changes what is scored rather than what is watched.");
+}
+{
+  const s = content("Proposed solution", "Current approach vs APAM");
+  const rows = [["Dimension", "Current approach (2023–26)", "Proposed APAM"],
+    ["View of AI", "A threat to detect and restrict", "A tool to use openly and assess"],
+    ["What is measured", "Coding without AI", "Correct, well-reasoned work with AI"],
+    ["Main integrity tool", "Behavioural detection, webcam and device monitoring", "Task design, process logs, explain-and-extend viva"],
+    ["Cost trend", "Rising: new controls every cycle", "Falling: fewer controls"],
+    ["False-flag risk", "7–15 per 100 flags [21]", "Low: AI use is not an offence"],
+    ["Fit with real work", "Partial (AI only in live interviews) [8]", "Full: matches how 97% of developers work [5]"],
+    ["Competitive position", "Parity with rivals [9][16]", "Differentiation: first credible AI-skills signal"]];
+  s.addTable(rows.map((r, i) => r.map((c, j) => ({ text: c, options: i === 0 ? { bold: true, color: HEX.white, fill: { color: j === 2 ? HEX.teal : HEX.navy } }
+    : { bold: j === 0, color: j === 0 ? HEX.navy : HEX.ink, fill: { color: j === 2 ? "E6F4F2" : (i % 2 ? HEX.white : HEX.light) } } }))),
+    { x: 0.6, y: 1.45, w: 12.1, colW: [2.8, 4.65, 4.65], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: "BFC7D1", pt: 0.75 }, rowH: 0.6, valign: "middle", objectName: "compare" });
+  s.addNotes("Walk through each row; emphasise cost trend and competitive position.");
+}
+{
+  const s = content("Proposed solution", "What an APAM screening test looks like");
+  const parts = [["A", "Extend a feature in a 1,500-line codebase, AI allowed", "35 min", "35%"],
+    ["B", "Review and fix AI-generated code with planted bugs", "20 min", "25%"],
+    ["C", "Write tests; handle a requirement change", "15 min", "15%"],
+    ["D", "AI-led viva: explain Part A, then a change request", "15 min", "20%"],
+    ["+", "Process score from the AI interaction log", "–", "5%"]];
+  parts.forEach(([k, t, m, w], i) => {
+    const y = 1.5 + i * 0.95;
+    card(s, 0.6, y, 7.4, 0.8, C.background2);
+    s.addShape(pres.shapes.OVAL, { x: 0.75, y: y + 0.1, w: 0.6, h: 0.6, fill: { color: C.accent2 }, line: { color: C.accent2 }, objectName: `bp${i}` });
+    T(s, k, { x: 0.75, y: y + 0.1, w: 0.6, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0 });
+    T(s, t, { x: 1.5, y: y + 0.05, w: 4.6, h: 0.7, fontSize: 14, valign: "middle" });
+    T(s, m, { x: 6.1, y: y + 0.05, w: 0.95, h: 0.7, fontSize: 14, valign: "middle", color: C.accent4 });
+    T(s, w, { x: 7.05, y: y + 0.05, w: 0.85, h: 0.7, fontSize: 16, bold: true, valign: "middle", color: C.text2 });
+  });
+  card(s, 8.3, 1.5, 4.4, 4.6, C.text2);
+  T(s, [{ text: "Roadmap", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
+    { text: "1. Pilot (0–6 months)", options: { bold: true, breakLine: true } }, { text: "10–20 volunteer customers; validate against interview outcomes", options: { breakLine: true, fontSize: 13 } },
+    { text: "2. Scale (6–18 months)", options: { bold: true, breakLine: true } }, { text: "APAM as default; AI-policy templates; appeal process", options: { breakLine: true, fontSize: 13 } },
+    { text: "3. Lead (18–36 months)", options: { bold: true, breakLine: true } }, { text: "Publish an audited validity report; set the industry benchmark", options: { fontSize: 13 } }],
+    { x: 8.5, y: 1.65, w: 4.0, h: 4.3, fontSize: 15, color: C.background1, paraSpaceAfter: 4 });
+  src(s, "Illustrative 90-minute test designed by the team; not an existing HackerRank product. Owners and KPIs in report Tables 6.4–6.5.");
+  s.addNotes("The blueprint and roadmap are our design. Implementation follows POSDCORB: a cross-functional APAM programme team in a matrix structure, with spending moved from monitoring to question design.");
+}
 pres.addSection({ title: "Conclusion" });
 {
   const s = content("Conclusion", "Key learnings: theory meets practice");
-  const L = [["Contingency", "Match the method to the situation, not one rule for all"], ["Systems", "The environment can upend a business model overnight"],
-    ["Strategy", "A threat can be reframed as an opportunity"], ["Efficiency vs effectiveness", "Catching cheaters is not enough; measure the right skill"],
-    ["Evidence", "Separate verified facts from company claims"], ["Skills and roles", "Every management level contributed to the response"]];
+  const L = [["Contingency", "Pick the right variable: design matters more than supervision"], ["Systems", "The environment can upend a business model overnight"],
+    ["Strategy", "When evaluation shows the goal is not met, reformulate"], ["Efficiency vs effectiveness", "Catching cheaters is not enough; measure the right skill"],
+    ["Competitive strategy", "Parity is not differentiation; innovate on a new dimension"], ["Skills and roles", "Every management level contributed to the response"]];
   L.forEach(([h, b], i) => {
     const x = 0.6 + (i % 3) * 4.1, y = 1.55 + Math.floor(i / 3) * 2.45;
     card(s, x, y, 3.8, 2.25, C.background2);
@@ -315,11 +380,11 @@ pres.addSection({ title: "Conclusion" });
 }
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Conclusion" });
-  s.addText("Conclusion: trust is the product", { placeholder: "title" });
+  s.addText("Conclusion: stop policing AI, start designing for it", { placeholder: "title" });
   s.addText([
-    { text: "HackerRank detected, then deterred, then redesigned. It moved from banning AI to measuring how candidates use it.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
-    { text: "The response is a strong example of the contingency approach, the systems approach and growth through differentiation. Its effectiveness is still largely self-reported.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
-    { text: "Future scope: add primary data, such as recruiter interviews or student surveys, to test whether trust has actually been restored.", options: { bullet: true } },
+    { text: "HackerRank responded fast, but each control has been met by a new workaround. The problem persists in 2026.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Detection treats the symptom (AI use), not the root cause (test design), at rising cost and with only competitive parity.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "The AI-Permitted Assessment Model reuses existing tools, ends most of the arms race and turns integrity into differentiation.", options: { bullet: true } },
   ], { placeholder: "body" });
   s.addNotes("Close by inviting questions.");
 }
@@ -333,9 +398,9 @@ pres.addSection({ title: "Conclusion" });
     "[11] OpenAI, “GPT-4”, 14 Mar 2023", "[12] Robbins & Coulter, Management; HS251TA Unit I notes",
     "[13] Robbins & Judge, Organizational Behavior; Unit II notes", "[14] A. D. Chandler, Strategy and Structure, 1962",
     "[15] M. E. Porter, Competitive Strategy, 1980", "[16] G2, HackerRank competitors and alternatives",
-    "[17] Govt. of India, Digital Personal Data Protection Act, 2023"];
-  T(s, refs.slice(0, 9).map((r, i) => ({ text: r, options: { breakLine: i < 8, paraSpaceAfter: 6 } })), { x: 0.6, y: 1.5, w: 6.0, h: 5.0, fontSize: 13 });
-  T(s, refs.slice(9).map((r, i, a) => ({ text: r, options: { breakLine: i < a.length - 1, paraSpaceAfter: 6 } })), { x: 6.8, y: 1.5, w: 5.9, h: 5.0, fontSize: 13 });
+    "[17] Govt. of India, Digital Personal Data Protection Act, 2023", "[18] J. Elias, CNBC, 9 Mar 2025", "[19] L. Ticong, eWeek, 12 Mar 2025", "[20] HackerRank Knowledge Base, April 2026 release notes", "[21] HackerRank, “Can Proctor Mode really detect ChatGPT?”"];
+  T(s, refs.slice(0, 11).map((r, i) => ({ text: r, options: { breakLine: i < 10, paraSpaceAfter: 4 } })), { x: 0.6, y: 1.45, w: 6.0, h: 5.3, fontSize: 12 });
+  T(s, refs.slice(11).map((r, i, a) => ({ text: r, options: { breakLine: i < a.length - 1, paraSpaceAfter: 4 } })), { x: 6.8, y: 1.45, w: 5.9, h: 5.3, fontSize: 12 });
   s.addNotes("Full references with URLs are in the report.");
 }
 

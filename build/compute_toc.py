@@ -5,7 +5,7 @@ heads = json.load(open(os.path.join(here, "headings.json")))
 n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout).group(1))
 norm = lambda t: re.sub(r"\s+", " ", t.replace("’", "'"))
 pages = [norm(subprocess.run(["pdftotext", "-f", str(i), "-l", str(i), pdf, "-"], capture_output=True, text=True).stdout) for i in range(1, n + 1)]
-start = next(i for i, t in enumerate(pages) if "The case belongs to the problem category" in t)
+start = next(i for i, t in enumerate(pages) if "The case falls under the problem categories" in t)
 out, cur = {}, start
 for h in heads:
     k = norm(h)

@@ -21,9 +21,10 @@ events = [
     ("Q4 2024–\nearly 2025", "Developer Skills Report:\n13,732 respondents,\n102 countries [5]", "org"),
     ("13 Mar 2025", "'AI Day' – Proctor Mode,\nAI Interviewer announced [6]", "org"),
     ("Apr 2025", "Proctor Mode & AI\nInterviewer go live\n(limited availability) [7]", "org"),
-    ("2025–26", "AI Add-on: guarded AI in\ntests, unguarded AI in\ninterviews [8]", "org"),
+    ("Mar 2025", "Stealth AI 'interview\ncopilots' (e.g. Interview\nCoder) reported [18][19]", "env"),
+    ("Apr 2026", "Phone/tablet object\ndetection, conversation &\nscreen-mirroring checks [20]", "org"),
 ]
-fig, ax = plt.subplots(figsize=(12, 4.2))
+fig, ax = plt.subplots(figsize=(13, 4.4))
 ax.axhline(0, color=GREY, lw=2, zorder=1)
 for i, (d, t, kind) in enumerate(events):
     c = ORANGE if kind == "env" else NAVY
@@ -31,7 +32,7 @@ for i, (d, t, kind) in enumerate(events):
     up = i % 2 == 0
     y = 0.55 if up else -0.55
     ax.plot([i, i], [0, y * 0.7], color=c, lw=1.2, zorder=2)
-    ax.text(i, y, t, ha="center", va="bottom" if up else "top", fontsize=8.6,
+    ax.text(i, y, t, ha="center", va="bottom" if up else "top", fontsize=8.2,
             bbox=dict(boxstyle="round,pad=0.35", fc=LIGHT, ec=c, lw=1))
     ax.text(i, -0.12 if up else 0.12, d, ha="center", va="top" if up else "bottom", fontsize=8.6, fontweight="bold", color=c)
 ax.set_xlim(-0.6, len(events) - 0.4); ax.set_ylim(-1.45, 1.45); ax.axis("off")
@@ -119,7 +120,7 @@ fig, ax = plt.subplots(figsize=(10, 3.6))
 ax.set_xlim(0, 10); ax.set_ylim(0, 3.6); ax.axis("off")
 layers = [("1. DETECT (2023)", "AI-powered plagiarism detection:\ndozens of behavioural signals,\n93% accuracy claimed [4]", GREY),
           ("2. DETER (2025)", "Proctor Mode: real-time AI\nmonitoring, session replay,\nflagged-session reports [6][7]", TEAL),
-          ("3. REDESIGN (2025–26)", "Allow AI openly but measure\nhow it is used: AI Interviewer,\nguarded / unguarded AI IDE [6][8]", NAVY)]
+          ("3. PARTIAL OPENING (2025–26)", "AI allowed only in a limited,\n‘guarded’ form in screening tests;\nunguarded only in live interviews [8]", NAVY)]
 for i, (h, b, c) in enumerate(layers):
     x = 0.2 + i * 3.3
     ax.add_patch(FancyBboxPatch((x, 0.3), 3.0, 2.9, boxstyle="round,pad=0.05", fc=c, ec=c))
@@ -128,4 +129,45 @@ for i, (h, b, c) in enumerate(layers):
     if i < 2:
         ax.annotate("", xy=(x + 3.32, 1.75), xytext=(x + 3.02, 1.75), arrowprops=dict(arrowstyle="-|>", lw=2, color="black"))
 save(fig, "fig6_three_layers.png")
+# Fig 7: the detection arms race (cycle)
+import math
+fig, ax = plt.subplots(figsize=(11, 7.0)); ax.set_xlim(-6.4, 6.4); ax.set_ylim(-4.3, 4.3); ax.axis("off"); ax.set_aspect("equal")
+steps = [("New cheating method", "Generative AI writes fresh\ncode (2022–23) [10][11]", ORANGE),
+         ("Platform adds a control", "AI plagiarism detection\n(Jun 2023) [3]", NAVY),
+         ("Cheating moves elsewhere", "Second screens, phones,\nstealth AI copilots [18][19]", ORANGE),
+         ("Platform adds a control", "Proctor Mode, phone & screen-\nmirroring detection (2025–26) [7][20]", NAVY),
+         ("Costs rise for everyone", "More surveillance, false flags,\nworse candidate experience [21]", GREY)]
+R = 3.7
+for i, (h, b, c) in enumerate(steps):
+    a = math.pi / 2 - i * 2 * math.pi / len(steps)
+    x, y = 4.3 * math.cos(a), 3.3 * math.sin(a)
+    ax.add_patch(FancyBboxPatch((x - 1.9, y - 0.72), 3.8, 1.44, boxstyle="round,pad=0.06", fc="white", ec=c, lw=2))
+    ax.text(x, y + 0.36, h, ha="center", va="center", fontsize=9.6, fontweight="bold", color=c)
+    ax.text(x, y - 0.22, b, ha="center", va="center", fontsize=8.3)
+    a2 = a - 2 * math.pi / len(steps)
+    p1 = (3.0 * math.cos(a - 0.42), 2.2 * math.sin(a - 0.42)); p2 = (3.0 * math.cos(a2 + 0.42), 2.2 * math.sin(a2 + 0.42))
+    ax.add_patch(FancyArrowPatch(p1, p2, connectionstyle="arc3,rad=-0.35", arrowstyle="-|>", mutation_scale=16, lw=1.6, color=GREY))
+ax.text(0, 0, "DETECTION\nARMS RACE", ha="center", va="center", fontsize=13, fontweight="bold", color=NAVY)
+save(fig, "fig7_arms_race.png")
+
+# Fig 8: proposed AI-Permitted Assessment Model (student proposal)
+fig, ax = plt.subplots(figsize=(12, 4.6)); ax.set_xlim(0, 12); ax.set_ylim(0, 4.6); ax.axis("off")
+ax.add_patch(FancyBboxPatch((0.2, 3.6), 11.6, 0.85, boxstyle="round,pad=0.04", fc=NAVY, ec=NAVY))
+ax.text(6, 4.02, "AI-PERMITTED ASSESSMENT MODEL (APAM)\nAI is allowed openly; the test is designed so that AI alone is not enough",
+        ha="center", va="center", color="white", fontsize=11.5, fontweight="bold")
+pillars = [("1. Open, logged AI", "Built-in AI assistant\navailable to everyone;\nevery prompt logged"),
+           ("2. AI-resistant tasks", "Large existing codebase,\nambiguous requirements,\nbusiness constraints"),
+           ("3. Debug-the-AI", "Candidate reviews and\nfixes flawed AI-generated\ncode"),
+           ("4. Process scoring", "Score how AI is used:\nprompting, verifying,\naccepting / rejecting"),
+           ("5. Explain & extend", "Short live / AI-led viva:\nexplain own code, then\nhandle a change request")]
+for i, (h, b) in enumerate(pillars):
+    x = 0.2 + i * 2.35
+    ax.add_patch(FancyBboxPatch((x, 1.3), 2.15, 2.1, boxstyle="round,pad=0.04", fc="#F2F8F7", ec=TEAL, lw=1.8))
+    ax.text(x + 1.075, 3.0, h, ha="center", va="center", fontsize=10, fontweight="bold", color=NAVY)
+    ax.text(x + 1.075, 2.1, b, ha="center", va="center", fontsize=9.3)
+ax.add_patch(FancyBboxPatch((0.2, 0.2), 11.6, 0.9, boxstyle="round,pad=0.04", fc="#FDEDE8", ec=ORANGE, lw=1.5))
+ax.text(6, 0.65, "Light-touch integrity base: identity check + single-device check only (replaces heavy webcam surveillance)",
+        ha="center", va="center", fontsize=10.5, color="#9C3B22", fontweight="bold")
+save(fig, "fig8_apam_model.png")
+
 print("figures written:", sorted(os.listdir(OUT)))

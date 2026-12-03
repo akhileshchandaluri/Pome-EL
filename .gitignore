@@ -1,5 +1,4 @@
 node_modules/
-*.pdf
 build/headings.json
 build/toc_pages.json
 build/package-lock.json
