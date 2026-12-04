@@ -105,14 +105,15 @@ pres.addSection({ title: "Introduction" });
 {
   const s = content("Introduction", "Research approach");
   card(s, 0.6, 1.55, 6.9, 4.8);
-  T(s, [{ text: "Qualitative case study using secondary sources", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-    ...bullets([`HackerRank release notes, help articles, press release and blogs, 2023–2026 ${c("pr2023", "blog2023", "rn2504", "kbaat", "kbflu", "kbplag")}`,
+  T(s, [{ text: "Organizational visit and secondary research", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
+    ...bullets(["Team visit to HackerRank’s office, Indiranagar, Bengaluru, about 1–1.5 hours (date and format: [to be added])",
+      `HackerRank release notes, help articles, press release and blogs, 2023–2026 ${c("pr2023", "blog2023", "rn2504", "kbaat", "kbflu", "kbplag")}`,
       `HackerRank 2025 Developer Skills Report (company survey) ${c("dsr")}`,
       `Independent reporting and competitor data ${c("cnbc", "tc2610", "codesignal")}`,
       `DPDP Act and Rules; testing standards; course texts ${c("dpdpact", "pib", "standards", "robbins", "notes")}`])], { x: 0.85, y: 1.75, w: 6.4, h: 4.4 });
   card(s, 7.8, 1.55, 4.9, 4.8, C.text2);
   T(s, [{ text: "Evidence standards", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
-    ...bullets(["No primary data collected", "Every factual claim is cited",
+    ...bullets(["Visit observations and representatives’ information labelled separately", "Every published claim is cited",
       "Company claims labelled as company-reported", "Team interpretations and proposals marked as such"])], { x: 8.05, y: 1.75, w: 4.4, h: 4.4, color: C.background1 });
   s.addNotes("Company publications tell us what HackerRank offers and claims, not independent proof of effectiveness.");
 }

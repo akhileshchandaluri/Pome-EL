@@ -1,11 +1,11 @@
 # Final revision log: POME EL Phase 2, Component I (HackerRank)
 
-Revision date: 3 December 2026.
+Revision date: 3 December 2026; updated 4 December 2026 (organizational visit, profile and evidence checks).
 
 | File | Format | Size |
 |---|---|---|
-| `POME_EL_HackerRank_Case_Study.docx` | Editable report | 30 pages |
-| `POME_EL_HackerRank_Case_Study.pdf` | Report exported from the DOCX | 30 pages |
+| `POME_EL_HackerRank_Case_Study.docx` | Editable report | 31 pages |
+| `POME_EL_HackerRank_Case_Study.pdf` | Report exported from the DOCX | 31 pages |
 | `POME_EL_HackerRank_Presentation.pptx` | Editable deck | 22 slides |
 | `POME_EL_HackerRank_Presentation.pdf` | Deck exported from the PPTX | 22 slides |
 
@@ -14,9 +14,9 @@ Revision date: 3 December 2026.
 |---|---|---|
 | Cover | 1 | none |
 | Certificate, Abstract, Table of Contents | 3 | i–iii |
-| Chapters 1–8 | 22 | 1–22 |
-| References (35, IEEE) | 3 | 23–25 |
-| Appendix A: verbatim extracts | 1 | 26 |
+| Chapters 1–8 | 23 | 1–23 |
+| References (37, IEEE) | 3 | 24–26 |
+| Appendix: verbatim extracts | 1 | 27 |
 
 - **Removed:** the List of Tables/Figures page and its contents entry. Front-matter and body numbering were recomputed.
 - **Last page (Appendix A):** kept, because it is supporting evidence. It quotes the primary sources behind key claims, as the EL guidelines ask for supporting evidence. Appendix Table A.2 (figure source list) is removed because the figure captions already give the same sources.
@@ -45,14 +45,22 @@ Revision date: 3 December 2026.
 - **Voice:** "the team's" was changed to "our" in prose. Figure and table captions keep "(team judgement)" labels.
 - **Edits for length and flow:** repetition was trimmed in §5.3–5.5 and §1.4. Bullets were merged where they said the same thing. No dramatic phrasing remains.
 
-## Organisational visit
-No visit content was written, because no genuine visit details, photographs or interactions were available, and the report must not invent them. The methodology still states a secondary-source study. If you do have genuine material, add it here and label it clearly as first-hand:
-- §1.7 Methodology: add one sentence stating the visit date and format.
-- §1.3 Background: add what you were told about the organisation.
-- Chapter 2: add observations about the problem, kept separate from documented evidence.
-- A new Appendix B: add photographs, with captions and permission noted.
+## Update of 4 December 2026
+**Organizational visit (Indiranagar, Bengaluru, about 1–1.5 hours)**
+- Abstract, §1.7 methodology, Table 1.2, the profile row "India presence" and the research-approach slide now describe a study that combines the visit with secondary research.
+- New **§1.8 Organizational Visit and First-Hand Observations**:
+  - Table 1.3 holds the visit details.
+  - Table 1.4 is the record of first-hand material.
+  - Three labels separate visit observations, information from company representatives (by role, paraphrased) and published sources.
+- §1.9 Scope and Limitations: a new bullet covers the single short visit. Old §1.8 is renumbered and the TOC is updated.
+- No interview, conversation, name, quotation, observation or date was written. Yellow-shaded placeholders mark every missing item.
 
-If you add a visit, also change "no primary data" in §1.7 and the abstract.
+**Checks**
+- **[23] (was [21]):** the knowledge base states "Human oversight remains crucial, as the ML model currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time." The figure is kept and labelled company-reported in §3.2, §5.3.2, Table 5.2 and the deck.
+- **Founders:** Vivek Ravisankar (co-founder and CEO) and Harishankaran ("Hari") Karunanidhi [YC, Inc42, About page]. The surname is from Inc42 only.
+- **Headquarters:** California, USA. No address is published. Release datelines show Mountain View (2023) and Cupertino (2025); YC lists San Francisco. Two references were added (Inc42, GlobeNewswire 2025).
+- **DPDP:** rechecked against Gazette No. 760 of 13 Nov 2025, G.S.R. 846(E), Rule 1(2)–(4). No change was needed.
+- **Appendix:** the evidence table is grouped by source type, exact founder and Gazette extracts were added, and the trailing blank page was removed.
 
 ## POME Component I checklist
 | Requirement (EL guidelines / template) | Status |
@@ -67,5 +75,5 @@ If you add a visit, also change "no primary data" in §1.7 and the abstract.
 | Supporting evidence, tables, figures, references | Met (6 figures, editable tables, 35 IEEE refs, Appendix A) |
 | RVCE format: cover, certificate, abstract, TOC, numbering | Met (placeholders where details are needed) |
 | PPT consistent with the report | Met (same citation numbers and facts) |
-| Body length of 18–20 pages | Body is 22 pages; confirm whether the limit counts the body only |
-| **Needed from you** | Department name; student names and USNs (×4); mentor name and designation; HoD name; signatures; confirm academic year 2026–27; genuine visit material, if any |
+| Body length of 18–20 pages | Body is 23 pages; confirm whether the limit counts the body only |
+| **Needed from you** | Department name; student names and USNs (×4); mentor name and designation; HoD name; signatures; confirm academic year 2026–27; visit date, format, attendees, representatives met (role), observations and evidence (Tables 1.3–1.4) |

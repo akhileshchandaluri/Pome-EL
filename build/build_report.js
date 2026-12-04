@@ -15,14 +15,15 @@ const CONTENT_W = 9639; // A4 width 11906 - left 1275 - right 992
 
 // ---------- helpers ----------
 function runs(text, base = {}) {
-  // **bold** and _italic_ inline markup
+  // **bold**, _italic_ and [[placeholder]] inline markup
   const out = [];
-  const re = /(\*\*[^*]+\*\*|_[^_]+_)/g;
+  const re = /(\[\[[^\]]+\]\]|\*\*[^*]+\*\*|_[^_]+_)/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
     const t = m[0];
-    if (t.startsWith("**")) out.push(new TextRun({ text: t.slice(2, -2), bold: true, ...base }));
+    if (t.startsWith("[[")) out.push(new TextRun({ text: `[${t.slice(2, -2)}]`, ...base, italics: true, shading: { type: ShadingType.CLEAR, fill: "FFE699", color: "auto" } }));
+    else if (t.startsWith("**")) out.push(new TextRun({ text: t.slice(2, -2), bold: true, ...base }));
     else out.push(new TextRun({ text: t.slice(1, -1), italics: true, ...base }));
     last = m.index + t.length;
   }

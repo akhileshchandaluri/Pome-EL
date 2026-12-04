@@ -55,7 +55,7 @@ module.exports = function content(h) {
     new Paragraph({ children: [new PageBreak()] }),
     new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Abstract")] }),
     P("HackerRank sells online coding assessments to employers who use the scores to screen and interview software developers. The usefulness of those scores depends on three properties: validity (whether they reflect the skills the job requires), reliability (whether they are consistent) and relevance (whether they measure the way developers now work). The public release of capable generative AI tools in 2022–23 put pressure on all three. A candidate could obtain working code from an AI tool during an unsupervised test, and the code-similarity checks the industry had relied on were not designed to catch it."),
-    P("This study, based entirely on published secondary sources, traces HackerRank’s response from 2023 to 2026. Two tracks run in parallel. The first strengthens integrity controls: behavioural AI plagiarism detection (2023), AI-based proctoring (2025), and webcam object detection, screen-mirroring checks and gaze detection (2026). The second accepts AI as part of the job: employer-configurable AI assistants in tests and interviews, AI interaction transcripts, an AI Fluency grade, and an AI interviewer released generally in October 2026. Using Unit I and Unit II concepts of the HS251TA course, including the contingency and systems approaches, POSDCORB, planning, the strategic management process, industry analysis and competitive strategy, the study finds that the response has been timely and increasingly aligned with real work. It also finds that the integrity model still leans on widening monitoring and that little independent evidence on score validity or detection error rates is public."),
+    P("This study combines an organizational visit by our team to HackerRank’s office in Indiranagar, Bengaluru, with secondary research, and traces HackerRank’s response from 2023 to 2026 mainly from published sources. Two tracks run in parallel. The first strengthens integrity controls: behavioural AI plagiarism detection (2023), AI-based proctoring (2025), and webcam object detection, screen-mirroring checks and gaze detection (2026). The second accepts AI as part of the job: employer-configurable AI assistants in tests and interviews, AI interaction transcripts, an AI Fluency grade, and an AI interviewer released generally in October 2026. Using Unit I and Unit II concepts of the HS251TA course, including the contingency and systems approaches, POSDCORB, planning, the strategic management process, industry analysis and competitive strategy, the study finds that the response has been timely and increasingly aligned with real work. It also finds that the integrity model still leans on widening monitoring and that little independent evidence on score validity or detection error rates is public."),
     P("The report proposes an **AI-Permitted Assessment Model (APAM)**. APAM does not re-propose features HackerRank already offers. It combines them with five additions: role-based AI-permitted defaults, pre-release testing of questions against current AI models, seeded-defect review tasks, an explain-and-extend link between the screening test and the interview, and a governance layer of published validity data and candidate appeals. A risk-triggered approach to monitoring underpins the model. Its benefits are treated as hypotheses, and a pilot design with measurable indicators is set out to test them."),
     P("**Keywords:** HackerRank, generative AI, assessment integrity, AI-assisted assessment, test validity, contingency approach, strategic management"),
   ];
@@ -73,7 +73,7 @@ module.exports = function content(h) {
     ["Founders", `Vivek Ravisankar (co-founder and CEO) and Harishankaran (“Hari”) Karunanidhi ${c("yc", "inc42", "about")}`],
     ["Accelerator", `Y Combinator, Summer 2011 batch ${c("yc")}`],
     ["Headquarters", `California, USA (no address on the About page). Press releases datelined Mountain View (2023) ${c("pr2023")} and Cupertino (2025) ${c("gnw2025")}; YC lists San Francisco ${c("yc")}`],
-    ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}`],
+    ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}. Our team visited the office in Indiranagar, Bengaluru (visit, Section 1.8)`],
     ["Industry", "HR technology: developer-skills assessment and technical hiring, sold as business-to-business software (SaaS)"],
     ["Main offerings", `Screen and Interview ${c("rn2607")}; Engage and SkillUp ${c("aiday")}; a free developer community ${c("about")}; Chakra AI interviewer (October 2026) ${c("tc2610")}`],
     ["Mission (stated)", `“To change the world to value skills over pedigree” ${c("about")}`],
@@ -107,9 +107,10 @@ module.exports = function content(h) {
   ]));
 
   add(H2("1.7 Method of Data Collection / Investigation"));
-  add(P("This is a qualitative case study based on **secondary sources**. No primary data, such as interviews, surveys or site observations, were collected. The evidence base consists of HackerRank’s own publications (press releases, blog posts, knowledge-base articles and release notes), its 2025 Developer Skills Report, independent news reporting, a competitor’s published data, Indian legislation and government material, and academic and textbook sources for the analytical frameworks (Table 1.2). Company publications are treated as statements of what HackerRank says it offers or claims, not as independent proof of effectiveness. Where this report interprets or evaluates, the text says so. The analytical tools used are a fishbone analysis, stakeholder impact analysis, an open-systems model, POSDCORB, SWOT, Porter’s Five Forces and a criteria-based scorecard."));
+  add(P("This is a qualitative case study that combines a **first-hand organizational visit** with **secondary research**. Our team visited HackerRank’s office in Indiranagar, Bengaluru, for about one to one and a half hours; the visit is recorded in Section 1.8. The account of HackerRank’s products, dates and response to AI-assisted misconduct is drawn from published sources. The secondary evidence base consists of HackerRank’s own publications (press releases, blog posts, knowledge-base articles and release notes), its 2025 Developer Skills Report, independent news reporting, a competitor’s published data, Indian legislation and government material, and academic and textbook sources for the analytical frameworks (Table 1.2). Company publications are treated as statements of what HackerRank says it offers or claims, not as independent proof of effectiveness. Where this report interprets or evaluates, the text says so. The analytical tools used are a fishbone analysis, stakeholder impact analysis, an open-systems model, POSDCORB, SWOT, Porter’s Five Forces and a criteria-based scorecard."));
   add(TABLE("Evidence base and how each source type is used", 1, [2500, 3839, 3300], [
     ["Source type", "Examples", "Used for (and caution)"],
+    ["Organizational visit", "Indiranagar, Bengaluru office, about 1–1.5 hours (Section 1.8)", "First-hand context; labelled separately from published sources"],
     ["Company publications", `Release notes and help articles ${c("rn2504", "rn2601", "rn2604", "rn2607", "kbaat", "kbflu", "kbplag")}; press release and blogs ${c("pr2023", "blog2023", "aiday", "blog2607")}`, "Features, dates and stated strategy; company claims, not measured outcomes"],
     ["Company survey", `2025 Developer Skills Report ${c("dsr")}`, "Respondent views; company-run, not a random sample"],
     ["Independent reporting", `CNBC, eWeek, TechCrunch ${c("cnbc", "eweek", "tc2610")}`, "External view of the problem and of new products"],
@@ -118,10 +119,31 @@ module.exports = function content(h) {
     ["Academic and course sources", `Testing standards; selection research; management texts ${c("standards", "robbins", "notes", "chandler", "porter")}`, "Evaluation criteria and analytical frameworks"],
   ]));
   
-  add(H2("1.8 Scope and Limitations"));
+  add(H2("1.8 Organizational Visit and First-Hand Observations"));
+  add(P("Table 1.3 records our visit. Details still to be confirmed by the team are shown as [[highlighted placeholders]]."));
+  add(TABLE("Organizational visit details", 1, [2900, 6739], [
+    ["Item", "Details"],
+    ["Organization and office", "HackerRank, Indiranagar, Bengaluru"],
+    ["Date of visit", "[[Visit date to be added]]"],
+    ["Visit format", "[[Visit format to be added]]"],
+    ["Duration", "About 1 to 1.5 hours"],
+    ["Team members present", "[[Names of team members who attended]]"],
+    ["Company representatives met", "[[Role or designation of any representative met, or “None”]]"],
+    ["Evidence", "[[Photographs, visitor pass or e-mail confirmation, with the company’s permission, to be added as an appendix]]"],
+  ], { boldFirstCol: true }));
+  add(P("Three labels keep sources apart. A **visit observation** is something our team saw. **Company representative** marks information communicated to us during the visit, paraphrased, attributed by role only and not treated as company policy unless published. A **numbered citation** [n] marks a published source. Only first-hand material confirmed in Table 1.4 is used in the analysis."));
+  add(TABLE("Record of first-hand material from the visit", 1, [2600, 5239, 1800], [
+    ["Type", "Record", "Used in"],
+    ["Visit observation", "[[Observation to be added by the team]]", "[[Section]]"],
+    ["Company representative", "[[Information communicated, in paraphrase, or “None”]]", "[[Section]]"],
+    ["Checked against published sources", "[[Which points above match a cited source]]", "[[Section]]"],
+  ], { boldFirstCol: true }));
+
+  add(H2("1.9 Scope and Limitations"));
   add(B([
     "**Scope:** HackerRank’s response to AI-assisted misconduct, November 2022 to December 2026, and an improvement.",
-    "**No internal data:** budgets, internal metrics, decision processes and the organization chart are not public. The report therefore describes public actions and does not attribute them to particular managers or levels.",
+    "**No internal data:** budgets, internal metrics, decision processes and the organization chart are not public, and none is reported from the visit. The report therefore describes public actions and does not attribute them to particular managers or levels.",
+    "**Single, short visit:** one visit of about 1 to 1.5 hours to one office. First-hand material is limited to what Section 1.8 records and may not represent the company as a whole.",
     "**Self-reported data and fast-changing products:** detection figures come from the company and are unaudited; feature descriptions are accurate as of December 2026.",
   ]));
 
