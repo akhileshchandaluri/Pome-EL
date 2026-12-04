@@ -82,13 +82,14 @@ function TABLE(caption, chap, widths, rows, opts = {}) {
     return new TableRow({
       tableHeader: isHead, cantSplit: true,
       children: r.map((cell, j) => {
+        const span = isSub && r.length === 1 ? widths.length : undefined;
         const align = isHead || isSub ? AlignmentType.LEFT : AL[(opts.align || [])[j] || "left"];
         const base = isHead ? { bold: true, color: "FFFFFF", size: 20 }
           : { size: 20, bold: isSub || isTotal || (opts.boldFirstCol && j === 0) ? true : undefined, color: isSub ? "1F3A5F" : undefined };
         const lines = String(cell).split("\n");
         const asBullets = opts.bullets && !isHead && !isSub && lines.length > 1;
         return new TableCell({
-          borders: isHead ? headBorders : borders, width: { size: widths[j], type: WidthType.DXA },
+          borders: isHead ? headBorders : borders, width: { size: span ? total : widths[j], type: WidthType.DXA }, ...(span ? { columnSpan: span } : {}),
           margins: { top: 70, bottom: 70, left: 110, right: 110 },
           verticalAlign: isHead ? VerticalAlign.CENTER : VerticalAlign.TOP,
           shading: { fill, type: ShadingType.CLEAR, color: "auto" },
@@ -220,21 +221,28 @@ const references = [
 const appendix = [
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Appendix: Supporting Evidence")] }),
-  P("The guidelines ask for relevant supporting evidence. Because the findings rest on published documents, Table A.1 reproduces short verbatim extracts from the primary sources behind the key findings, so that the wording can be checked against each source. The data source of every figure is given in its caption."),
-  ...TABLE("Key verbatim extracts from primary sources", "A", [2300, 4839, 1300, 1200], [
+  P("The guidelines ask for relevant supporting evidence. Table A.1 reproduces short verbatim extracts from the sources behind the key findings, grouped by type of source, so that key statements can be checked. Company documents show what HackerRank offers and claims; they are not independent proof of effectiveness. The data source of every figure is given in its caption."),
+  ...TABLE("Key verbatim extracts from sources, grouped by source type", "A", [1900, 5539, 900, 1300], [
     ["Topic", "Extract (verbatim)", "Source", "Used in"],
-    ["Similarity checks", "“GPT-4 can not only pass AP exams and simpler coding challenges; it can also bypass MOSS code similarity”", cite("blog2023"), "§1.4"],
-    ["Detection precision", "“the ML model currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time”", cite("kbplag"), "§3.2, §5.3.2"],
+    ["A. Company profile (company and accelerator statements)"],
+    ["Founders", "“computer science graduates Vivek and Hari worked at Amazon and IBM (respectively)”", cite("about"), "§1.2"],
+    ["B. HackerRank product documentation (company-reported)"],
+    ["Detection precision", "“Human oversight remains crucial, as the ML model currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time.”", cite("kbplag"), "§3.2, §5.3.2"],
     ["Guarded mode", "Guarded assistance “does not generate complete solutions.”", cite("kbaat"), "§3.3"],
     ["Unguarded mode", "“Allows candidates to interact freely with the AI.”", cite("kbaat"), "§3.3"],
     ["AI transcript", "“enabled by default for all AI-Assisted Tests”", cite("kbaat"), "§3.3"],
     ["AI Fluency scope", "“AI Fluency is available only when Advanced Evaluation and Proctor Mode are enabled for the test.”", cite("kbflu"), "§3.3, §5.3.3"],
     ["AI Fluency data", "“AI Fluency evaluation now uses IDE activity instead of only AI chat interactions.”", cite("rn2607"), "§3.3"],
     ["Device detection", "Object detection “identifies and flags mobile phones and tablets in the candidate’s webcam feed”", cite("rn2604"), "§2.2, §3.2"],
+    ["C. HackerRank blogs and survey (company-reported)"],
+    ["Similarity checks", "“GPT-4 can not only pass AP exams and simpler coding challenges; it can also bypass MOSS code similarity”", cite("blog2023"), "§1.4"],
     ["Survey scope", "“We also surveyed 13,732 developers, engineering managers, recruiters, executives, and students across 102 countries.”", cite("dsr"), "§2.1"],
     ["Strategic direction", "“stop measuring whether a candidate can work without AI, and start measuring whether they can work well with it”", cite("blog2607"), "§3.3"],
-    ["DPDP commencement", "“Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette.”", cite("gazette"), "§5.3.4"],
-  ], { align: ["left", "left", "center", "center"], boldFirstCol: true }),
+    ["D. Government of India (official Gazette)"],
+    ["Publication date", "Gazette of India: Extraordinary, No. 760, “NEW DELHI, THURSDAY, NOVEMBER 13, 2025”; notification G.S.R. 846(E)", cite("gazette"), "§5.3.4"],
+    ["Commencement, Rule 1(2)–(4)", "(2) “Rules 1, 2 and 17 to 21 shall come into force on the date of their publication in the Official Gazette.”\n(3) “Rule 4 shall come into force one year after the date of publication of this Gazette.”\n(4) “Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette.”", cite("gazette"), "§5.3.4"],
+  ], { align: ["left", "left", "center", "center"], boldFirstCol: true, subheaderRows: [1, 3, 11, 15],
+       note: "Extracts were checked against each source on 3–4 December 2026. Product pages change; wording may differ after that date." }).slice(0, -1),
 ];
 
 // Lists of figures and tables (built after body is assembled)

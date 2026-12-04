@@ -37,6 +37,8 @@ module.exports = function content(h) {
     notes: "RV College of Engineering, “HS251TA Principles of Management and Economics: Unit I and Unit II course notes,” Bengaluru, n.d.",
     chandler: "A. D. Chandler, _Strategy and Structure: Chapters in the History of the American Industrial Enterprise_. Cambridge, MA: MIT Press, 1962.",
     porter: "M. E. Porter, _Competitive Strategy: Techniques for Analyzing Industries and Competitors_. New York: Free Press, 1980.",
+    gnw2025: "HackerRank, “HackerRank transforms tech hiring and upskilling with latest product updates,” press release, GlobeNewswire, Cupertino, CA, Mar. 18, 2025. [Online]. Available: https://manilatimes.net/2025/03/18/tmt-newswire/globenewswire/hackerrank-transforms-tech-hiring-and-upskilling-with-latest-product-updates/2075120",
+    inc42: "Inc42, “HackerRank key people 2026: Founders, CEO and CXOs.” [Online]. Available: https://inc42.com/company/hackerrank/people/ (accessed Dec. 4, 2026).",
     g2: "G2, “HackerRank – competitors and alternatives.” [Online]. Available: https://www.g2.com/products/hackerrank-developer-skills-platform/competitors/alternatives (accessed Dec. 3, 2026).",
     messick: "S. Messick, “Validity of psychological assessment: Validation of inferences from persons’ responses and performances as scientific inquiry into score meaning,” _American Psychologist_, vol. 50, no. 9, pp. 741–749, 1995.",
     schmidt: "F. L. Schmidt and J. E. Hunter, “The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings,” _Psychological Bulletin_, vol. 124, no. 2, pp. 262–274, 1998.",
@@ -68,9 +70,9 @@ module.exports = function content(h) {
   add(TABLE("Organization profile of HackerRank", 1, [2600, 7039], [
     ["Attribute", "Details"],
     ["Origin", `Began in July 2009 as InterviewStreet, founded by two computer-science graduates working in Bangalore; the HackerRank product was introduced in September 2012 ${c("about")}`],
-    ["Founders", `Vivek Ravisankar (CEO) and Harishankaran ${c("yc", "about")}`],
+    ["Founders", `Vivek Ravisankar (co-founder and CEO) and Harishankaran (“Hari”) Karunanidhi ${c("yc", "inc42", "about")}`],
     ["Accelerator", `Y Combinator, Summer 2011 batch ${c("yc")}`],
-    ["Headquarters", `United States. Its 2023 press release is datelined Mountain View, California ${c("pr2023")}; the YC directory lists San Francisco ${c("yc")}`],
+    ["Headquarters", `California, USA (no address on the About page). Press releases datelined Mountain View (2023) ${c("pr2023")} and Cupertino (2025) ${c("gnw2025")}; YC lists San Francisco ${c("yc")}`],
     ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}`],
     ["Industry", "HR technology: developer-skills assessment and technical hiring, sold as business-to-business software (SaaS)"],
     ["Main offerings", `Screen and Interview ${c("rn2607")}; Engage and SkillUp ${c("aiday")}; a free developer community ${c("about")}; Chakra AI interviewer (October 2026) ${c("tc2610")}`],
@@ -185,7 +187,7 @@ module.exports = function content(h) {
   add(FIGURE("fig1_timeline.png", 620, 236, `Two-track timeline of HackerRank’s documented actions, 2022–2026 ${c("chatgpt", "gpt4", "pr2023", "cnbc", "rn2504", "rn2601", "rn2604", "rn2607", "tc2610")}`, 3));
 
   add(H2("3.2 The Integrity Track"));
-  add(P(`**Behavioural plagiarism detection (June 2023).** HackerRank replaced reliance on similarity checking with a model that tracks _“dozens of signals across three categories”_: coding behaviour, attempt submission and question features ${c("blog2023")}. At launch the company described a _“93% accuracy rate”_ ${c("blog2023")} and said the model ignores characteristics such as gender, race and age ${c("pr2023")}. Its current documentation gives a different measure: _“an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_. It applies to coding questions only, candidates must consent, and _“human oversight remains crucial”_ ${c("kbplag")}. HackerRank also advises employers not to auto-reject candidates on the basis of a flag ${c("plagblog")}.`));
+  add(P(`**Behavioural plagiarism detection (June 2023).** HackerRank replaced reliance on similarity checking with a model that tracks _“dozens of signals across three categories”_: coding behaviour, attempt submission and question features ${c("blog2023")}. At launch the company described a _“93% accuracy rate”_ ${c("blog2023")} and said the model ignores characteristics such as gender, race and age ${c("pr2023")}. Its current knowledge-base article gives a different, company-reported measure: _“an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_. It applies to coding questions only, candidates must consent, and _“human oversight remains crucial”_ ${c("kbplag")}. HackerRank also advises employers not to auto-reject candidates on the basis of a flag ${c("plagblog")}.`));
   add(P(`**Proctoring (2025).** The April 2025 release introduced Proctor Mode in limited availability, described as _“AI-powered integrity monitoring”_ with a post-test integrity report and session replay. Secure Mode also began blocking candidates from pasting external text ${c("rn2504")}.`));
   add(P(`**Device and behaviour monitoring (2026).** The April 2026 release added webcam object detection that _“identifies and flags mobile phones and tablets”_, conversation detection, a screen-mirroring check and webcam pre-checks ${c("rn2604")}. In July 2026, gaze detection was released in limited availability as a medium-severity signal ${c("rn2607")}.`));
 
@@ -290,7 +292,7 @@ module.exports = function content(h) {
     ["Speed of response", `Detection launched about three months after GPT-4 ${c("gpt4", "blog2023")}`, "Strong", "High"],
     ["Relevance", `Unguarded AI, transcripts and AI Fluency now offered ${c("kbaat", "kbflu")}`, "Improving", "High"],
     ["Validity", "No published predictive-validity data found", "Unknown", "Low"],
-    ["Detection performance", `85% precision reported; recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Medium"],
+    ["Detection performance", `85% precision (company-reported); recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Medium"],
     ["Fairness", `Human review advised ${c("kbplag", "plagblog")}. No formal candidate appeal process was identified in the public documentation reviewed`, "Partly addressed", "Medium"],
     ["Efficiency", `Monitoring layers added each cycle ${c("rn2604", "rn2607")}; cost not public`, "Uncertain", "Low"],
     ["Proportionality", `Webcam, object and gaze detection collect more data ${c("rn2604", "rn2607")}`, "Concern", "Medium"],
@@ -302,7 +304,7 @@ module.exports = function content(h) {
   add(FIGURE("fig7_arms_race.png", 390, 248, "The detection–evasion cycle in online technical assessment (team interpretation)", 5));
 
   add(H3("5.3.2 What the reported detection figures show"));
-  add(P(`HackerRank’s documentation states that the AI plagiarism model _“currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_ ${c("kbplag")}. On this **precision** measure, about 15 in every 100 flagged sessions would be incorrect flags. Precision does not show how much misconduct the model misses (**recall**) or what share of honest sessions get flagged (the **false-positive rate**), and neither figure appears in the sources reviewed. The 93% figure from 2023 is described as **accuracy** ${c("blog2023")}, a different measure whose test conditions are not stated, so the two numbers should not be combined. Table 5.3 summarises what is and is not known.`));
+  add(P(`HackerRank’s own knowledge-base article, a company-reported and unaudited figure, states that the AI plagiarism model _“currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_ ${c("kbplag")}. On this **precision** measure, about 15 in every 100 flagged sessions would be incorrect flags. Precision does not show how much misconduct the model misses (**recall**) or what share of honest sessions get flagged (the **false-positive rate**), and neither figure appears in the sources reviewed. The 93% figure from 2023 is described as **accuracy** ${c("blog2023")}, a different measure whose test conditions are not stated, so the two numbers should not be combined. Table 5.3 summarises what is and is not known.`));
   add(TABLE("Reported and unreported detection metrics", 5, [2600, 3539, 3500], [
     ["Metric", "What it answers", "Status in public sources"],
     ["Precision", "Of flagged sessions, how many are correct?", `85%, company-reported ${c("kbplag")}`],

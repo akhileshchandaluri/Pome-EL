@@ -274,7 +274,7 @@ pres.addSection({ title: "Evaluation" });
     ["Speed of response", `Detection ~3 months after GPT-4 ${c("gpt4", "blog2023")}`, "Strong", "High"],
     ["Relevance", `Unguarded AI, transcripts, AI Fluency offered ${c("kbaat", "kbflu")}`, "Improving", "High"],
     ["Validity", "No published predictive-validity data found", "Unknown", "Low"],
-    ["Detection performance", `85% precision; recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Med"],
+    ["Detection performance", `85% precision (company-reported); recall and false-positive rate not reported ${c("kbplag")}`, "Partly known", "Low–Med"],
     ["Fairness", `Human review advised; no formal candidate appeal process identified in public documentation ${c("kbplag", "plagblog")}`, "Partly addressed", "Medium"],
     ["Efficiency", "Controls added each cycle; cost not public", "Uncertain", "Low"],
     ["Proportionality", `Webcam, object and gaze detection ${c("rn2604", "rn2607")}`, "Concern", "Medium"]];
