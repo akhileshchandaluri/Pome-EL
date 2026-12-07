@@ -114,7 +114,7 @@ pres.addSection({ title: "Introduction" });
       `DPDP Act and Rules; testing standards; course texts ${c("dpdpact", "pib", "standards", "robbins", "notes")}`])], { x: 0.85, y: 1.75, w: 6.4, h: 4.4 });
   card(s, 7.8, 1.55, 4.9, 4.8, C.text2);
   T(s, [{ text: "Evidence standards", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
-    ...bullets(["Visit observations and representatives’ information labelled separately", "Every published claim is cited",
+    ...bullets(["Visit observations labelled separately from published sources", "Every published claim is cited",
       "Company claims labelled as company-reported", "Team interpretations and proposals marked as such"])], { x: 8.05, y: 1.75, w: 4.4, h: 4.4, color: C.background1 });
   s.addNotes("Company publications tell us what HackerRank offers and claims, not independent proof of effectiveness.");
 }

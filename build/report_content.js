@@ -120,7 +120,7 @@ module.exports = function content(h) {
     ["Evidence", "Photographs taken during the visit (Figure 1.1; Figures B.1–B.6)"],
   ], { boldFirstCol: true }));
   add(FIGURE("visit/v1_group_leaderboard.jpg", 320, 240, "Our team with others at HackerRank’s Indiranagar office, 24 October 2026 (our photograph)", 1));
-  add(P("Three labels keep the evidence apart. A **visit observation** is something our team saw, supported by our photographs. **Company representative** marks information a HackerRank representative shared with us; it is reported only with permission and is not treated as company policy unless it is also published. Numbered citations [n] mark published sources. Table 1.3 lists the visit observations and where each is used."));
+  add(P("To keep the evidence apart, a **visit observation** is something our team saw, supported by our photographs, while numbered citations [n] mark published sources. Table 1.3 lists the visit observations and where each is used."));
   add(TABLE("Visit observations and their use in the analysis", 1, [4300, 1500, 2339, 1500], [
     ["Visit observation", "Evidence", "Related published source", "Used in"],
     ["HackerRank-branded reception and office spaces", "Figure B.1", `Company profile ${c("about")}`, "§1.2"],
@@ -128,7 +128,6 @@ module.exports = function content(h) {
     ["Developers working on laptops and shared workstations at the office", "Figures 1.1, B.5, B.6", `Developer community ${c("about")}`, "§4.2"],
     ["Meeting with the Co-founder and CTO and a member of the marketing and community team", "Table 1.2", `Leadership page ${c("team")}`, "§1.2, §7.2"],
   ], { boldFirstCol: false, align: ["left", "center", "left", "center"] }));
-  add(P("**Company representative:** [[Main points shared by Mr Karunanidhi and Ms Joshi, with their permission; or delete this line]]"));
 
   add(H2("1.9 Scope and Limitations"));
   add(B([
