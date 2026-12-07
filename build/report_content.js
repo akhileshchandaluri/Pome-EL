@@ -38,7 +38,7 @@ module.exports = function content(h) {
     chandler: "A. D. Chandler, _Strategy and Structure: Chapters in the History of the American Industrial Enterprise_. Cambridge, MA: MIT Press, 1962.",
     porter: "M. E. Porter, _Competitive Strategy: Techniques for Analyzing Industries and Competitors_. New York: Free Press, 1980.",
     gnw2025: "HackerRank, “HackerRank transforms tech hiring and upskilling with latest product updates,” press release, GlobeNewswire, Cupertino, CA, Mar. 18, 2025. [Online]. Available: https://manilatimes.net/2025/03/18/tmt-newswire/globenewswire/hackerrank-transforms-tech-hiring-and-upskilling-with-latest-product-updates/2075120",
-    inc42: "Inc42, “HackerRank key people 2026: Founders, CEO and CXOs.” [Online]. Available: https://inc42.com/company/hackerrank/people/ (accessed Dec. 4, 2026).",
+    team: "HackerRank, “Our team.” [Online]. Available: https://www.hackerrank.com/about-us/our-team (accessed Dec. 7, 2026).",
     g2: "G2, “HackerRank – competitors and alternatives.” [Online]. Available: https://www.g2.com/products/hackerrank-developer-skills-platform/competitors/alternatives (accessed Dec. 3, 2026).",
     messick: "S. Messick, “Validity of psychological assessment: Validation of inferences from persons’ responses and performances as scientific inquiry into score meaning,” _American Psychologist_, vol. 50, no. 9, pp. 741–749, 1995.",
     schmidt: "F. L. Schmidt and J. E. Hunter, “The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings,” _Psychological Bulletin_, vol. 124, no. 2, pp. 262–274, 1998.",
@@ -54,9 +54,9 @@ module.exports = function content(h) {
   const abstract = [
     new Paragraph({ children: [new PageBreak()] }),
     new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Abstract")] }),
-    P("HackerRank sells online coding assessments to employers who use the scores to screen and interview software developers. The usefulness of those scores depends on three properties: validity (whether they reflect the skills the job requires), reliability (whether they are consistent) and relevance (whether they measure the way developers now work). The public release of capable generative AI tools in 2022–23 put pressure on all three. A candidate could obtain working code from an AI tool during an unsupervised test, and the code-similarity checks the industry had relied on were not designed to catch it."),
-    P("This study combines an organizational visit by our team to HackerRank’s office in Indiranagar, Bengaluru, with secondary research, and traces HackerRank’s response from 2023 to 2026 mainly from published sources. Two tracks run in parallel. The first strengthens integrity controls: behavioural AI plagiarism detection (2023), AI-based proctoring (2025), and webcam object detection, screen-mirroring checks and gaze detection (2026). The second accepts AI as part of the job: employer-configurable AI assistants in tests and interviews, AI interaction transcripts, an AI Fluency grade, and an AI interviewer released generally in October 2026. Using Unit I and Unit II concepts of the HS251TA course, including the contingency and systems approaches, POSDCORB, planning, the strategic management process, industry analysis and competitive strategy, the study finds that the response has been timely and increasingly aligned with real work. It also finds that the integrity model still leans on widening monitoring and that little independent evidence on score validity or detection error rates is public."),
-    P("The report proposes an **AI-Permitted Assessment Model (APAM)**. APAM does not re-propose features HackerRank already offers. It combines them with five additions: role-based AI-permitted defaults, pre-release testing of questions against current AI models, seeded-defect review tasks, an explain-and-extend link between the screening test and the interview, and a governance layer of published validity data and candidate appeals. A risk-triggered approach to monitoring underpins the model. Its benefits are treated as hypotheses, and a pilot design with measurable indicators is set out to test them."),
+    P("HackerRank sells online coding assessments that employers use to screen and interview software developers. The value of those scores depends on validity (whether they reflect the skills the job requires), reliability (whether they are consistent) and relevance (whether they measure how developers now work). The release of capable generative AI tools in 2022–23 put pressure on all three: a candidate could obtain working code from an AI tool during an unsupervised test, and the code-similarity checks the industry relied on were not designed to catch it."),
+    P("This study combines first-hand investigation with secondary research. On 24 October 2026 our team visited HackerRank’s office in Indiranagar, Bengaluru, observed the workplace and met the company’s co-founder and Chief Technology Officer. HackerRank’s response from 2023 to 2026 is traced from published sources. Two tracks run in parallel. The first strengthens integrity controls: behavioural AI plagiarism detection (2023), AI-based proctoring (2025), and webcam object detection, screen-mirroring checks and gaze detection (2026). The second accepts AI as part of the job: employer-configurable AI assistants in tests and interviews, AI interaction transcripts, an AI Fluency grade, and an AI interviewer released generally in October 2026. Using Unit I and Unit II concepts of the HS251TA course, including the contingency and systems approaches, POSDCORB, planning, the strategic management process, industry analysis and competitive strategy, the study finds that the response has been timely and increasingly aligned with real work. It also finds that the integrity model still leans on widening monitoring and that little independent evidence on score validity or detection error rates is public."),
+    P("The report proposes an **AI-Permitted Assessment Model (APAM)**: a way of running screening tests in which candidates may use AI as they would at work, while the test is designed so that the score reflects their own judgement. APAM builds on features HackerRank already offers and adds five components: role-based AI-permitted defaults, pre-release testing of questions against current AI models, seeded-defect review tasks, an explain-and-extend link between the screening test and the interview, and a governance layer of published validity data and candidate appeals. A risk-triggered approach to monitoring underpins the model. Its benefits are treated as hypotheses, and a pilot design with measurable indicators is set out to test them."),
     P("**Keywords:** HackerRank, generative AI, assessment integrity, AI-assisted assessment, test validity, contingency approach, strategic management"),
   ];
 
@@ -70,10 +70,10 @@ module.exports = function content(h) {
   add(TABLE("Organization profile of HackerRank", 1, [2600, 7039], [
     ["Attribute", "Details"],
     ["Origin", `Began in July 2009 as InterviewStreet, founded by two computer-science graduates working in Bangalore; the HackerRank product was introduced in September 2012 ${c("about")}`],
-    ["Founders", `Vivek Ravisankar (co-founder and CEO) and Harishankaran (“Hari”) Karunanidhi ${c("yc", "inc42", "about")}`],
+    ["Founders", `Vivek Ravisankar (Co-founder and CEO) and Harishankaran Karunanidhi (Co-founder and CTO) ${c("team")}`],
     ["Accelerator", `Y Combinator, Summer 2011 batch ${c("yc")}`],
     ["Headquarters", `California, USA (no address on the About page). Press releases datelined Mountain View (2023) ${c("pr2023")} and Cupertino (2025) ${c("gnw2025")}; YC lists San Francisco ${c("yc")}`],
-    ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}. Our team visited the office in Indiranagar, Bengaluru (visit, Section 1.8)`],
+    ["India presence", `Bangalore office, where the company started; a London office opened in 2015 ${c("about")}. Our team visited the office in Indiranagar, Bengaluru, on 24 October 2026 (Section 1.8)`],
     ["Industry", "HR technology: developer-skills assessment and technical hiring, sold as business-to-business software (SaaS)"],
     ["Main offerings", `Screen and Interview ${c("rn2607")}; Engage and SkillUp ${c("aiday")}; a free developer community ${c("about")}; Chakra AI interviewer (October 2026) ${c("tc2610")}`],
     ["Mission (stated)", `“To change the world to value skills over pedigree” ${c("about")}`],
@@ -99,6 +99,7 @@ module.exports = function content(h) {
   add(H2("1.6 Objectives of the Case Study"));
   add(B([
     "To describe HackerRank’s business and explain why assessment integrity matters to its value proposition.",
+    "To observe the organization first-hand through a visit to its Bengaluru office.",
     "To analyse the causes of AI-assisted misconduct in online assessments and why the problem has persisted.",
     "To document, from public sources, the management response HackerRank adopted between 2023 and 2026.",
     "To interpret that response using relevant Unit I and Unit II management concepts.",
@@ -107,10 +108,10 @@ module.exports = function content(h) {
   ]));
 
   add(H2("1.7 Method of Data Collection / Investigation"));
-  add(P("This is a qualitative case study that combines a **first-hand organizational visit** with **secondary research**. Our team visited HackerRank’s office in Indiranagar, Bengaluru, for about one to one and a half hours; the visit is recorded in Section 1.8. The account of HackerRank’s products, dates and response to AI-assisted misconduct is drawn from published sources. The secondary evidence base consists of HackerRank’s own publications (press releases, blog posts, knowledge-base articles and release notes), its 2025 Developer Skills Report, independent news reporting, a competitor’s published data, Indian legislation and government material, and academic and textbook sources for the analytical frameworks (Table 1.2). Company publications are treated as statements of what HackerRank says it offers or claims, not as independent proof of effectiveness. Where this report interprets or evaluates, the text says so. The analytical tools used are a fishbone analysis, stakeholder impact analysis, an open-systems model, POSDCORB, SWOT, Porter’s Five Forces and a criteria-based scorecard."));
+  add(P("This is a qualitative case study that combines **first-hand investigation** with **secondary research**. The first-hand component was a visit by all four members of our team to HackerRank’s office in Indiranagar, Bengaluru, on 24 October 2026, lasting about one to one and a half hours (Section 1.8). It allowed direct observation of the workplace and a meeting with the company’s co-founder and Chief Technology Officer. The secondary component covers HackerRank’s own publications (press releases, blog posts, knowledge-base articles and release notes), its 2025 Developer Skills Report, independent news reporting, a competitor’s published data, Indian legislation, and academic and textbook sources for the analytical frameworks (Table 1.2). Company publications are treated as statements of what HackerRank offers or claims, not as independent proof of effectiveness, and our interpretations are marked as such. The analytical tools are a fishbone analysis, stakeholder impact analysis, an open-systems model, POSDCORB, SWOT, Porter’s Five Forces and a criteria-based scorecard."));
   add(TABLE("Evidence base and how each source type is used", 1, [2500, 3839, 3300], [
     ["Source type", "Examples", "Used for (and caution)"],
-    ["Organizational visit", "Indiranagar, Bengaluru office, about 1–1.5 hours (Section 1.8)", "First-hand context; labelled separately from published sources"],
+    ["Organizational visit", "Indiranagar office, 24 October 2026; photographs (Figure 1.1, Appendix B)", "Direct observation and context; labelled separately from published sources"],
     ["Company publications", `Release notes and help articles ${c("rn2504", "rn2601", "rn2604", "rn2607", "kbaat", "kbflu", "kbplag")}; press release and blogs ${c("pr2023", "blog2023", "aiday", "blog2607")}`, "Features, dates and stated strategy; company claims, not measured outcomes"],
     ["Company survey", `2025 Developer Skills Report ${c("dsr")}`, "Respondent views; company-run, not a random sample"],
     ["Independent reporting", `CNBC, eWeek, TechCrunch ${c("cnbc", "eweek", "tc2610")}`, "External view of the problem and of new products"],
@@ -120,30 +121,33 @@ module.exports = function content(h) {
   ]));
   
   add(H2("1.8 Organizational Visit and First-Hand Observations"));
-  add(P("Table 1.3 records our visit. Details still to be confirmed by the team are shown as [[highlighted placeholders]]."));
+  add(P("On 24 October 2026 all four members of our team visited HackerRank’s office in Indiranagar, Bengaluru. Table 1.3 summarises the visit and Figure 1.1 shows our team at the office; further photographs are in Appendix B."));
   add(TABLE("Organizational visit details", 1, [2900, 6739], [
     ["Item", "Details"],
-    ["Organization and office", "HackerRank, Indiranagar, Bengaluru"],
-    ["Date of visit", "[[Visit date to be added]]"],
-    ["Visit format", "[[Visit format to be added]]"],
+    ["Date of visit", "24 October 2026"],
+    ["Venue", "HackerRank office, Indiranagar, Bengaluru"],
+    ["Format", "In-person organizational visit: observation of the office and workplace, and a meeting with company representatives"],
     ["Duration", "About 1 to 1.5 hours"],
-    ["Team members present", "[[Names of team members who attended]]"],
-    ["Company representatives met", "[[Role or designation of any representative met, or “None”]]"],
-    ["Evidence", "[[Photographs, visitor pass or e-mail confirmation, with the company’s permission, to be added as an appendix]]"],
+    ["Team members present", "Rishab Rajesh Nayak, Naga Venkata Akhilesh Chandaluri, Vikas Y K and Tarun R A"],
+    ["Company representatives met", `Mr Harishankaran Karunanidhi, Co-founder and Chief Technology Officer ${c("team")}; Ms Sanskruti Joshi, HackerRank marketing and community engagement team`],
+    ["Evidence", "Photographs taken during the visit (Figure 1.1; Figures B.1–B.6)"],
   ], { boldFirstCol: true }));
-  add(P("Three labels keep sources apart. A **visit observation** is something our team saw. **Company representative** marks information communicated to us during the visit, paraphrased, attributed by role only and not treated as company policy unless published. A **numbered citation** [n] marks a published source. Only first-hand material confirmed in Table 1.4 is used in the analysis."));
-  add(TABLE("Record of first-hand material from the visit", 1, [2600, 5239, 1800], [
-    ["Type", "Record", "Used in"],
-    ["Visit observation", "[[Observation to be added by the team]]", "[[Section]]"],
-    ["Company representative", "[[Information communicated, in paraphrase, or “None”]]", "[[Section]]"],
-    ["Checked against published sources", "[[Which points above match a cited source]]", "[[Section]]"],
-  ], { boldFirstCol: true }));
+  add(FIGURE("visit/v1_group_leaderboard.jpg", 400, 300, "Our team with others at HackerRank’s Indiranagar office, 24 October 2026 (our photograph)", 1));
+  add(P("Three labels keep the evidence apart. A **visit observation** is something our team saw, supported by our photographs. **Company representative** marks information a HackerRank representative shared with us; it is reported only with permission and is not treated as company policy unless it is also published. Numbered citations [n] mark published sources. Table 1.4 lists the visit observations and where each is used."));
+  add(TABLE("Visit observations and their use in the analysis", 1, [4300, 1500, 2339, 1500], [
+    ["Visit observation", "Evidence", "Related published source", "Used in"],
+    ["HackerRank-branded reception and office spaces", "Figure B.1", `Company profile ${c("about")}`, "§1.2"],
+    ["Open-plan workspace with shared desks, external monitors and an enclosed call booth", "Figures B.2, B.5", "—", "§4.3"],
+    ["Developers working on laptops and shared workstations at the office", "Figures 1.1, B.5, B.6", `Developer community ${c("about")}`, "§4.2"],
+    ["Meeting with the Co-founder and CTO and a member of the marketing and community team", "Table 1.3", `Leadership page ${c("team")}`, "§1.2, §7.2"],
+  ], { boldFirstCol: false, align: ["left", "center", "left", "center"] }));
+  add(P("**Company representative:** [[Main points shared by Mr Karunanidhi and Ms Joshi, with their permission; or delete this line]]"));
 
   add(H2("1.9 Scope and Limitations"));
   add(B([
     "**Scope:** HackerRank’s response to AI-assisted misconduct, November 2022 to December 2026, and an improvement.",
-    "**No internal data:** budgets, internal metrics, decision processes and the organization chart are not public, and none is reported from the visit. The report therefore describes public actions and does not attribute them to particular managers or levels.",
-    "**Single, short visit:** one visit of about 1 to 1.5 hours to one office. First-hand material is limited to what Section 1.8 records and may not represent the company as a whole.",
+    "**No internal data:** budgets, internal metrics, decision processes and the organization chart are not public, and none is reported from the visit. The report describes public actions and does not attribute them to particular managers or levels.",
+    "**One short visit:** about 1 to 1.5 hours at one office. It shows the workplace, not internal processes, and may not represent the company as a whole.",
     "**Self-reported data and fast-changing products:** detection figures come from the company and are unaudited; feature descriptions are accurate as of December 2026.",
   ]));
 
@@ -193,18 +197,7 @@ module.exports = function content(h) {
   // ================= Chapter 3 =================
   add(H1(3, "Management Approach Adopted by the Organization"));
   add(H2("3.1 Chronology of Public Actions"));
-  add(P("Table 3.1 lists HackerRank’s publicly documented actions alongside developments in its environment. It records what the company announced or released. It does not claim knowledge of how or by whom the underlying decisions were made."));
-  add(TABLE("Environmental developments and HackerRank’s documented actions, 2022–2026", 3, [1350, 3400, 3789, 1100], [
-    ["Date", "Development in the environment", "HackerRank’s documented action", "Source"],
-    ["Nov 2022 – Mar 2023", "ChatGPT and GPT-4 released", "—", c("chatgpt", "gpt4")],
-    ["Jun 2023", "AI-generated code evades similarity checks", "Launches AI-powered plagiarism detection based on behavioural signals", c("pr2023", "blog2023")],
-    ["Mar–Apr 2025", "Survey shows wide AI use and concern about gaming", "Announces, then releases in limited availability, Proctor Mode and the AI Interviewer; blocks external copy-paste in Secure Mode", c("dsr", "aiday", "rn2504")],
-    ["Mar 2025", "Stealth interview assistants reported", "—", c("cnbc", "eweek")],
-    ["Jan 2026", "—", "Adds an AI Fluency grade to test reports", c("rn2601")],
-    ["Apr 2026", "—", "Adds phone and tablet detection, conversation detection and a screen-mirroring check; lists unguarded AI for six question types", c("rn2604")],
-    ["Jul 2026", "—", "AI Fluency uses IDE activity; adds Plan Mode and gaze detection (limited availability)", c("rn2607", "blog2607")],
-    ["Oct 2026", "—", "Chakra AI interviewer made generally available", c("tc2610")],
-  ], { align: ["left", "left", "left", "center"] }));
+  add(P(`Figure 3.1 sets HackerRank’s publicly documented actions against developments in its environment, from the release of ChatGPT and GPT-4 ${c("chatgpt", "gpt4")} to the general release of the Chakra AI interviewer in October 2026 ${c("tc2610")}. It records what the company announced or released; it does not claim knowledge of how or by whom the decisions were made.`));
   add(P("**Interpretation.** The actions fall into two tracks that run in parallel rather than in sequence (Figure 3.1): an **integrity track** that detects and deters misconduct, and an **AI-permitted track** that lets employers allow AI and assess how it is used. The labels are our framing. The items under them come from the cited documents."));
   add(FIGURE("fig1_timeline.png", 620, 236, `Two-track timeline of HackerRank’s documented actions, 2022–2026 ${c("chatgpt", "gpt4", "pr2023", "cnbc", "rn2504", "rn2601", "rn2604", "rn2607", "tc2610")}`, 3));
 
@@ -222,7 +215,7 @@ module.exports = function content(h) {
     `**Project-based and repository questions.** Supported types include front-end, back-end, full-stack and code-repository tasks ${c("kbaat")}, and HackerRank describes “Plan-Build-Review” repository assessments ${c("blog2607")}.`,
     `**AI interviewer.** The AI Interviewer was released in limited availability in April 2025 ${c("rn2504")}. Its successor, Chakra, became generally available in October 2026 after a beta of more than 500,000 interviews. Hiring decisions remain with humans ${c("tc2610")}.`,
   ]));
-  add(P(`HackerRank’s stated direction has shifted accordingly. A July 2026 company post argues that employers should _“stop measuring whether a candidate can work without AI, and start measuring whether they can work well with it”_ ${c("blog2607")}. Table 3.2 summarises the status of each capability, because the difference between what is offered, what is in limited release and what is only proposed matters for the evaluation in Chapter 5.`));
+  add(P(`HackerRank’s stated direction has shifted accordingly. A July 2026 company post argues that employers should _“stop measuring whether a candidate can work without AI, and start measuring whether they can work well with it”_ ${c("blog2607")}. Table 3.1 summarises the status of each capability, because the difference between what is offered, what is in limited release and what is only proposed matters for the evaluation in Chapter 5.`));
   add(TABLE("Status of HackerRank’s AI-related assessment capabilities (December 2026)", 3, [3100, 3339, 2000, 1200], [
     ["Capability", "Main feature", "Status", "Source"],
     ["AI-Assisted Tests", "No AI / guarded / unguarded, per section", "Offered (AI Add-on)", c("kbaat")],
@@ -245,7 +238,7 @@ module.exports = function content(h) {
   add(P("**Why it applies and evaluation.** This is close to a textbook contingency design: the right level of AI access depends on the role, the stage of hiring and the employer’s policy. The weakness is that the choice is pushed to employers who, according to the company’s own survey, are still working out their AI policies. **Limitations.** Configurability can produce inconsistent candidate experiences across employers. An alternative is to offer evidence-based default settings by role, which APAM proposes."));
 
   add(H2("4.2 Systems Approach (Unit I)"));
-  add(P(`**Principle.** An organization is an open system that takes inputs from its environment, transforms them into outputs and adjusts through feedback ${c("robbins")}. **Documented action.** An external change, generative AI, affected HackerRank’s main output (credible results), and the company responded by changing several sub-systems: detection models, proctoring, question types and reports ${c("rn2504", "rn2604", "kbflu")}.`));
+  add(P(`**Principle.** An organization is an open system that takes inputs from its environment, transforms them into outputs and adjusts through feedback ${c("robbins")}. **Documented action.** An external change, generative AI, affected HackerRank’s main output (credible results), and the company responded by changing several sub-systems: detection models, proctoring, question types and reports ${c("rn2504", "rn2604", "kbflu")}. Its inputs include the developer community, which uses the platform free of charge ${c("about")}; during our visit we saw developers working at the office itself (visit observation, Section 1.8).`));
   add(FIGURE("fig5_systems.png", 500, 209, "HackerRank viewed as an open system in the context of AI-assisted misconduct (team analysis)", 4));
   add(P("**Why it applies and evaluation.** The systems view highlights interdependence. Stronger monitoring in the integrity sub-system increases the data collected from candidates and the review work for recruiters, which may affect candidate experience and the developer community the business relies on. **Limitations.** Without internal data, the model cannot show how strong these interactions are."));
 
@@ -254,7 +247,7 @@ module.exports = function content(h) {
   add(TABLE("POSDCORB functions observed in HackerRank’s public actions", 4, [1600, 4339, 3700], [
     ["Function", "Documented evidence", "Team assessment"],
     ["Planning", `Features announced in advance and rolled out in stages ${c("aiday", "rn2504")}`, "Visible forward planning; long-term goals not published"],
-    ["Organizing", `Capabilities grouped into product lines and an AI Add-on ${c("addon", "kbaat")}`, "Clear packaging; internal structure unknown"],
+    ["Organizing", `Capabilities grouped into product lines and an AI Add-on ${c("addon", "kbaat")}; open-plan, shared-desk office (visit observation)`, "Clear packaging; a layout suited to collaboration; formal structure unknown"],
     ["Directing", `CEO and company blogs frame the change publicly ${c("pr2023", "tc2610", "blog2607")}`, "Consistent external message"],
     ["Coordinating", `Same AI modes offered in Screen and Interview ${c("rn2607")}`, "Growing consistency across products"],
     ["Reporting", `Integrity flags, AI transcript and AI Fluency in reports ${c("kbaat", "kbflu")}`, "Strong reporting to customers; little external audit data"],
@@ -294,21 +287,8 @@ module.exports = function content(h) {
 
   // ================= Chapter 5 =================
   add(H1(5, "Evaluation of the Existing Solution"));
-  add(H2("5.1 Evaluation Criteria"));
-  add(P(`The criteria are drawn from testing standards and personnel-selection research ${c("standards", "messick", "schmidt")} and from the Unit I distinction between efficiency (doing things right) and effectiveness (doing the right things) ${c("robbins")}. Table 5.1 defines each one and the evidence needed to judge it.`));
-  add(TABLE("Evaluation criteria and the evidence each requires", 5, [2300, 4239, 3100], [
-    ["Criterion", "Definition", "Ideal evidence"],
-    ["Validity", "Scores support the intended hiring decision, above all by predicting job performance", "Studies against early-job performance"],
-    ["Reliability", "Results are consistent across occasions, raters and forms", "Consistency and rater-agreement data"],
-    ["Detection performance", "Flags identify misconduct correctly and miss little", "Precision, recall and false-positive rate"],
-    ["Fairness", "No group is disadvantaged; candidates can contest flags", "Subgroup error rates; a published appeal process"],
-    ["Efficiency", "Resources used per credible result", "Cost and recruiter review time"],
-    ["Proportionality and privacy", "Data collected is necessary for the purpose", "Data inventory; legal compliance"],
-    ["Relevance", "Tasks reflect how the job is done today", "Task design; AI policy"],
-  ], { boldFirstCol: true }));
-
-  add(H2("5.2 Evaluation Scorecard"));
-  add(P("Table 5.2 applies the criteria. The assessments are our interpretation; the last column states the strength of the evidence, so that missing data is not mistaken for poor performance."));
+  add(H2("5.1 Evaluation Criteria and Scorecard"));
+  add(P(`The criteria come from testing standards and personnel-selection research ${c("standards", "messick", "schmidt")} and from the Unit I distinction between efficiency (doing things right) and effectiveness (doing the right things) ${c("robbins")}. **Validity**, the most important, means that scores support the hiring decision, above all by predicting job performance; the ideal evidence is a study against early-job performance. **Detection performance** needs precision, recall and false-positive rates; **fairness** needs subgroup error rates and a published appeal process; **efficiency** needs cost and review time; and **proportionality** needs a data inventory. Table 5.1 applies the criteria. The assessments are our interpretation, and the last column states the strength of the evidence so that missing data is not mistaken for poor performance.`));
   add(TABLE("Evaluation of HackerRank’s current approach (team interpretation)", 5, [1800, 4339, 1900, 1600], [
     ["Criterion", "Available evidence", "Assessment", "Evidence strength"],
     ["Speed of response", `Detection launched about three months after GPT-4 ${c("gpt4", "blog2023")}`, "Strong", "High"],
@@ -320,13 +300,13 @@ module.exports = function content(h) {
     ["Proportionality", `Webcam, object and gaze detection collect more data ${c("rn2604", "rn2607")}`, "Concern", "Medium"],
   ], { align: ["left", "left", "center", "center"], boldFirstCol: true }));
 
-  add(H2("5.3 Key Findings"));
-  add(H3("5.3.1 A detection–evasion cycle"));
+  add(H2("5.2 Key Findings"));
+  add(H3("5.2.1 A detection–evasion cycle"));
   add(P(`The public record is consistent with a cycle in which each new control prompts misconduct to move to channels the control does not cover (Figure 5.1). Similarity checks gave way to behavioural detection. Reports then focused on second devices and stealth assistants ${c("cnbc")}, followed by device, screen-mirroring and gaze detection ${c("rn2604", "rn2607")}. This is our interpretation: the sources do not link a specific control to a specific workaround, and the cycle does not imply the controls are ineffective, only that monitoring needs continuing investment.`));
-  add(FIGURE("fig7_arms_race.png", 390, 248, "The detection–evasion cycle in online technical assessment (team interpretation)", 5));
+  add(FIGURE("fig7_arms_race.png", 340, 216, "The detection–evasion cycle in online technical assessment (team interpretation)", 5));
 
-  add(H3("5.3.2 What the reported detection figures show"));
-  add(P(`HackerRank’s own knowledge-base article, a company-reported and unaudited figure, states that the AI plagiarism model _“currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_ ${c("kbplag")}. On this **precision** measure, about 15 in every 100 flagged sessions would be incorrect flags. Precision does not show how much misconduct the model misses (**recall**) or what share of honest sessions get flagged (the **false-positive rate**), and neither figure appears in the sources reviewed. The 93% figure from 2023 is described as **accuracy** ${c("blog2023")}, a different measure whose test conditions are not stated, so the two numbers should not be combined. Table 5.3 summarises what is and is not known.`));
+  add(H3("5.2.2 What the reported detection figures show"));
+  add(P(`HackerRank’s own knowledge-base article, a company-reported and unaudited figure, states that the AI plagiarism model _“currently has an overall precision of 85%, meaning flagged sessions are correct 85% of the time”_ ${c("kbplag")}. On this **precision** measure, about 15 in every 100 flagged sessions would be incorrect flags. Precision does not show how much misconduct the model misses (**recall**) or what share of honest sessions get flagged (the **false-positive rate**), and neither figure appears in the sources reviewed. The 93% figure from 2023 is described as **accuracy** ${c("blog2023")}, a different measure whose test conditions are not stated, so the two numbers should not be combined. Table 5.2 summarises what is and is not known.`));
   add(TABLE("Reported and unreported detection metrics", 5, [2600, 3539, 3500], [
     ["Metric", "What it answers", "Status in public sources"],
     ["Precision", "Of flagged sessions, how many are correct?", `85%, company-reported ${c("kbplag")}`],
@@ -338,25 +318,36 @@ module.exports = function content(h) {
   ], { boldFirstCol: true }));
   add(P("A flag is therefore a prompt for human judgement, not a verdict, as HackerRank’s guidance also says; how review workload changes as signals are added is not published."));
 
-  add(H3("5.3.3 The AI-permitted track is real but optional"));
+  add(H3("5.2.3 The AI-permitted track is real but optional"));
   add(P(`The most significant development in the case is that HackerRank already lets employers permit AI openly, records how candidates use it and grades AI fluency ${c("kbaat", "kbflu")}. The limits lie in how these features are deployed. Guarded mode is the default ${c("kbaat")}. The features belong to the AI Add-on rather than the base product ${c("kbaat")}. AI Fluency covers Projects questions only and requires Proctor Mode ${c("kbflu")}. The AI-permitted track therefore complements the integrity track rather than replacing it, and the share of employers choosing unguarded mode is not published.`));
 
-  add(H3("5.3.4 Privacy and proportionality"));
+  add(H3("5.2.4 Privacy and proportionality"));
   add(P(`Webcam-based object and gaze detection involve processing personal data. India’s Digital Personal Data Protection Act, 2023 ${c("dpdpact")} builds its framework on lawful purpose, notice and consent. The DPDP Rules, 2025 were published in the Gazette on 13 November 2025 as G.S.R. 846(E) and announced by the government on 14 November 2025 ${c("gazette", "pib")}. Commencement is phased ${c("gazette")}: Rules 1, 2 and 17–21 (definitions and the Data Protection Board) applied on publication, Rule 4 (consent managers) one year later, and Rules 3, 5–16, 22 and 23 apply eighteen months after publication, about 13 May 2027 by our calculation. The later group includes notice (Rule 3), security safeguards (Rule 6), breach intimation (Rule 7) and retention limits (Rule 8). For candidates in India, data minimisation is therefore a growing compliance consideration. We do not suggest any current non-compliance.`));
 
-  add(H2("5.4 What the Current Approach Does Well"));
+  add(H2("5.3 What the Current Approach Does Well"));
   add(B([
     "**Timeliness and transparency:** the first response came within months of GPT-4, and transcripts and session replay give recruiters material to review.",
     `**Human oversight and direction:** flags are positioned as inputs to human decisions ${c("kbplag", "plagblog")}, and the company has publicly shifted towards measuring work with AI ${c("blog2607")}.`,
       ]));
 
-  add(H2("5.5 Overall Assessment"));
+  add(H2("5.4 Overall Assessment"));
   add(P("On the evidence available, HackerRank’s approach is **responsive and increasingly relevant**. Its effectiveness cannot be confirmed, because validity and error-rate data are not public, and its efficiency is uncertain, because the cost of the growing set of controls is not disclosed. The main gap is not a missing feature but the lack of a published, evidence-based model for when to permit AI, how to validate AI-permitted results and how much monitoring is proportionate, which Chapter 6 addresses."));
 
   // ================= Chapter 6 =================
   add(H1(6, "Alternative / Improved Solutions Suggested by Students"));
-  add(H2("6.1 Starting Point and Gap"));
-  add(P("Recommending that AI be allowed in assessments would add little, because HackerRank already offers it. The **AI-Permitted Assessment Model (APAM)** instead combines existing capabilities into a default approach and adds components not found in the public documentation reviewed (Table 6.1)."));
+  add(H2("6.1 What APAM Is"));
+  add(P(`The **AI-Permitted Assessment Model (APAM)** is our proposal for how HackerRank could run technical screening now that AI is part of everyday software work. Its starting idea is simple: instead of trying to stop candidates from using AI, allow it openly, as an employer would at work, and design the test so that the score depends on the candidate’s own judgement rather than on what an AI tool can produce alone. Recommending that AI be allowed would add little on its own, because HackerRank already offers it ${c("kbaat")}. APAM therefore turns existing features into a default approach and adds what the public documentation does not show.`));
+  add(BOX("APAM in brief", [
+    "**1. Allow AI where the job uses it**, by default for those roles, and record how it is used through the AI transcript.",
+    "**2. Test every question against AI before release**, so that no task can be solved by an AI tool alone.",
+    "**3. Assess judgement, not typing:** candidates review and fix flawed AI-generated code, and a rubric scores how they direct, check and correct the AI.",
+    "**4. Confirm ownership:** the next interview opens with the candidate explaining and extending their own submission.",
+    "**5. Monitor in proportion to risk and publish evidence:** baseline identity checks, extra monitoring only on defined triggers, published validity and error data, and a visible appeal route.",
+  ], "EAF1F8", "1F3A5F"));
+  add(P("**An example.** A candidate for a back-end role takes a 90-minute test with an unguarded AI assistant. The candidate first extends a feature in a provided codebase with the assistant’s help, then reviews an AI-written module containing three planted defects. The transcript shows that the task was split into steps and that one incorrect AI suggestion was rejected; two of the three defects are found and fixed. The following interview begins with the candidate’s own code: the candidate explains a design choice and adapts the code to a new requirement. The final score reflects judgement and ownership, not whether every line was typed by hand."));
+
+  add(H2("6.2 Starting Point and Gap"));
+  add(P("Table 6.1 maps each part of APAM to what HackerRank offers today and the gap it addresses."));
   add(TABLE("Existing capabilities, remaining gaps and the APAM response", 6, [2100, 2600, 2539, 2400], [
     ["Area", "Exists today", "Gap identified", "APAM component"],
     ["AI access", `No AI / guarded / unguarded per section ${c("kbaat")}`, "Guarded is the default; no role-based guidance found", "Role-based AI-permitted defaults"],
@@ -367,19 +358,16 @@ module.exports = function content(h) {
     ["Evidence and redress", `Human review advised ${c("kbplag")}`, "No published validity or error data; no formal candidate appeal process identified in public documentation", "Validation and governance layer"],
   ], { boldFirstCol: true }));
 
-  add(H2("6.2 Components of APAM"));
+  add(H2("6.3 Components of APAM"));
   add(FIGURE("fig8_apam_model.png", 560, 233, "Components of the proposed AI-Permitted Assessment Model (team proposal)", 6));
   add(B([
-    "**1. Role-based AI-permitted defaults.** For roles where AI use is part of the job, the default test configuration is unguarded AI, with the transcript on. Employers can still choose otherwise, but they start from guidance rather than a blank choice.",
-    "**2. Pre-release AI-solvability testing.** Before release, and again when major models change, every question is attempted by current AI models acting alone. Questions that AI solves fully without human judgement are revised or moved to no-AI sections.",
-    "**3. Seeded-defect review tasks.** Candidates receive AI-generated code with planted, realistic defects and must find, explain and fix them. This extends the evaluation of critical judgement beyond Projects questions.",
-    "**4. Explain-and-extend follow-up.** The next interview, human or AI-led, opens with the candidate’s own screening submission. The candidate explains key choices and handles a small change request.",
-    "**5. Validation and governance.** Publish validity and error-rate data at regular intervals, commission an independent audit, and publish a simple route for candidates to contest flags. No formal candidate appeal process was identified in the public documentation reviewed; an internal process may exist, but candidates would benefit from one that is visible.",
+    "**1. Role-based AI-permitted defaults.** For roles where AI use is part of the job, the default configuration is unguarded AI with the transcript on. Employers can still choose otherwise, but they start from guidance rather than a blank choice.",
+    "**2. Pre-release AI-solvability testing.** Before release, and again when major models change, every question is attempted by current AI models alone. Questions that AI solves fully are revised or moved to no-AI sections.",
+    "**3. Seeded-defect review tasks.** Candidates receive AI-generated code with planted, realistic defects and must find, explain and fix them, extending the evaluation of critical judgement beyond Projects questions.",
+    "**4. Explain-and-extend follow-up.** The next interview, human or AI-led, opens with the candidate’s own screening submission; the candidate explains key choices and handles a small change request.",
+    "**5. Validation and governance.** Publish validity and error-rate data regularly, commission an independent audit, and publish a simple route for candidates to contest flags. No formal candidate appeal process was identified in the public documentation reviewed; an internal process may exist, but candidates would benefit from a visible one.",
   ]));
   add(P("**Foundation: risk-triggered integrity.** Identity verification and a single-device check remain the baseline. More intrusive signals, such as continuous gaze analysis, are used only when a defined risk indicator appears, and they are always reviewed by a person. Whether this reduces data collection without weakening integrity is one of the questions the pilot would test."));
-
-  add(H2("6.3 Candidate Workflow"));
-  add(P("**(1) Notice and consent:** the candidate is told which AI tools are allowed, what is recorded and why. **(2) Identity and device check** at the start. **(3) AI-permitted tasks:** project or repository work with the built-in assistant, with the transcript recorded. **(4) Seeded-defect review** of flawed AI-generated code. **(5) Scoring:** outcome scores, AI Fluency evidence and rubric scores are combined, and any integrity flag goes to a person for review. **(6) Explain-and-extend:** the next interview begins with the candidate’s own submission."));
 
   add(H2("6.4 Illustrative Assessment Blueprint and Rubric"));
   add(P("Table 6.2 shows how a 90-minute screening test could be structured under APAM. It is a design for discussion, not an existing HackerRank product. The weights are starting assumptions, to be calibrated in the pilot."));
@@ -412,13 +400,7 @@ module.exports = function content(h) {
     ["Reporting", "Publish pilot results, including error rates and validity estimates", "Validity and integrity report"],
     ["Budgeting", "Estimate content, inference and review costs before scaling", "Cost model for decision"],
   ], { boldFirstCol: true }));
-  add(H3("Technical, operational, financial and privacy considerations"));
-  add(B([
-    "**Technical:** solvability testing must be repeated as models improve; seeded defects must be realistic; screening data must pass to the interview product.",
-    "**Operational:** follow-ups add interviewer time, and rubric scoring needs rater calibration.",
-    "**Financial:** costs include question redesign, AI inference for unguarded sessions and validation studies. Any savings in monitoring or review time are possible but unproven, and should be measured rather than assumed.",
-    `**Privacy:** collect only what each step needs, explain it in a clear notice, and set retention limits. This is consistent with the direction of the DPDP framework ${c("dpdpact", "pib")}.`,
-  ]));
+  add(P(`**Considerations.** _Technical:_ solvability testing must be repeated as models improve, and screening data must pass to the interview product. _Operational:_ follow-ups add interviewer time, and rubric scoring needs rater calibration. _Financial:_ costs include question redesign, AI inference and validation studies; savings in monitoring or review time are possible but unproven and should be measured. _Privacy:_ collect only what each step needs, explain it in a clear notice and set retention limits, in line with the DPDP framework ${c("dpdpact", "pib")}.`));
 
   add(H2("6.6 Pilot Design and Performance Indicators"));
   add(P("APAM should be tested before it is scaled. A suitable design is a six-month pilot with a few volunteer employers. Comparable roles are assessed with APAM and with the current configuration, with candidates’ informed consent, and the two are compared mainly on how well scores predict early-job performance. Table 6.5 lists the indicators. Targets are not stated because no baseline data are public; they would be set from the pilot’s first months."));
@@ -460,11 +442,12 @@ module.exports = function content(h) {
   add(H2("7.2 Discussion"));
   add(P("**Technology can change what a skill means.** The case shows a company moving from asking whether a candidate used AI to asking whether the candidate used it well. Professional examinations went through similar debates when calculators and open-book formats became common, and they generally responded by changing the tasks."));
   add(P("**Controls and design are complements.** Integrity controls remain necessary, for example to confirm identity. The case suggests, though, that controls alone face a moving target, and that task design and validation determine whether a result is worth protecting in the first place."));
+  add(P("**Seeing the organization adds context.** Published sources describe products and decisions; the visit showed the people and the workplace behind them. Meeting the co-founder and CTO, whose role covers the technology at the centre of this case, and seeing developers at work in the office reminded us that the integrity problem is ultimately about trust between the company, employers and developers. The visit could not show internal processes, so our conclusions on the response still rest on published evidence."));
   add(P("**Evidence quality shapes conclusions.** Much of what is known about this problem comes from companies with a commercial interest in it. Distinguishing documented facts, company claims and our own interpretation changed several of our conclusions during the study. The clearest example was discovering that open AI use in tests was already available."));
 
   // ================= Chapter 8 =================
   add(H1(8, "Conclusion"));
-  add(P("Generative AI challenged the validity, reliability and relevance of online coding assessments, the basis of HackerRank’s value to employers. HackerRank responded early and has continued to adapt along two tracks: integrity controls that have expanded from behavioural detection to proctoring, device detection and gaze detection, and AI-permitted capabilities that let employers allow AI, review transcripts and grade AI fluency. Public evidence indicates that misconduct methods continue to evolve, but it does not show that HackerRank’s business has been harmed, and this report makes no such claim."));
+  add(P("Generative AI challenged the validity, reliability and relevance of online coding assessments, the basis of HackerRank’s value to employers. Drawing on published sources and our visit to the company’s Bengaluru office, this study found that HackerRank responded early and has continued to adapt along two tracks: integrity controls that have expanded from behavioural detection to proctoring, device detection and gaze detection, and AI-permitted capabilities that let employers allow AI, review transcripts and grade AI fluency. Public evidence indicates that misconduct methods continue to evolve, but it does not show that HackerRank’s business has been harmed, and this report makes no such claim."));
   add(P("Applying Unit I and Unit II concepts, our analysis finds the response timely, consistent with a contingency approach and increasingly aligned with how developers work. Two areas remain open. The integrity track depends on widening monitoring, with costs and error rates that are largely undisclosed. And there is little public evidence on whether AI-era assessment results predict job performance. The proposed AI-Permitted Assessment Model addresses these areas by building on HackerRank’s existing features and adding role-based defaults, AI-solvability testing, seeded-defect review, an explain-and-extend link to interviews, risk-triggered monitoring and a governance layer of published evidence and appeals."));
   add(P("Whether APAM would improve validity, reduce monitoring or lower costs is not known in advance. The report therefore presents it as a proposal to be tested through the pilot in Section 6.6, with clear indicators and a rule for deciding whether to scale."));
 

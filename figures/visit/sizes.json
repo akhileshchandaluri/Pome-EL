@@ -1,0 +1,30 @@
+{
+ "v4_event_desk.jpg": {
+  "width": 1600,
+  "height": 1066
+ },
+ "v2_orchestrate_banner.jpg": {
+  "width": 375,
+  "height": 550
+ },
+ "v7_participants.jpg": {
+  "width": 1448,
+  "height": 1086
+ },
+ "v1_group_leaderboard.jpg": {
+  "width": 1448,
+  "height": 1086
+ },
+ "v6_workspace.jpg": {
+  "width": 1280,
+  "height": 960
+ },
+ "v5_participant.jpg": {
+  "width": 430,
+  "height": 588
+ },
+ "v3_reception.jpg": {
+  "width": 800,
+  "height": 1066
+ }
+}
