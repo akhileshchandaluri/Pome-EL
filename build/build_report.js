@@ -270,7 +270,7 @@ const photoCell = ([file, cap], k) => {
 const appendixB = [
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun("Appendix B: Photographs from the Organizational Visit")] }),
-  P("These photographs were taken at HackerRank’s office in Indiranagar, Bengaluru, on 24 October 2026, during our visit (Section 1.8). They support the visit observations in Table 1.4. Figure B.4 bears HackerRank’s watermark. Captions describe the scene only and do not identify individuals."),
+  P("These photographs were taken at HackerRank’s office in Indiranagar, Bengaluru, on 24 October 2026, during our visit (Section 1.8). They support the visit observations in Table 1.3. Figure B.4 bears HackerRank’s watermark. Captions describe the scene only and do not identify individuals."),
   new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: [CONTENT_W / 2, CONTENT_W / 2], alignment: AlignmentType.CENTER,
     borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideHorizontal: noBorder, insideVertical: noBorder },
     rows: [0, 2, 4].map((i) => new TableRow({ cantSplit: true, children: [photoCell(PHOTOS[i], i), photoCell(PHOTOS[i + 1], i + 1)] })) }),

@@ -76,14 +76,15 @@ pres.addSection({ title: "Introduction" });
     { text: "HackerRank’s response to AI-assisted misconduct in technical assessments, and a proposal for AI-permitted assessment", options: { breakLine: true, italic: true } },
     { text: " ", options: { breakLine: true } },
     { text: "HS251TA Principles of Management and Economics  |  EL Phase 2, Component I: Organizational Case Study", options: { breakLine: true, fontSize: 15 } },
-    { text: "Team: [Student Name 1] ([USN 1])  ·  [Student Name 2] ([USN 2])  ·  [Student Name 3] ([USN 3])  ·  [Student Name 4] ([USN 4])  |  Mentor: [Mentor Name]", options: { fontSize: 15 } },
+    { text: "Rishab Rajesh Nayak (1RV24CI098)  ·  Naga Venkata Akhilesh Chandaluri (1RV24CI073)  ·  Vikas Y K (1RV24CI139)  ·  Tarun R A (1RV24CI133)", options: { breakLine: true, fontSize: 14 } },
+    { text: "Mentor: Dr. Meghasree V, Research Associate, Dept. of Industrial Engineering and Management  |  Dept. of CSE (AI & ML), RVCE  |  2026–2027", options: { fontSize: 14 } },
   ], { placeholder: "body" });
   s.addNotes("Introduce the team and the case: how HackerRank has responded to AI-assisted misconduct since 2023, how we evaluated that response, and what we propose to add.");
 }
 {
   const s = content("Introduction", "HackerRank at a glance");
   const stats = [["2009", `Journey began in Bangalore as InterviewStreet; HackerRank product launched Sept 2012 ${c("about")}`],
-    ["S11", `Y Combinator Summer 2011 batch; founders Vivek Ravisankar and Harishankaran ${c("yc")}`],
+    ["S11", `Y Combinator Summer 2011; co-founders Vivek Ravisankar (CEO) and Harishankaran Karunanidhi (CTO) ${c("yc", "team")}`],
     ["2,500", `Customers (company-reported) ${c("about")}`],
     ["26M+", `Developers (company-reported) ${c("about")}`]];
   stats.forEach(([big, lab], i) => {
@@ -99,14 +100,14 @@ pres.addSection({ title: "Introduction" });
     { text: "confidence that a result says something useful", options: { bold: true, color: "F4A261" } },
     { text: " about a candidate, so assessment integrity is a commercial issue.", options: {} },
   ], { x: 0.9, y: 4.6, w: 11.5, h: 1.65, color: C.background1, fontSize: 16, valign: "middle" });
-  src(s, `Sources: ${c("about")} HackerRank About page; ${c("yc")} Y Combinator directory. Company figures are as published, not audited.`);
+  src(s, `Sources: ${c("about")} HackerRank About page; ${c("team")} leadership page; ${c("yc")} Y Combinator directory. Company figures are as published, not audited.`);
   s.addNotes("Figures differ by source and date: the June 2023 press release said over 3,000 customers and over 21 million developers. All are company-reported.");
 }
 {
   const s = content("Introduction", "Research approach");
   card(s, 0.6, 1.55, 6.9, 4.8);
   T(s, [{ text: "Organizational visit and secondary research", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-    ...bullets(["Team visit to HackerRank’s office, Indiranagar, Bengaluru, about 1–1.5 hours (date and format: [to be added])",
+    ...bullets(["Organizational visit to HackerRank’s Indiranagar office, Bengaluru, 24 Oct 2026 (about 1–1.5 hours); met the Co-founder and CTO",
       `HackerRank release notes, help articles, press release and blogs, 2023–2026 ${c("pr2023", "blog2023", "rn2504", "kbaat", "kbflu", "kbplag")}`,
       `HackerRank 2025 Developer Skills Report (company survey) ${c("dsr")}`,
       `Independent reporting and competitor data ${c("cnbc", "tc2610", "codesignal")}`,
@@ -116,6 +117,20 @@ pres.addSection({ title: "Introduction" });
     ...bullets(["Visit observations and representatives’ information labelled separately", "Every published claim is cited",
       "Company claims labelled as company-reported", "Team interpretations and proposals marked as such"])], { x: 8.05, y: 1.75, w: 4.4, h: 4.4, color: C.background1 });
   s.addNotes("Company publications tell us what HackerRank offers and claims, not independent proof of effectiveness.");
+}
+{
+  const s = content("Introduction", "Organizational visit: HackerRank, Indiranagar, Bengaluru");
+  s.addImage({ path: FIG("visit/v1_group_leaderboard.jpg"), x: 0.6, y: 1.45, w: 5.2, h: 3.9, objectName: "visit1" });
+  s.addImage({ path: FIG("visit/v3_reception.jpg"), x: 5.95, y: 1.45, w: 2.93, h: 3.9, objectName: "visit2" });
+  T(s, "Our team at the office (left); reception area (right)", { x: 0.6, y: 5.4, w: 8.3, h: 0.35, fontSize: 12, italic: true, color: C.accent4 });
+  card(s, 9.1, 1.45, 3.6, 4.9, C.text2);
+  T(s, [{ text: "Visit details", options: { bold: true, breakLine: true, fontSize: 17, color: "F4A261" } },
+    ...bullets(["24 October 2026, about 1–1.5 hours", "All four team members",
+      `Met Mr Harishankaran Karunanidhi, Co-founder and CTO ${c("team")}, and Ms Sanskruti Joshi (marketing and community)`,
+      "Observed: branded reception, open-plan shared-desk workspace, developers at work"], { fontSize: 13 })],
+    { x: 9.3, y: 1.6, w: 3.25, h: 4.65, color: C.background1, fontSize: 13 });
+  src(s, "First-hand observations are labelled separately from published sources in the report (Section 1.8, Appendix B).");
+  s.addNotes("Describe the visit: date, who we met, and what we saw. The analysis of HackerRank's response rests on published sources; the visit gave us direct context on the organization.");
 }
 pres.addSection({ title: "The problem" });
 {
@@ -303,6 +318,26 @@ pres.addSection({ title: "Evaluation" });
 }
 pres.addSection({ title: "Proposed solution" });
 {
+  const s = content("Proposed solution", "What is APAM?");
+  card(s, 0.6, 1.45, 12.1, 1.05, C.text2);
+  T(s, [{ text: "AI-Permitted Assessment Model: ", options: { bold: true, color: "F4A261" } },
+    { text: "allow candidates to use AI as they would at work, and design the test so the score reflects their own judgement, not what the AI can do alone." }],
+    { x: 0.85, y: 1.5, w: 11.6, h: 0.95, fontSize: 17, color: C.background1, valign: "middle" });
+  const pts = [["1", "Allow AI where the job uses it", "On by default for those roles; AI chat recorded"],
+    ["2", "Test questions against AI first", "Change any question AI can solve alone"],
+    ["3", "Assess judgement, not typing", "Find and fix bugs in AI-written code; rubric scoring"],
+    ["4", "Check ownership", "Interview starts with the candidate explaining their own submission"],
+    ["5", "Proportionate monitoring, published evidence", "Extra checks only on risk; validity data and appeals"]];
+  pts.forEach(([k, h, b], i) => {
+    const y = 2.7 + i * 0.76;
+    s.addShape(pres.shapes.OVAL, { x: 0.7, y: y + 0.08, w: 0.52, h: 0.52, fill: { color: C.accent2 }, line: { color: C.accent2 }, objectName: `ap${i}` });
+    T(s, k, { x: 0.7, y: y + 0.08, w: 0.52, h: 0.52, fontSize: 16, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0 });
+    T(s, [{ text: h + ": ", options: { bold: true, color: C.text2 } }, { text: b }], { x: 1.4, y: y, w: 11.2, h: 0.68, fontSize: 16, valign: "middle" });
+  });
+  src(s, "In one line: stop trying to catch AI use, and start measuring how well people work with AI.");
+  s.addNotes("Example: a back-end candidate uses an AI assistant to extend a feature, then finds and fixes planted bugs in AI-written code. The interview starts from their own code. The score reflects judgement and ownership, not who typed each line.");
+}
+{
   const s = content("Proposed solution", "APAM builds on what exists and fills the gaps");
   const rows = [["Area", "Exists today", "Gap", "APAM adds"],
     ["AI access", `No AI / guarded / unguarded ${c("kbaat")}`, "Guarded default; no role guidance", "Role-based AI defaults"],
@@ -341,7 +376,7 @@ pres.addSection({ title: "Proposed solution" });
   T(s, [{ text: "Six-month pilot", options: { bold: true, breakLine: true, fontSize: 18, color: "F4A261" } },
     { text: "Volunteer employers; APAM vs current set-up; informed consent", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
     { text: "Indicators", options: { bold: true, breakLine: true } },
-    { text: "Primary: predictive validity against early-job performance. Also: interview agreement · rater agreement · AI-solvability rate · flag and overturn rates · adverse impact · candidate experience · recruiter minutes · data footprint", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
+    { text: "Primary: predictive validity against early-job performance. Also: interview agreement · rater agreement · flag and overturn rates · adverse impact · candidate experience · recruiter minutes", options: { breakLine: true, fontSize: 13, paraSpaceAfter: 8 } },
     { text: "Decision rule", options: { bold: true, breakLine: true } },
     { text: "Scale only if validity against early-job performance is at least equal, fairness does not worsen and candidate experience holds or improves", options: { fontSize: 13 } }],
     { x: 8.5, y: 1.65, w: 4.0, h: 4.45, fontSize: 15, color: C.background1 });
@@ -369,6 +404,7 @@ pres.addSection({ title: "Conclusion" });
   s.addText([
     { text: "HackerRank responded early, on two tracks: integrity controls and AI-permitted assessment.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
     { text: "Open questions: widening monitoring, undisclosed error rates and no public validity evidence.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Our visit to the Bengaluru office gave first-hand context; the analysis rests on published evidence.", options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } },
     { text: "APAM builds on existing features and should be tested in a pilot before scaling.", options: { bullet: true } },
   ], { placeholder: "body" });
   s.addNotes("Close by inviting questions.");
